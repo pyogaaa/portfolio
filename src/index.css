@@ -1,0 +1,332 @@
+
+@import "tailwindcss";
+
+/* ================================
+   COLOR SYSTEM
+================================ */
+
+@theme {
+    --color-primary: #061321;
+    --color-secondary: #0B2F4F;
+    --color-accent: #0872AD;
+    --color-dark: #F5F5F2;
+
+    --color-blue-light: #1596D1;
+    --color-surface: #103553;
+    --color-muted: #A9BAC9;
+}
+
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    font-family: Arial, sans-serif;
+    background-color: #061321;
+    color: #F5F5F2;
+}
+
+::selection {
+    background: #0872AD;
+    color: #F5F5F2;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ================================
+   HERO
+================================ */
+
+.hero-gradient {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background-color: #061321;
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            180deg,
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            115deg,
+            #0872AD 0%,
+            #0B2F4F 32%,
+            #061321 75%,
+            #061321 100%
+        );
+
+    background-size:
+        90px 90px,
+        90px 90px,
+        cover;
+
+    background-position: center;
+}
+
+/* ================================
+   ABOUT
+================================ */
+
+.about-gradient {
+    background-color: #061321;
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 50% 45%,
+            #0B2F4F 0%,
+            #08233B 42%,
+            #061321 100%
+        );
+
+    background-size:
+        126px 112px,
+        126px 112px,
+        cover;
+
+    background-position: center;
+}
+
+/* ================================
+   SKILLS
+================================ */
+
+.skills-grid-background {
+    background-color: #071725;
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            135deg,
+            #08233B 0%,
+            #071725 55%,
+            #061321 100%
+        );
+
+    background-size:
+        126px 112px,
+        126px 112px,
+        cover;
+
+    background-position: center top;
+}
+
+/* ================================
+   PROJECTS
+================================ */
+
+.projects-grid-background {
+    background-color: #061321;
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 85% 45%,
+            #0B2F4F 0%,
+            #08233B 35%,
+            #061321 78%
+        );
+
+    background-size:
+        126px 112px,
+        126px 112px,
+        cover;
+
+    background-position: center;
+}
+
+/* ================================
+   ACHIEVEMENTS
+================================ */
+
+.achievements-gradient {
+    background-color: #061321;
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.04) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 65% 110%,
+            #0872AD 0%,
+            #0B2F4F 32%,
+            #08233B 60%,
+            #061321 100%
+        );
+
+    background-size:
+        126px 112px,
+        126px 112px,
+        cover;
+
+    background-position: center;
+}
+
+/* ================================
+   CONTACT
+================================ */
+
+.contact-gradient {
+    background-color: #061321;
+    background-image:
+        linear-gradient(
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(245, 245, 242, 0.035) 1px,
+            transparent 1px
+        ),
+        radial-gradient(
+            ellipse at 65% -10%,
+            #0872AD 0%,
+            #0B2F4F 32%,
+            #08233B 60%,
+            #061321 100%
+        );
+
+    background-size:
+        126px 112px,
+        126px 112px,
+        cover;
+
+    background-position: center;
+}
+
+/* ================================
+   GLASSMORPHISM
+================================ */
+
+.glass {
+    background: rgba(11, 47, 79, 0.42);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(245, 245, 242, 0.12);
+}
+
+.glass-hover {
+    transition:
+        background 300ms ease,
+        border-color 300ms ease,
+        transform 300ms ease;
+}
+
+.glass-hover:hover {
+    background: rgba(16, 53, 83, 0.58);
+    border-color: rgba(21, 150, 209, 0.55);
+    transform: translateY(-5px);
+}
+
+/* ================================
+   SHARED BUTTON STYLE
+================================ */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+    border-radius: 8px;
+
+    background: #0872AD;
+    color: #F5F5F2;
+
+    font-weight: 600;
+    transition: all 300ms ease;
+}
+
+.btn-primary:hover {
+    background: #1596D1;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(8, 114, 173, 0.25);
+}
+
+/* ================================
+   SCROLL PROGRESS
+================================ */
+
+.scroll-progress-track {
+    background: rgba(11, 47, 79, 0.8);
+}
+
+.scroll-progress-bar {
+    background: #0872AD;
+    box-shadow: 0 0 10px rgba(8, 114, 173, 0.7);
+}
+
+/* ================================
+   REVEAL ANIMATION
+================================ */
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .reveal-motion {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}
