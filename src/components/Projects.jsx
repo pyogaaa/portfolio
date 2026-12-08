@@ -293,16 +293,17 @@ function Projects() {
                             aria-labelledby="project-modal-title"
                             tabIndex={-1}
                             className="
-                                w-full max-w-5xl
-                                h-[90vh]
-                                bg-[#0B2F4F]/65
-                                backdrop-blur-xl
-                                border border-[#1596D1]/30
-                                rounded-xl
-                                shadow-[0_0_40px_rgba(8,114,173,0.15)]
-                                overflow-hidden
-                                flex flex-col
-                            "
+    w-full max-w-5xl
+    max-h-[90vh]
+    h-fit
+    bg-[#0B2F4F]/65
+    backdrop-blur-xl
+    border border-[#1596D1]/30
+    rounded-xl
+    shadow-[0_0_40px_rgba(8,114,173,0.15)]
+    overflow-hidden
+    flex flex-col
+"
                             onClick={(event) => event.stopPropagation()}
                         >
 
@@ -330,49 +331,35 @@ function Projects() {
 
                                 <div className="flex items-center gap-2 shrink-0">
 
-
-                                    {/* Project Ownership / GitHub Button */}
+                                    {/* GitHub Button */}
                                     {selectedProject.ownership === "Personal Project" &&
-                                        selectedProject.githubUrl ? (
-                                        <a
-                                            href={selectedProject.githubUrl}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            onClick={(event) => event.stopPropagation()}
-                                            aria-label="View GitHub Repository"
-                                            title="View GitHub Repository"
-                                            className="
-            inline-flex items-center gap-2
-            px-3 py-2
-            rounded-lg
-            border border-white/15
-            text-dark
-            hover:text-accent
-            hover:border-accent
-            hover:bg-white/5
-            transition-all duration-300
-        "
-                                        >
-                                            <FaGithub size={18} />
-                                            <span className="text-sm font-medium">
-                                                GitHub
-                                            </span>
-                                        </a>
-                                    ) : (
-                                        <span
-                                            className="
-            inline-flex items-center gap-2
-            px-3 py-2
-            rounded-lg
-            border border-white/15
-            text-dark/70
-            text-sm font-medium
-        "
-                                        >
-                                            {selectedProject.ownership}
-                                        </span>
-                                    )}
+                                        selectedProject.githubUrl && (
+                                            <a
+                                                href={selectedProject.githubUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                onClick={(event) => event.stopPropagation()}
+                                                aria-label="View GitHub Repository"
+                                                title="View GitHub Repository"
+                                                className="
+                                                    inline-flex items-center gap-2
+                                                    px-3 py-2
+                                                    rounded-lg
+                                                    border border-white/15
+                                                    text-dark
+                                                    hover:text-accent
+                                                    hover:border-accent
+                                                    hover:bg-white/5
+                                                    transition-all duration-300
+                                                "
+                                            >
+                                                <FaGithub size={18} />
 
+                                                <span className="text-sm font-medium">
+                                                    GitHub
+                                                </span>
+                                            </a>
+                                        )}
 
                                     {/* Close Button */}
                                     <button
@@ -393,28 +380,30 @@ function Projects() {
                             </div>
 
 
-                            {/* Image Preview - Independent Scroll */}
+
+                            {/* Image Preview */}
                             <div
                                 tabIndex={0}
                                 aria-label="Project image preview"
                                 className="
-        flex-1 min-h-0
-        overflow-y-auto
-        overscroll-contain
-        hide-scrollbar
-        p-5 sm:p-8
-        bg-[#061321]/35
-    "
+    shrink-0
+    max-h-full
+    overflow-y-auto
+    overscroll-contain
+    hide-scrollbar
+    p-5 sm:p-8
+    bg-[#061321]/35
+"
                             >
                                 <img
                                     src={selectedProject.image}
                                     alt={selectedProject.name}
                                     className="
-            block
-            w-full
-            h-auto
-            object-contain
-        "
+    block
+    w-full
+    h-auto
+    object-contain
+"
                                 />
                             </div>
 
@@ -424,12 +413,11 @@ function Projects() {
                                 aria-label="Project description"
                                 className="
         shrink-0
-        max-h-[22vh]
         overflow-y-auto
         overscroll-contain
         hide-scrollbar
         px-5 sm:px-8
-        py-5
+        py-4
         bg-[#0B2F4F]/50
         border-t border-white/10
     "
@@ -438,14 +426,11 @@ function Projects() {
                                     About This Project
                                 </h4>
 
-                                <p className="
-        text-dark/75
-        leading-relaxed
-        text-sm sm:text-base
-    ">
+                                <p className="text-dark/75 leading-relaxed text-sm sm:text-base">
                                     {selectedProject.description}
                                 </p>
                             </div>
+
                         </div>
                     </div>
                 )}
