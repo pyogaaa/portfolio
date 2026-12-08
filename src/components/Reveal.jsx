@@ -12,11 +12,14 @@ function Reveal({ children, delay = 0 }) {
 
         const observer = new IntersectionObserver(
             ([entry]) => {
-                setIsVisible(entry.isIntersecting);
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(element);
+                }
             },
             {
                 threshold: 0.1,
-                rootMargin: "0px 0px -30px 0px",
+                rootMargin: "0px 0px -50px 0px",
             }
         );
 
@@ -29,7 +32,7 @@ function Reveal({ children, delay = 0 }) {
         <div
             ref={elementRef}
             style={{
-                transitionDelay: `${isVisible ? delay : 0}ms`,
+                transitionDelay: `${delay}ms`,
             }}
             className={`reveal-motion transition-[opacity,transform] duration-1000 ease-out motion-reduce:transition-none ${
                 isVisible
