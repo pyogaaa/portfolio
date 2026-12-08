@@ -1,0 +1,91 @@
+
+import { useEffect, useState } from "react";
+import {
+    FaInstagram,
+    FaLinkedin,
+    FaGithub,
+} from "react-icons/fa";
+
+function SocialSidebar() {
+    const [isContactSocialVisible, setIsContactSocialVisible] = useState(false);
+
+    const socialMedia = [
+        {
+            name: "Instagram",
+            url: "https://www.instagram.com/yogappratama/",
+            icon: <FaInstagram />,
+        },
+        {
+            name: "LinkedIn",
+            url: "https://www.linkedin.com/in/yoga-pratama-287a28392/",
+            icon: <FaLinkedin />,
+        },
+        {
+            name: "GitHub",
+            url: "https://github.com/pyogaaa",
+            icon: <FaGithub />,
+        },
+    ];
+
+    useEffect(() => {
+        const contactSocial = document.querySelector("#contact-social");
+
+        if (!contactSocial) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsContactSocialVisible(entry.isIntersecting);
+            },
+            {
+                threshold: 0.5,
+            }
+        );
+
+        observer.observe(contactSocial);
+
+        return () => observer.disconnect();
+    }, []);
+
+    return (
+        <div
+            className={`
+                hidden md:flex
+                fixed z-40
+                left-4 lg:left-6
+                top-1/2 -translate-y-1/2
+                flex-col gap-3
+                transition-all duration-300
+                ${
+                    isContactSocialVisible
+                        ? "opacity-0 invisible pointer-events-none"
+                        : "opacity-100 visible"
+                }
+            `}
+        >
+            {socialMedia.map((social) => (
+                <a
+                    key={social.name}
+                    href={social.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={social.name}
+                    title={social.name}
+                    className="
+                        w-10 h-10
+                        lg:w-12 lg:h-12
+                        rounded-lg
+                        border border-dark/20
+                        flex items-center justify-center
+                        text-dark text-xl
+                        glass glass-hover
+                        transition-all duration-300
+                    "
+                >
+                    {social.icon}
+                </a>
+            ))}
+        </div>
+    );
+}
+
+export default SocialSidebar;

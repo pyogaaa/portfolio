@@ -1,5 +1,10 @@
 
 import { useState, useEffect } from "react";
+import {
+    FaInstagram,
+    FaLinkedin,
+    FaGithub,
+} from "react-icons/fa";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -12,6 +17,24 @@ function Navbar() {
         { name: "Projects", href: "#projects" },
         { name: "Achievements", href: "#achievements" },
         { name: "Contact", href: "#contact" },
+    ];
+
+    const socialMedia = [
+        {
+            name: "Instagram",
+            url: "https://www.instagram.com/yogappratama/",
+            icon: <FaInstagram />,
+        },
+        {
+            name: "LinkedIn",
+            url: "https://www.linkedin.com/in/yoga-pratama-287a28392/",
+            icon: <FaLinkedin />,
+        },
+        {
+            name: "GitHub",
+            url: "https://github.com/pyogaaa",
+            icon: <FaGithub />,
+        },
     ];
 
     useEffect(() => {
@@ -37,12 +60,11 @@ function Navbar() {
 
     return (
         <nav className="
-    sticky top-0 z-50 w-full
-    -mb-[72px]
-    glass
-    text-dark
-    px-6 py-5
-">
+            sticky top-0 z-50 w-full
+            -mb-[72px]
+            glass text-dark
+            px-6 py-5
+        ">
             <div className="max-w-7xl mx-auto flex items-center justify-between">
 
                 {/* Logo */}
@@ -61,10 +83,11 @@ function Navbar() {
                                     ? "location"
                                     : undefined
                             }
-                            className={`relative text-sm transition-all duration-300 hover:text-accent ${activeSection === link.href.slice(1)
-                                    ? "text-accent font-semibold"
-                                    : "text-dark/70"
-                                }`}
+                            className={`relative text-sm transition-all duration-300 hover:text-accent ${
+                                activeSection === link.href.slice(1)
+                                    ? "text-accent font-bold"
+                                    : "text-dark/70 font-semibold hover:text-accent"
+                            }`}
                         >
                             {link.name}
                         </a>
@@ -89,19 +112,56 @@ function Navbar() {
                     mt-6 p-5
                     glass-light rounded-xl
                 ">
+                    {/* Navigation Links */}
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
                             href={link.href}
                             onClick={() => setIsOpen(false)}
-                            className={`text-sm transition-colors duration-300 ${activeSection === link.href.slice(1)
-                                    ? "text-accent font-semibold"
-                                    : "text-dark/70 hover:text-accent"
-                                }`}
+                            aria-current={
+                                activeSection === link.href.slice(1)
+                                    ? "location"
+                                    : undefined
+                            }
+                            className={`text-sm transition-all duration-300 ${
+                                activeSection === link.href.slice(1)
+                                    ? "text-accent font-bold"
+                                    : "text-dark/70 font-normal hover:text-accent"
+                            }`}
                         >
                             {link.name}
                         </a>
                     ))}
+
+                    {/* Social Media */}
+                    <div className="
+                        border-t border-dark/15
+                        pt-5 mt-1
+                        flex items-center gap-4
+                    ">
+                        {socialMedia.map((social) => (
+                            <a
+                                key={social.name}
+                                href={social.url}
+                                target="_blank"
+                                rel="noreferrer"
+                                aria-label={social.name}
+                                title={social.name}
+                                className="
+                                    w-10 h-10
+                                    rounded-lg
+                                    border border-dark/20
+                                    flex items-center justify-center
+                                    text-dark text-lg
+                                    glass glass-hover
+                                    hover:text-accent
+                                    transition-all duration-300
+                                "
+                            >
+                                {social.icon}
+                            </a>
+                        ))}
+                    </div>
                 </div>
             )}
         </nav>

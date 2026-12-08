@@ -1,5 +1,5 @@
 
-import { FaInstagram, FaWhatsapp, FaArrowRight } from "react-icons/fa";
+import { FaArrowRight } from "react-icons/fa";
 import Reveal from "./Reveal";
 
 function Hero() {
@@ -7,18 +7,6 @@ function Hero() {
         quote: "Who knows how beautiful it might be at the end of the road; what’s certain is that I’m still on the journey.",
         author: "Monkey D. Luffy",
     };
-    const socialMedia = [
-        {
-            name: "Instagram",
-            url: "https://www.instagram.com/yogappratama/",
-            icon: <FaInstagram />,
-        },
-        {
-            name: "WhatsApp",
-            url: "https://wa.me/6285942912546",
-            icon: <FaWhatsapp />,
-        },
-    ];
 
     return (
         <section
@@ -30,39 +18,9 @@ function Hero() {
                 text-dark
                 flex flex-col
                 justify-center
+                
             "
         >
-            {/* Social Media */}
-            <div className="
-                absolute left-6 top-1/2
-                -translate-y-1/2
-                hidden lg:flex
-                flex-col gap-4
-            ">
-                {socialMedia.map((social) => (
-                    <a
-                        key={social.name}
-                        href={social.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={social.name}
-                        className="
-                            w-12 h-12
-                            border border-dark/20
-                            rounded-lg
-                            flex items-center justify-center
-                            text-xl
-                            hover:bg-accent
-                            hover:border-accent
-                            hover:-translate-y-1
-                            transition-all duration-300
-                        "
-                    >
-                        {social.icon}
-                    </a>
-                ))}
-            </div>
-
             {/* Main Content */}
             <div className="
                 max-w-6xl
@@ -77,7 +35,6 @@ function Hero() {
                 items-center
                 gap-12
             ">
-
                 {/* Text Content */}
                 <div className="text-center md:text-left">
                     <Reveal>
@@ -90,6 +47,7 @@ function Hero() {
                         ">
                             Welcome,
                         </p>
+
                         <h1 className="
                             text-4xl
                             md:text-5xl
@@ -116,13 +74,12 @@ function Hero() {
                             mx-auto
                             md:mx-0
                         ">
-                            Flutter Mobile Developer, AI & Deep Learning
-                            Enthusiast, and Junior Game Developer.
                             I build digital experiences through technology
                             and creative problem-solving.
                         </p>
                     </Reveal>
 
+                    {/* Explore Button */}
                     <Reveal delay={300}>
                         <a
                             href="#projects"
@@ -199,42 +156,37 @@ function Hero() {
 
             {/* Motto */}
             <Reveal delay={400}>
-                <div className="
-        w-full
-        px-6
-        pb-10
-        pt-6
-    ">
+                <div className="w-full px-3 pb-10 pt-6 ">
                     <div className="
-            max-w-6xl
-            mx-auto
-            border-t border-dark/15
-            pt-7
-            flex flex-col
-            justify-center
-            items-center
-            text-center
-            gap-2
-        ">
+                        max-w-6xl
+                        mx-auto
+                        border-t border-dark/15
+                        pt-7
+                        flex flex-col
+                        justify-center
+                        items-center
+                        text-center
+                        gap-2
+                    ">
                         <p className="
-                text-sm
-                sm:text-base
-                font-normal
-                tracking-normal
-                leading-relaxed
-                text-dark/70
-                max-w-3xl
-            ">
+                            text-sm
+                            sm:text-base
+                            font-normal
+                            tracking-normal
+                            leading-relaxed
+                            text-dark/70
+                            max-w-3xl
+                        ">
                             “{motto.quote}”
                         </p>
 
                         <p className="
-                text-xs
-                sm:text-base
-                font-medium
-                tracking-wide
-                text-dark/70
-            ">
+                            text-sm
+                            sm:text-base
+                            font-normal
+                            tracking-wide
+                            text-dark/70
+                        ">
                             ({motto.author})
                         </p>
                     </div>

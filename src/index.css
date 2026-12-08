@@ -240,6 +240,16 @@ a {
     background-position: center;
 }
 
+/* Menyembunyikan scrollbar tanpa menonaktifkan scroll */
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
 /* ================================
    GLASSMORPHISM
 ================================ */

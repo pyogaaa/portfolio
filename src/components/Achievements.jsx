@@ -1,11 +1,13 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import { X } from "lucide-react";
 import { openDetail, closeDetail } from "./DetailNavigation";
 
 function Achievements() {
     const [selectedAchievement, setSelectedAchievement] = useState(null);
+    const modalRef = useRef(null);
+    const closeButtonRef = useRef(null);
 
     const achievements = [
         {
@@ -19,7 +21,7 @@ function Achievements() {
         },
     ];
 
-    // Membuka detail berdasarkan URL
+    // Sinkronisasi modal dengan URL
     useEffect(() => {
         const syncAchievementWithUrl = () => {
             const [type, slug] = window.location.hash
@@ -41,19 +43,88 @@ function Achievements() {
         syncAchievementWithUrl();
 
         window.addEventListener("popstate", syncAchievementWithUrl);
+        window.addEventListener("hashchange", syncAchievementWithUrl);
 
         return () => {
             window.removeEventListener("popstate", syncAchievementWithUrl);
+            window.removeEventListener("hashchange", syncAchievementWithUrl);
         };
     }, []);
 
-    // Membuka modal dan mengubah URL
+    // Mengunci halaman ketika modal aktif
+    useEffect(() => {
+        if (!selectedAchievement) return;
+
+        const previousOverflow = document.body.style.overflow;
+        const previousPaddingRight = document.body.style.paddingRight;
+
+        const scrollbarWidth =
+            window.innerWidth - document.documentElement.clientWidth;
+
+        document.body.style.overflow = "hidden";
+
+        if (scrollbarWidth > 0) {
+            document.body.style.paddingRight = `${scrollbarWidth}px`;
+        }
+
+        // Fokus diarahkan ke tombol close
+        closeButtonRef.current?.focus();
+
+        // Menutup modal dengan Escape
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") {
+                handleCloseAchievement();
+            }
+
+            // Mencegah navigasi keyboard keluar dari modal
+            if (event.key === "Tab" && modalRef.current) {
+                const focusableElements =
+                    modalRef.current.querySelectorAll(
+                        'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+                    );
+
+                const firstElement = focusableElements[0];
+                const lastElement =
+                    focusableElements[focusableElements.length - 1];
+
+                if (!firstElement || !lastElement) {
+                    event.preventDefault();
+                    return;
+                }
+
+                if (
+                    event.shiftKey &&
+                    document.activeElement === firstElement
+                ) {
+                    event.preventDefault();
+                    lastElement.focus();
+                } else if (
+                    !event.shiftKey &&
+                    document.activeElement === lastElement
+                ) {
+                    event.preventDefault();
+                    firstElement.focus();
+                }
+            }
+        };
+
+        document.addEventListener("keydown", handleKeyDown);
+
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            document.body.style.paddingRight = previousPaddingRight;
+
+            document.removeEventListener("keydown", handleKeyDown);
+        };
+    }, [selectedAchievement]);
+
+    // Membuka modal
     const handleOpenAchievement = (achievement) => {
         setSelectedAchievement(achievement);
         openDetail("achievements", achievement.slug);
     };
 
-    // Menutup modal dan mengembalikan URL
+    // Menutup modal
     const handleCloseAchievement = () => {
         setSelectedAchievement(null);
         closeDetail("achievements");
@@ -124,7 +195,6 @@ function Achievements() {
                                     focus-visible:ring-accent
                                 "
                             >
-                                {/* Achievement Image */}
                                 <div className="overflow-hidden">
                                     <img
                                         src={achievement.image}
@@ -139,7 +209,6 @@ function Achievements() {
                                     />
                                 </div>
 
-                                {/* Achievement Information */}
                                 <div className="p-6">
                                     <p className="text-accent text-sm font-semibold mb-3">
                                         {achievement.title}
@@ -164,14 +233,20 @@ function Achievements() {
                         className="
                             fixed inset-0
                             z-[200]
-                            bg-[#061321]/45
+                            bg-[#061321]/60
                             backdrop-blur-md
                             flex items-center justify-center
                             p-4
+                            overscroll-none
                         "
                         onClick={handleCloseAchievement}
                     >
                         <div
+                            ref={modalRef}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="achievement-modal-title"
+                            tabIndex={-1}
                             className="
                                 w-full max-w-5xl
                                 h-[85vh]
@@ -191,9 +266,13 @@ function Achievements() {
                                 px-5 py-4
                                 bg-[#0B2F4F]/30
                                 border-b border-white/15
+                                shrink-0
                             ">
                                 <div>
-                                    <h3 className="font-bold text-dark">
+                                    <h3
+                                        id="achievement-modal-title"
+                                        className="font-bold text-dark"
+                                    >
                                         {selectedAchievement.event}
                                     </h3>
 
@@ -203,6 +282,7 @@ function Achievements() {
                                 </div>
 
                                 <button
+                                    ref={closeButtonRef}
                                     onClick={handleCloseAchievement}
                                     aria-label="Close achievement preview"
                                     className="
@@ -221,6 +301,7 @@ function Achievements() {
                             <div className="
                                 flex-1 min-h-0
                                 overflow-auto
+                                overscroll-contain
                                 flex items-center justify-center
                                 p-4
                                 bg-[#061321]/35

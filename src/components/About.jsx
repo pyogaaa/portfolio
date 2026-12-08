@@ -28,11 +28,11 @@ function About() {
             logo: "/images/logo-artristik.png",
         },
         {
-            institution: "BAKORMA",
-            position: "Junior Game Developer",
+            institution: "Kompetisi Mahasiswa Informatika Politeknik Nasional",
+            position: "Pengembangan Aplikasi Permainan",
             startYear: "Juli 2025",
             endYear: "Oktober 2025",
-            logo: "/images/bakorma.png",
+            logo: "/images/kmipn-vii.png",
         },
     ];
 
@@ -56,9 +56,6 @@ function About() {
                     </h2>
 
                     <p className="text-dark/65 text-lg leading-relaxed max-w-3xl">
-                        I am an Informatics Engineering student passionate
-                        about mobile development, artificial intelligence,
-                        and game development.
                         I enjoy building applications, exploring new
                         technologies, and solving real-world problems
                         through technology.

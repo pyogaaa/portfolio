@@ -1,13 +1,14 @@
+
 import { ArrowUp } from "lucide-react";
-import Reveal from "./Reveal";
 
 function Footer() {
     return (
-        <footer className="bg-black text-dark py-8">
+        <footer className="glass text-white py-8 relative z-10">
             <div className="
                 max-w-6xl
                 mx-auto
                 px-6
+                md:pl-20
                 flex flex-col
                 md:flex-row
                 items-center
@@ -15,44 +16,42 @@ function Footer() {
                 gap-4
             ">
 
-                <Reveal>
-                    <h2 className="text-xl font-bold">
-                        Yoga Pratama
-                        <span className="text-accent">.</span>
-                    </h2>
-                </Reveal>
+                {/* Logo */}
+                <h2 className="text-xl font-bold text-white">
+                    Yoga Pratama
+                    <span className="text-accent">.</span>
+                </h2>
 
-                <Reveal delay={100}>
-                    <p className="text-dark/60 text-sm text-center">
-                        © 2026 Yoga Pratama. All rights reserved.
-                    </p>
-                </Reveal>
+                {/* Copyright */}
+                <p className="text-white/80 text-sm text-center">
+                    © 2026 Yoga Pratama. All rights reserved.
+                </p>
 
-                <Reveal delay={200}>
-                    <a
-                        href="#home"
+                {/* Back to Top */}
+                <a
+                    href="#home"
+                    className="
+                        group
+                        inline-flex
+                        items-center
+                        gap-2
+                        text-white/90
+                        font-medium
+                        hover:text-accent
+                        transition-colors duration-300
+                        cursor-pointer
+                    "
+                >
+                    Back to Top
+
+                    <ArrowUp
+                        size={20}
                         className="
-                            group
-                            inline-flex
-                            items-center
-                            gap-2
-                            text-dark/70
-                            font-medium
-                            hover:text-accent
-                            transition-colors duration-300
+                            transition-transform duration-300
+                            group-hover:-translate-y-1
                         "
-                    >
-                        Back to Top
-
-                        <ArrowUp
-                            size={20}
-                            className="
-                                transition-transform duration-300
-                                group-hover:-translate-y-1
-                            "
-                        />
-                    </a>
-                </Reveal>
+                    />
+                </a>
 
             </div>
         </footer>

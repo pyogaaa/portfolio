@@ -8,10 +8,12 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import ScrollToHash from "./components/ScrollToHash";
+import SocialSidebar from "./components/SocialSidebar";
 
 function App() {
   return (
     <div>
+      <SocialSidebar />
       <ScrollToHash />
       <ScrollProgress />
       <Navbar />
