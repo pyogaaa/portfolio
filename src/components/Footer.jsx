@@ -18,7 +18,7 @@ function Footer() {
 
                 {/* Logo */}
                 <h2 className="text-xl font-bold text-white">
-                    Yoga Pratama
+                    Yoga Pratama.
                     <span className="text-accent">.</span>
                 </h2>
 
