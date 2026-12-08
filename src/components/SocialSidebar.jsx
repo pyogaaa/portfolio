@@ -4,6 +4,7 @@ import {
     FaInstagram,
     FaLinkedin,
     FaGithub,
+    FaEnvelope,
 } from "react-icons/fa";
 
 function SocialSidebar() {
@@ -24,6 +25,11 @@ function SocialSidebar() {
             name: "GitHub",
             url: "https://github.com/pyogaaa",
             icon: <FaGithub />,
+        },
+        {
+            name: "Email",
+            url: "mailto:yogapratama0467@gmail.com",
+            icon: <FaEnvelope />,
         },
     ];
 
@@ -66,8 +72,8 @@ function SocialSidebar() {
                 <a
                     key={social.name}
                     href={social.url}
-                    target="_blank"
-                    rel="noreferrer"
+                    target={social.name === "Email" ? undefined : "_blank"}
+                    rel={social.name === "Email" ? undefined : "noreferrer"}
                     aria-label={social.name}
                     title={social.name}
                     className="

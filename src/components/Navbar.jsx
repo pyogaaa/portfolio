@@ -4,6 +4,7 @@ import {
     FaInstagram,
     FaLinkedin,
     FaGithub,
+    FaEnvelope,
 } from "react-icons/fa";
 
 function Navbar() {
@@ -34,6 +35,11 @@ function Navbar() {
             name: "GitHub",
             url: "https://github.com/pyogaaa",
             icon: <FaGithub />,
+        },
+        {
+            name: "Email",
+            url: "mailto:yogapratama0467@gmail.com",
+            icon: <FaEnvelope />,
         },
     ];
 
@@ -112,7 +118,6 @@ function Navbar() {
                     mt-6 p-5
                     glass-light rounded-xl
                 ">
-                    {/* Navigation Links */}
                     {navLinks.map((link) => (
                         <a
                             key={link.name}
@@ -143,8 +148,8 @@ function Navbar() {
                             <a
                                 key={social.name}
                                 href={social.url}
-                                target="_blank"
-                                rel="noreferrer"
+                                target={social.name === "Email" ? undefined : "_blank"}
+                                rel={social.name === "Email" ? undefined : "noreferrer"}
                                 aria-label={social.name}
                                 title={social.name}
                                 className="
