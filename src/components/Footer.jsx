@@ -28,28 +28,35 @@ function Footer() {
                 </p>
 
                 {/* Back to Top */}
+
                 <a
                     href="#home"
                     className="
-                        group
-                        inline-flex
-                        items-center
-                        gap-2
-                        text-white/90
-                        font-medium
-                        hover:text-accent
-                        transition-colors duration-300
-                        cursor-pointer
-                    "
+        group
+        inline-flex
+        items-center
+        gap-2
+        text-white/90
+        font-medium
+        text-sm
+        px-4 py-2.5
+        rounded-lg
+        border border-white/20
+        bg-white/5
+        hover:text-accent
+        hover:border-accent/50
+        transition-all duration-300
+        cursor-pointer
+    "
                 >
                     Back to Top
 
                     <ArrowUp
-                        size={20}
+                        size={18}
                         className="
-                            transition-transform duration-300
-                            group-hover:-translate-y-1
-                        "
+            transition-transform duration-300
+            group-hover:-translate-y-1
+        "
                     />
                 </a>
 

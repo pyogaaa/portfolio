@@ -89,11 +89,10 @@ function Navbar() {
                                     ? "location"
                                     : undefined
                             }
-                            className={`relative text-sm transition-all duration-300 hover:text-accent ${
-                                activeSection === link.href.slice(1)
+                            className={`relative text-sm transition-all duration-300 hover:text-accent ${activeSection === link.href.slice(1)
                                     ? "text-accent font-bold"
                                     : "text-dark/70 font-semibold hover:text-accent"
-                            }`}
+                                }`}
                         >
                             {link.name}
                         </a>
@@ -128,11 +127,17 @@ function Navbar() {
                                     ? "location"
                                     : undefined
                             }
-                            className={`text-sm transition-all duration-300 ${
-                                activeSection === link.href.slice(1)
-                                    ? "text-accent font-bold"
+                            className={`
+    text-sm
+    px-3 py-2.5
+    rounded-lg
+    border border-dark/15
+    transition-all duration-300
+    ${activeSection === link.href.slice(1)
+                                    ? "text-accent font-bold border-accent/40"
                                     : "text-dark/70 font-normal hover:text-accent"
-                            }`}
+                                }
+`}
                         >
                             {link.name}
                         </a>
