@@ -69,7 +69,8 @@ function Skills() {
     return (
         <section
             id="skills"
-            className="skills-grid-background text-dark py-24"
+            className="skills-grid-background text-dark py-24 sm:pl-8
+    md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6">
                 <Reveal>

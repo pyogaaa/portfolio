@@ -11,7 +11,8 @@ function Contact() {
     return (
         <section
             id="contact"
-            className="contact-gradient text-dark py-28"
+            className="contact-gradient text-dark py-28 sm:pl-8
+    md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6 text-center">
 

@@ -39,7 +39,8 @@ function About() {
     return (
         <section
             id="about"
-            className="about-gradient text-dark py-28"
+            className="about-gradient text-dark py-28 sm:pl-8
+    md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6">
 

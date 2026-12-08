@@ -133,7 +133,8 @@ function Achievements() {
     return (
         <section
             id="achievements"
-            className="achievements-gradient text-dark py-24"
+            className="achievements-gradient text-dark py-24 sm:pl-8
+    md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6">
 
@@ -248,16 +249,17 @@ function Achievements() {
                             aria-labelledby="achievement-modal-title"
                             tabIndex={-1}
                             className="
-                                w-full max-w-5xl
-                                h-[85vh]
-                                bg-[#0B2F4F]/65
-                                backdrop-blur-xl
-                                border border-[#1596D1]/30
-                                rounded-xl
-                                shadow-[0_0_40px_rgba(8,114,173,0.15)]
-                                overflow-hidden
-                                flex flex-col
-                            "
+    w-full max-w-5xl
+    h-fit max-h-[85vh]
+    md:h-[85vh]
+    bg-[#0B2F4F]/65
+    backdrop-blur-xl
+    border border-[#1596D1]/30
+    rounded-xl
+    shadow-[0_0_40px_rgba(8,114,173,0.15)]
+    overflow-hidden
+    flex flex-col
+"
                             onClick={(event) => event.stopPropagation()}
                         >
                             {/* Modal Header */}
@@ -299,22 +301,28 @@ function Achievements() {
 
                             {/* Image Preview */}
                             <div className="
-                                flex-1 min-h-0
-                                overflow-auto
-                                overscroll-contain
-                                flex items-center justify-center
-                                p-4
-                                bg-[#061321]/35
-                            ">
+    flex-1 min-h-0
+    max-h-[calc(85vh-80px)]
+    md:max-h-none
+    overflow-auto
+    overscroll-contain
+    flex items-center justify-center
+    p-3 sm:p-4
+    bg-[#061321]/35
+">
                                 <img
                                     src={selectedAchievement.document}
                                     alt={selectedAchievement.title}
                                     className="
-                                        max-w-full
-                                        max-h-full
-                                        object-contain
-                                        rounded-lg
-                                    "
+            block
+            max-w-full
+            max-h-[calc(85vh-120px)]
+            md:max-h-full
+            w-auto
+            h-auto
+            object-contain
+            rounded-lg
+        "
                                 />
                             </div>
                         </div>

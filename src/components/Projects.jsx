@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import { X } from "lucide-react";
-import { FaGithub } from "react-icons/fa";
+import { FaGithub, FaBuilding, FaBriefcase } from "react-icons/fa";
 import { openDetail, closeDetail } from "./DetailNavigation";
 
 const projects = [
@@ -178,7 +178,8 @@ function Projects() {
     return (
         <section
             id="projects"
-            className="projects-grid-background text-dark py-24"
+            className="projects-grid-background text-dark py-24 sm:pl-8
+    md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6">
 
@@ -195,7 +196,13 @@ function Projects() {
                 </Reveal>
 
                 {/* Projects Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="
+    grid
+    grid-cols-1
+    md:grid-cols-2
+    xl:grid-cols-3
+    gap-6 lg:gap-8
+">
                     {projects.map((project, index) => (
                         <div
                             key={project.slug}
@@ -232,17 +239,18 @@ function Projects() {
                                         focus-visible:ring-accent
                                     "
                                 >
-                                    <div className="overflow-hidden">
+                                    <div className="aspect-video w-full overflow-hidden">
                                         <img
                                             src={project.image}
                                             alt={project.name}
                                             className="
-                                                w-full
-                                                aspect-video
-                                                object-cover
-                                                group-hover:scale-105
-                                                transition-transform duration-500
-                                            "
+            w-full h-full
+            object-cover
+            object-top
+            scale-110
+            group-hover:scale-115
+            transition-transform duration-500
+        "
                                         />
                                     </div>
 
@@ -260,9 +268,10 @@ function Projects() {
                                         </h3>
 
                                         <p className="
-                                            text-dark/65 text-sm
-                                            leading-relaxed
-                                        ">
+    text-dark/65 text-sm
+    leading-relaxed
+    line-clamp-3
+">
                                             {project.description}
                                         </p>
                                     </div>
@@ -294,8 +303,9 @@ function Projects() {
                             tabIndex={-1}
                             className="
     w-full max-w-5xl
-    max-h-[90vh]
-    h-fit
+h-[68dvh]
+max-h-[680px]
+min-h-[380px]
     bg-[#0B2F4F]/65
     backdrop-blur-xl
     border border-[#1596D1]/30
@@ -309,30 +319,47 @@ function Projects() {
 
                             {/* Modal Header */}
                             <div className="
-                                flex items-center justify-between
-                                gap-4
-                                px-5 py-4
-                                bg-[#0B2F4F]/30
-                                border-b border-white/15
-                                shrink-0
-                            ">
-                                <div className="min-w-0">
+    flex items-start justify-between
+    gap-2 sm:gap-4
+    px-3 py-3 sm:px-5 sm:py-4
+    bg-[#0B2F4F]/30
+    border-b border-white/15
+    shrink-0
+">
+                                {/* Project Information */}
+                                <div className="min-w-0 flex-1">
                                     <h3
                                         id="project-modal-title"
-                                        className="text-xl font-bold text-dark truncate"
+                                        className="
+                text-base sm:text-xl
+                font-bold text-dark
+                leading-snug
+                whitespace-normal
+                break-words
+            "
                                     >
                                         {selectedProject.name}
                                     </h3>
 
-                                    <p className="text-dark/70 text-sm mt-1">
+                                    <p className="
+            text-dark/70
+            text-xs sm:text-sm
+            mt-1
+            leading-relaxed
+        ">
                                         {selectedProject.category}
                                     </p>
                                 </div>
 
-                                <div className="flex items-center gap-2 shrink-0">
+                                {/* Ownership & Actions */}
+                                <div className="
+        flex items-center
+        gap-1.5 sm:gap-2
+        shrink-0
+    ">
 
-                                    {/* GitHub Button */}
-                                    {selectedProject.ownership === "Personal Project" &&
+                                    {/* Project Ownership */}
+                                    {selectedProject.ownership === "Personal Project" ? (
                                         selectedProject.githubUrl && (
                                             <a
                                                 href={selectedProject.githubUrl}
@@ -342,24 +369,49 @@ function Projects() {
                                                 aria-label="View GitHub Repository"
                                                 title="View GitHub Repository"
                                                 className="
-                                                    inline-flex items-center gap-2
-                                                    px-3 py-2
-                                                    rounded-lg
-                                                    border border-white/15
-                                                    text-dark
-                                                    hover:text-accent
-                                                    hover:border-accent
-                                                    hover:bg-white/5
-                                                    transition-all duration-300
-                                                "
+                        inline-flex items-center gap-1.5
+                        px-2 sm:px-3
+                        py-2
+                        rounded-lg
+                        border border-white/15
+                        text-dark
+                        hover:text-accent
+                        hover:border-accent
+                        hover:bg-white/5
+                        transition-all duration-300
+                    "
                                             >
-                                                <FaGithub size={18} />
+                                                <FaGithub size={17} />
 
-                                                <span className="text-sm font-medium">
+                                                <span className="hidden sm:inline text-sm font-medium">
                                                     GitHub
                                                 </span>
                                             </a>
-                                        )}
+                                        )
+                                    ) : (
+                                        <div className="
+                inline-flex items-center gap-1.5
+                px-2 sm:px-3
+                py-2
+                rounded-lg
+                border border-white/15
+                text-dark/80
+                bg-white/5
+            ">
+                                            {selectedProject.ownership === "Company Internship Project" ? (
+                                                <FaBuilding size={15} />
+                                            ) : (
+                                                <FaBriefcase size={15} />
+                                            )}
+
+                                            <span className="text-[10px] sm:text-sm font-medium whitespace-nowrap">
+                                                {selectedProject.ownership === "Company Internship Project"
+                                                    ? "Company"
+                                                    : "Client"
+                                                }
+                                            </span>
+                                        </div>
+                                    )}
 
                                     {/* Close Button */}
                                     <button
@@ -367,75 +419,105 @@ function Projects() {
                                         onClick={handleCloseProject}
                                         aria-label="Close project preview"
                                         className="
-                                            p-2 rounded-lg
-                                            text-dark
-                                            hover:bg-white/10
-                                            hover:text-accent
-                                            transition-colors
-                                        "
+                p-2 rounded-lg
+                text-dark
+                hover:bg-white/10
+                hover:text-accent
+                transition-colors
+            "
                                     >
-                                        <X size={22} />
+                                        <X size={20} />
                                     </button>
                                 </div>
                             </div>
 
 
 
-                            {/* Image Preview */}
-                            <div
-                                tabIndex={0}
-                                aria-label="Project image preview"
-                                className="
-    shrink-0
-    max-h-full
+
+
+
+                            {/* Modal Content - Independent Scroll */}
+                            <div className="
+    flex-1 min-h-0
+    grid
+    grid-rows-[minmax(0,1fr)_minmax(0,1fr)]
+    content-start
+    md:grid-rows-1
+    md:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]
+    md:content-stretch
+">
+
+
+
+
+                                <div className="
+    min-h-0 min-w-0
     overflow-y-auto
+    overflow-x-hidden
     overscroll-contain
     hide-scrollbar
-    p-5 sm:p-8
     bg-[#061321]/35
-"
-                            >
-                                <img
-                                    src={selectedProject.image}
-                                    alt={selectedProject.name}
-                                    className="
-    block
-    w-full
-    h-auto
-    object-contain
-"
-                                />
+">
+                                    <div className="
+        w-full
+        h-fit
+        flex justify-center items-start
+        p-2 sm:p-3 md:p-4
+    ">
+                                        <img
+                                            src={selectedProject.image}
+                                            alt={selectedProject.name}
+                                            className="
+                block
+                w-auto
+                h-auto
+                max-w-full
+                object-contain
+                rounded-lg
+            "
+                                        />
+                                    </div>
+                                </div>
+
+
+                                {/* Description */}
+
+                                <div className="
+    min-h-0 min-w-0
+    h-full
+    overflow-y-auto
+    overflow-x-hidden
+    overscroll-contain
+    hide-scrollbar
+    px-4 py-4 sm:p-6
+    bg-[#0B2F4F]/50
+    border-t md:border-t-0
+    md:border-l
+    border-white/10
+">
+                                    <h4 className="text-sm font-semibold text-accent mb-3">
+                                        About This Project
+                                    </h4>
+
+                                    <p className="
+        text-dark/75
+        leading-relaxed
+        text-sm sm:text-base
+        break-words
+    ">
+                                        {selectedProject.description}
+                                    </p>
+                                </div>
                             </div>
 
-                            {/* Description */}
-                            <div
-                                tabIndex={0}
-                                aria-label="Project description"
-                                className="
-        shrink-0
-        overflow-y-auto
-        overscroll-contain
-        hide-scrollbar
-        px-5 sm:px-8
-        py-4
-        bg-[#0B2F4F]/50
-        border-t border-white/10
-    "
-                            >
-                                <h4 className="text-sm font-semibold text-accent mb-3">
-                                    About This Project
-                                </h4>
-
-                                <p className="text-dark/75 leading-relaxed text-sm sm:text-base">
-                                    {selectedProject.description}
-                                </p>
-                            </div>
 
                         </div>
+
+
                     </div>
                 )}
             </div>
-        </section>
+        </section >
     );
 }
 

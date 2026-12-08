@@ -18,8 +18,8 @@ function Hero() {
                 text-dark
                 flex flex-col
                 justify-center
-                
-            "
+                sm:pl-8
+    md:pl-12"
         >
             {/* Main Content */}
             <div className="
