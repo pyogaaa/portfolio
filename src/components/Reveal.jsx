@@ -15,8 +15,8 @@ function Reveal({ children, delay = 0 }) {
                 setIsVisible(entry.isIntersecting);
             },
             {
-                threshold: 0,
-                rootMargin: "-120px 0px -120px 0px",
+                threshold: 0.01,
+                rootMargin: "0px",
             }
         );
 
