@@ -15,7 +15,6 @@ function App() {
     <div>
       <SocialSidebar />
       <ScrollToHash />
-      <ScrollProgress />
       <Navbar />
       <Hero />
       <About />

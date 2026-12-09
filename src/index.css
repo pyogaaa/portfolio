@@ -340,3 +340,13 @@ a {
         scroll-behavior: auto;
     }
 }
+
+@property --progress {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+nav > div > div:first-child {
+    transition: --progress 150ms linear;
+}

@@ -12,16 +12,14 @@ function ScrollProgress() {
                 document.documentElement.scrollHeight -
                 window.innerHeight;
 
-            const progress =
-                documentHeight > 0
-                    ? (scrollTop / documentHeight) * 100
-                    : 0;
+            const progress = documentHeight > 0
+                ? (scrollTop / documentHeight) * 100
+                : 0;
 
             setScrollProgress(progress);
         };
 
         window.addEventListener("scroll", updateScrollProgress);
-
         updateScrollProgress();
 
         return () => {
@@ -30,19 +28,31 @@ function ScrollProgress() {
     }, []);
 
     return (
-        <div className="fixed top-0 left-0 w-full h-1 bg-secondary/70 z-[100]">
-            <div
-                className="
-                    h-full
-                    bg-accent
-                    shadow-[0_0_10px_rgba(8,114,173,0.7)]
-                    transition-[width]
-                    duration-150
-                    ease-out
-                "
-                style={{ width: `${scrollProgress}%` }}
-            />
-        </div>
+        <div
+            className="
+                absolute
+                -inset-[1px]
+                rounded-[inherit]
+                pointer-events-none
+                z-20
+            "
+            style={{
+                background: `conic-gradient(
+                    from -90deg,
+                    #0872AD 0%,
+                    #0872AD ${scrollProgress}%,
+                    transparent ${scrollProgress}%,
+                    transparent 100%
+                )`,
+                padding: "2px",
+                mask: `
+                    linear-gradient(#fff 0 0) content-box,
+                    linear-gradient(#fff 0 0)
+                `,
+                maskComposite: "exclude",
+                WebkitMaskComposite: "xor",
+            }}
+        />
     );
 }
 

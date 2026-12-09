@@ -6,6 +6,7 @@ import {
     FaGithub,
     FaEnvelope,
 } from "react-icons/fa";
+import ScrollProgress from "./ScrollProgress";
 
 function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
@@ -64,100 +65,111 @@ function Navbar() {
         return () => observer.disconnect();
     }, []);
 
+
     return (
         <nav className="
-            sticky top-0 z-50 w-full
-            -mb-[72px]
-            glass text-dark
-            px-6 py-5
-        ">
-            <div className="max-w-7xl mx-auto flex items-center justify-between">
+    fixed top-0 left-0
+    w-full
+    z-50
+    px-4 sm:px-6
+    py-3
+    pointer-events-none
+">
+            <div className="
+    relative isolate
+    max-w-7xl
+    mx-auto
+    glass
+    text-dark
+    rounded-2xl
+    px-6 py-4
+    pointer-events-auto
+   
+">
+                <ScrollProgress />
+                <div className="flex items-center justify-between relative z-10">
 
-                {/* Logo */}
-                <h1 className="text-2xl font-bold tracking-tight">
-                    Portfolio<span className="text-accent">.</span>
-                </h1>
+                    {/* Logo */}
+                    <h1 className="text-2xl font-bold tracking-tight">
+                        Portfolio<span className="text-accent">.</span>
+                    </h1>
 
-                {/* Desktop Navigation */}
-                <div className="hidden md:flex items-center gap-8">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            aria-current={
-                                activeSection === link.href.slice(1)
-                                    ? "location"
-                                    : undefined
-                            }
-                            className={`relative text-sm transition-all duration-300 hover:text-accent ${activeSection === link.href.slice(1)
+                    {/* Desktop Navigation */}
+                    <div className="hidden md:flex items-center gap-8">
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.name}
+                                href={link.href}
+                                aria-current={
+                                    activeSection === link.href.slice(1)
+                                        ? "location"
+                                        : undefined
+                                }
+                                className={`relative text-sm transition-all duration-300 hover:text-accent ${activeSection === link.href.slice(1)
                                     ? "text-accent font-bold"
                                     : "text-dark/70 font-semibold hover:text-accent"
-                                }`}
-                        >
-                            {link.name}
-                        </a>
-                    ))}
+                                    }`}
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+                    </div>
+
+                    {/* Mobile Button */}
+                    <button
+                        onClick={() => setIsOpen(!isOpen)}
+                        aria-label="Toggle navigation"
+                        aria-expanded={isOpen}
+                        className="md:hidden text-2xl text-dark hover:text-accent transition-colors duration-300"
+                    >
+                        {isOpen ? "✕" : "☰"}
+                    </button>
                 </div>
 
-                {/* Mobile Button */}
-                <button
-                    onClick={() => setIsOpen(!isOpen)}
-                    aria-label="Toggle navigation"
-                    aria-expanded={isOpen}
-                    className="md:hidden text-2xl text-dark hover:text-accent transition-colors duration-300"
-                >
-                    {isOpen ? "✕" : "☰"}
-                </button>
-            </div>
-
-            {/* Mobile Navigation */}
-            {isOpen && (
-                <div className="
-                    md:hidden flex flex-col gap-5
-                    mt-6 p-5
-                    glass-light rounded-xl
-                ">
-                    {navLinks.map((link) => (
-                        <a
-                            key={link.name}
-                            href={link.href}
-                            onClick={() => setIsOpen(false)}
-                            aria-current={
-                                activeSection === link.href.slice(1)
-                                    ? "location"
-                                    : undefined
-                            }
-                            className={`
-    text-sm
-    px-3 py-2.5
-    rounded-lg
-    border border-dark/15
-    transition-all duration-300
-    ${activeSection === link.href.slice(1)
-                                    ? "text-accent font-bold border-accent/40"
-                                    : "text-dark/70 font-normal hover:text-accent"
-                                }
-`}
-                        >
-                            {link.name}
-                        </a>
-                    ))}
-
-                    {/* Social Media */}
+                {/* Mobile Navigation */}
+                {isOpen && (
                     <div className="
-                        border-t border-dark/15
-                        pt-5 mt-1
-                        flex items-center gap-4
-                    ">
-                        {socialMedia.map((social) => (
+                    md:hidden flex flex-col gap-3
+                    mt-5 pt-4
+                    border-t border-dark/15
+                ">
+                        {navLinks.map((link) => (
                             <a
-                                key={social.name}
-                                href={social.url}
-                                target={social.name === "Email" ? undefined : "_blank"}
-                                rel={social.name === "Email" ? undefined : "noreferrer"}
-                                aria-label={social.name}
-                                title={social.name}
-                                className="
+                                key={link.name}
+                                href={link.href}
+                                onClick={() => setIsOpen(false)}
+                                aria-current={
+                                    activeSection === link.href.slice(1)
+                                        ? "location"
+                                        : undefined
+                                }
+                                className={`
+                                text-sm
+                                px-3 py-2.5
+                                rounded-lg
+                                border border-dark/15
+                                transition-all duration-300
+                                ${activeSection === link.href.slice(1)
+                                        ? "text-accent font-bold border-accent/40"
+                                        : "text-dark/70 font-normal hover:text-accent"
+                                    }
+                            `}
+                            >
+                                {link.name}
+                            </a>
+                        ))}
+
+                        {/* Social Media */}
+                        <div className="flex items-center gap-4 pt-3">
+                            {socialMedia.map((social) => (
+                                <a
+                                    key={social.name}
+                                    href={social.url}
+                                    target={social.name === "Email" ? undefined : "_blank"}
+                                    rel={social.name === "Email" ? undefined : "noreferrer"}
+                                    aria-label={social.name}
+                                    title={social.name}
+                                    className="
                                     w-10 h-10
                                     rounded-lg
                                     border border-dark/20
@@ -167,15 +179,17 @@ function Navbar() {
                                     hover:text-accent
                                     transition-all duration-300
                                 "
-                            >
-                                {social.icon}
-                            </a>
-                        ))}
+                                >
+                                    {social.icon}
+                                </a>
+                            ))}
+                        </div>
                     </div>
-                </div>
-            )}
+                )}
+            </div>
         </nav>
     );
+
 }
 
 export default Navbar;
