@@ -56,11 +56,7 @@ function About() {
                         digital experiences.
                     </h2>
 
-                    <p className="text-dark/65 text-lg leading-relaxed max-w-3xl">
-                        I enjoy building applications, exploring new
-                        technologies, and solving real-world problems
-                        through technology.
-                    </p>
+                    
                 </Reveal>
 
                 {/* Information Cards */}
