@@ -254,6 +254,7 @@ a {
    GLASSMORPHISM
 ================================ */
 
+
 .glass {
     background: rgba(11, 47, 79, 0.42);
     backdrop-filter: blur(20px);

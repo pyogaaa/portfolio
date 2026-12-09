@@ -1,5 +1,10 @@
 
-import { FaArrowRight } from "react-icons/fa";
+import {
+    FaArrowRight,
+    FaFileAlt,
+    FaDownload
+} from "react-icons/fa";
+
 import Reveal from "./Reveal";
 
 function Hero() {
@@ -19,30 +24,33 @@ function Hero() {
                 flex flex-col
                 justify-center
                 sm:pl-8
-    md:pl-12"
+                md:pl-12
+            "
         >
             {/* Main Content */}
             <div className="
                 max-w-6xl
                 mx-auto
                 w-full
-                px-6
-                pt-28
-                pb-12
+                px-5 sm:px-6
+                pt-24 sm:pt-28
+                pb-10 sm:pb-12
                 flex-1
                 grid grid-cols-1
                 md:grid-cols-2
                 items-center
-                gap-12
+                gap-10 md:gap-12
             ">
+
                 {/* Text Content */}
                 <div className="text-center md:text-left">
+
                     <Reveal>
                         <p className="
                             text-accent
                             font-semibold
                             tracking-widest
-                            text-xl md:text-2xl
+                            text-lg md:text-xl
                             mb-2
                         ">
                             Welcome,
@@ -50,33 +58,119 @@ function Hero() {
 
                         <h1 className="
                             text-4xl
-                            md:text-5xl
+                            sm:text-5xl
+                            md:text-6xl
                             font-bold
                             tracking-tight
                             leading-tight
                         ">
-                            I'm Yoga,
-                            <br />
-                            <span className="italic">
-                                Informatics Engineering.
-                            </span>
+                            I'm Yoga<span className="text-accent">.</span>
                         </h1>
+
+                        <p className="
+                            mt-4
+                            max-w-lg
+                            mx-auto md:mx-0
+                            text-sm sm:text-base
+                            leading-relaxed
+                            text-dark/70
+                        ">
+                            Informatics student passionate about software
+                            development, artificial intelligence, and
+                            building meaningful digital solutions.
+                        </p>
                     </Reveal>
 
-                    <Reveal delay={150}>
-                        <p className="
-                            text-dark/70
-                            text-base
-                            sm:text-lg
-                            leading-relaxed
-                            max-w-xl
+                    {/* Resume & CV Buttons */}
+                    <Reveal delay={200}>
+                        <div className="
+                            flex
+                            flex-row
+                            justify-center
+                            md:justify-start
+                            items-center
+                            gap-3
                             mt-6
-                            mx-auto
-                            md:mx-0
                         ">
-                            I build digital experiences through technology
-                            and creative problem-solving.
-                        </p>
+
+                            {/* Resume */}
+                            <a
+                                href="/documents/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View Resume"
+                                className="
+                                    glass glass-hover
+                                    inline-flex
+                                    items-center
+                                    gap-2
+                                    px-3 sm:px-4
+                                    py-2
+                                    rounded-lg
+                                    text-dark
+                                    transition-all duration-300
+                                    group
+                                "
+                            >
+                                <span className="
+                                    flex items-center justify-center
+                                    w-8 h-8
+                                    rounded-md
+                                    bg-accent/20
+                                    text-blue-light
+                                    group-hover:bg-accent/30
+                                    transition-all duration-300
+                                ">
+                                    <FaFileAlt className="text-base" />
+                                </span>
+
+                                <span className="
+                                    text-xs sm:text-sm
+                                    font-semibold
+                                ">
+                                    Resume
+                                </span>
+                            </a>
+
+                            {/* CV */}
+                            <a
+                                href="/documents/cv.pdf"
+                                download
+                                aria-label="Download CV"
+                                className="
+                                    glass glass-hover
+                                    inline-flex
+                                    items-center
+                                    gap-2
+                                    px-3 sm:px-4
+                                    py-2
+                                    rounded-lg
+                                    text-dark
+                                    transition-all duration-300
+                                    group
+                                "
+                            >
+                                <span className="
+                                    flex items-center justify-center
+                                    w-8 h-8
+                                    rounded-md
+                                    bg-accent/20
+                                    text-blue-light
+                                    group-hover:bg-accent/30
+                                    transition-all duration-300
+                                ">
+                                    <FaDownload className="text-base" />
+                                </span>
+
+                                <span className="
+                                    text-xs sm:text-sm
+                                    font-semibold
+                                ">
+                                    CV
+                                </span>
+                            </a>
+
+                        </div>
                     </Reveal>
 
                     {/* Explore Button */}
@@ -86,12 +180,14 @@ function Hero() {
                             className="
                                 inline-flex
                                 items-center
-                                gap-3
-                                mt-8
-                                px-8 py-3.5
+                                gap-2
+                                mt-7
+                                px-6 sm:px-8
+                                py-3
                                 bg-accent
                                 text-dark
                                 rounded-lg
+                                text-sm sm:text-base
                                 font-semibold
                                 hover:brightness-110
                                 hover:-translate-y-1
@@ -108,6 +204,7 @@ function Hero() {
                             " />
                         </a>
                     </Reveal>
+
                 </div>
 
                 {/* Profile Image */}
@@ -120,10 +217,11 @@ function Hero() {
                     ">
                         <div className="
                             relative
-                            w-72 h-96
-                            sm:w-80 sm:h-[440px]
-                            lg:w-[380px] lg:h-[500px]
+                            w-64 h-80
+                            sm:w-72 sm:h-96
+                            lg:w-[360px] lg:h-[470px]
                         ">
+
                             {/* Decorative Border */}
                             <div className="
                                 absolute
@@ -149,19 +247,21 @@ function Hero() {
                                     transition-transform duration-500
                                 "
                             />
+
                         </div>
                     </div>
                 </Reveal>
+
             </div>
 
             {/* Motto */}
             <Reveal delay={400}>
-                <div className="w-full px-3 pb-10 pt-6 ">
+                <div className="w-full px-4 pb-8 sm:pb-10 pt-5">
                     <div className="
                         max-w-6xl
                         mx-auto
                         border-t border-dark/15
-                        pt-7
+                        pt-6
                         flex flex-col
                         justify-center
                         items-center
@@ -169,8 +269,9 @@ function Hero() {
                         gap-2
                     ">
                         <p className="
-                            text-sm
-                            sm:text-base
+                            text-xs
+                            sm:text-sm
+                            md:text-base
                             font-normal
                             tracking-normal
                             leading-relaxed
@@ -181,8 +282,9 @@ function Hero() {
                         </p>
 
                         <p className="
-                            text-sm
-                            sm:text-base
+                            text-xs
+                            sm:text-sm
+                            md:text-base
                             font-normal
                             tracking-wide
                             text-dark/70
@@ -192,6 +294,7 @@ function Hero() {
                     </div>
                 </div>
             </Reveal>
+
         </section>
     );
 }

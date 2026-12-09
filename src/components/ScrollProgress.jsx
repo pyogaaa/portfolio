@@ -34,7 +34,7 @@ function ScrollProgress() {
                 -inset-[1px]
                 rounded-[inherit]
                 pointer-events-none
-                z-20
+                z-0
             "
             style={{
                 background: `conic-gradient(
