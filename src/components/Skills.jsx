@@ -14,46 +14,14 @@ import Reveal from "./Reveal";
 
 function Skills() {
     const skills = [
-        {
-            name: "Flutter",
-            category: "Intermediate",
-            icon: <SiFlutter />,
-        },
-        {
-            name: "Dart",
-            category: "Intermediate",
-            icon: <SiDart />,
-        },
-        {
-            name: "Python",
-            category: "Intermediate",
-            icon: <SiPython />,
-        },
-        {
-            name: "React",
-            category: "Intermediate",
-            icon: <SiReact />,
-        },
-        {
-            name: "Laravel",
-            category: "Intermediate",
-            icon: <SiLaravel />,
-        },
-        {
-            name: "Firebase",
-            category: "Advanced",
-            icon: <SiFirebase />,
-        },
-        {
-            name: "MySQL",
-            category: "Advanced",
-            icon: <SiMysql />,
-        },
-        {
-            name: "Git",
-            category: "Advanced",
-            icon: <SiGit />,
-        },
+        { name: "Flutter", category: "Intermediate", icon: <SiFlutter /> },
+        { name: "Dart", category: "Intermediate", icon: <SiDart /> },
+        { name: "Python", category: "Intermediate", icon: <SiPython /> },
+        { name: "React", category: "Intermediate", icon: <SiReact /> },
+        { name: "Laravel", category: "Intermediate", icon: <SiLaravel /> },
+        { name: "Firebase", category: "Advanced", icon: <SiFirebase /> },
+        { name: "MySQL", category: "Advanced", icon: <SiMysql /> },
+        { name: "Git", category: "Advanced", icon: <SiGit /> },
     ];
 
     const sortedSkills = [...skills].sort((a, b) => {
@@ -69,40 +37,63 @@ function Skills() {
     return (
         <section
             id="skills"
-            className="skills-grid-background text-dark py-24 sm:pl-8
-    md:pl-12"
+            className="
+                skills-grid-background text-dark
+                py-16 sm:py-20 md:py-24
+                sm:pl-8 md:pl-12
+            "
         >
-            <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <Reveal>
-                    <h2 className="text-4xl font-bold mb-12">
+                    <h2 className="
+                        text-3xl sm:text-4xl
+                        font-bold mb-8 sm:mb-12
+                    ">
                         My Skills
                     </h2>
                 </Reveal>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                <div className="
+                    grid grid-cols-2
+                    sm:grid-cols-2
+                    md:grid-cols-3
+                    gap-3 sm:gap-5 md:gap-6
+                ">
                     {sortedSkills.map((skill, index) => (
                         <div key={skill.name}>
-                            <Reveal delay={index * 100}>
+                            <Reveal delay={index * 70}>
                                 <div className="
                                     h-full
                                     bg-black/50
                                     backdrop-blur-sm
                                     border border-white/10
-                                    p-6
-                                    rounded-xl
+                                    p-3 sm:p-5 md:p-6
+                                    rounded-lg sm:rounded-xl
                                     hover:border-accent
-                                    hover:-translate-y-2
+                                    hover:-translate-y-1 sm:hover:-translate-y-2
                                     transition-all duration-300
                                 ">
-                                    <div className="text-4xl text-accent mb-5">
+                                    <div className="
+                                        text-2xl sm:text-3xl md:text-4xl
+                                        text-accent
+                                        mb-3 sm:mb-4 md:mb-5
+                                    ">
                                         {skill.icon}
                                     </div>
 
-                                    <h3 className="text-xl font-bold mb-2 text-dark">
+                                    <h3 className="
+                                        text-sm sm:text-base md:text-xl
+                                        font-bold
+                                        mb-1 sm:mb-2
+                                        text-dark
+                                    ">
                                         {skill.name}
                                     </h3>
 
-                                    <p className="text-dark/60 text-sm">
+                                    <p className="
+                                        text-[11px] sm:text-xs md:text-sm
+                                        text-dark/60
+                                    ">
                                         {skill.category}
                                     </p>
                                 </div>

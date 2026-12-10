@@ -8,6 +8,7 @@ function Achievements() {
     const [selectedAchievement, setSelectedAchievement] = useState(null);
     const modalRef = useRef(null);
     const closeButtonRef = useRef(null);
+    const triggerRef = useRef(null);
 
     const achievements = [
         {
@@ -51,7 +52,7 @@ function Achievements() {
         };
     }, []);
 
-    // Mengunci halaman ketika modal aktif
+    // Pengelolaan fokus dan scroll ketika modal aktif
     useEffect(() => {
         if (!selectedAchievement) return;
 
@@ -67,44 +68,42 @@ function Achievements() {
             document.body.style.paddingRight = `${scrollbarWidth}px`;
         }
 
-        // Fokus diarahkan ke tombol close
         closeButtonRef.current?.focus();
 
-        // Menutup modal dengan Escape
         const handleKeyDown = (event) => {
             if (event.key === "Escape") {
                 handleCloseAchievement();
+                return;
             }
 
-            // Mencegah navigasi keyboard keluar dari modal
-            if (event.key === "Tab" && modalRef.current) {
-                const focusableElements =
-                    modalRef.current.querySelectorAll(
-                        'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-                    );
+            if (event.key !== "Tab" || !modalRef.current) return;
 
-                const firstElement = focusableElements[0];
-                const lastElement =
-                    focusableElements[focusableElements.length - 1];
+            const focusableElements =
+                modalRef.current.querySelectorAll(
+                    'button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+                );
 
-                if (!firstElement || !lastElement) {
-                    event.preventDefault();
-                    return;
-                }
+            const firstElement = focusableElements[0];
+            const lastElement =
+                focusableElements[focusableElements.length - 1];
 
-                if (
-                    event.shiftKey &&
-                    document.activeElement === firstElement
-                ) {
-                    event.preventDefault();
-                    lastElement.focus();
-                } else if (
-                    !event.shiftKey &&
-                    document.activeElement === lastElement
-                ) {
-                    event.preventDefault();
-                    firstElement.focus();
-                }
+            if (!firstElement || !lastElement) {
+                event.preventDefault();
+                return;
+            }
+
+            if (
+                event.shiftKey &&
+                document.activeElement === firstElement
+            ) {
+                event.preventDefault();
+                lastElement.focus();
+            } else if (
+                !event.shiftKey &&
+                document.activeElement === lastElement
+            ) {
+                event.preventDefault();
+                firstElement.focus();
             }
         };
 
@@ -115,11 +114,15 @@ function Achievements() {
             document.body.style.paddingRight = previousPaddingRight;
 
             document.removeEventListener("keydown", handleKeyDown);
+
+            // Kembalikan fokus ke kartu pembuka modal
+            triggerRef.current?.focus();
         };
     }, [selectedAchievement]);
 
     // Membuka modal
-    const handleOpenAchievement = (achievement) => {
+    const handleOpenAchievement = (achievement, event) => {
+        triggerRef.current = event.currentTarget;
         setSelectedAchievement(achievement);
         openDetail("achievements", achievement.slug);
     };
@@ -133,11 +136,9 @@ function Achievements() {
     return (
         <section
             id="achievements"
-            className="achievements-gradient text-dark py-24 sm:pl-8
-    md:pl-12"
+            className="achievements-gradient text-dark py-24 sm:pl-8 md:pl-12"
         >
             <div className="max-w-6xl mx-auto px-6">
-
                 {/* Section Heading */}
                 <Reveal>
                     <h2 className="text-4xl font-bold mb-4">
@@ -151,34 +152,30 @@ function Achievements() {
                 </Reveal>
 
                 {/* Achievement Cards */}
-                <div className={`
-                    grid gap-8
-                    ${achievements.length === 1
-                        ? "grid-cols-1"
-                        : "grid-cols-1 md:grid-cols-2"
-                    }
-                `}>
+                <div
+                    className={`
+                        grid gap-8
+                        ${
+                            achievements.length === 1
+                                ? "grid-cols-1"
+                                : "grid-cols-1 md:grid-cols-2"
+                        }
+                    `}
+                >
                     {achievements.map((achievement, index) => (
                         <Reveal
                             key={achievement.slug}
                             delay={index * 150}
                         >
-                            <div
-                                role="button"
-                                tabIndex={0}
-                                onClick={() =>
-                                    handleOpenAchievement(achievement)
+                            <button
+                                type="button"
+                                onClick={(event) =>
+                                    handleOpenAchievement(achievement, event)
                                 }
-                                onKeyDown={(event) => {
-                                    if (
-                                        event.key === "Enter" ||
-                                        event.key === " "
-                                    ) {
-                                        event.preventDefault();
-                                        handleOpenAchievement(achievement);
-                                    }
-                                }}
+                                aria-label={`View ${achievement.event} achievement details`}
                                 className="
+                                    block
+                                    text-left
                                     h-full
                                     max-w-xl w-full mx-auto
                                     bg-black/50
@@ -196,7 +193,7 @@ function Achievements() {
                                     focus-visible:ring-accent
                                 "
                             >
-                                <div className="overflow-hidden">
+                                <span className="block overflow-hidden">
                                     <img
                                         src={achievement.image}
                                         alt={achievement.title}
@@ -208,9 +205,9 @@ function Achievements() {
                                             transition-transform duration-500
                                         "
                                     />
-                                </div>
+                                </span>
 
-                                <div className="p-6">
+                                <span className="block p-6">
                                     <p className="text-accent text-sm font-semibold mb-3">
                                         {achievement.title}
                                     </p>
@@ -222,8 +219,8 @@ function Achievements() {
                                     <p className="text-dark/70 leading-relaxed">
                                         {achievement.description}
                                     </p>
-                                </div>
-                            </div>
+                                </span>
+                            </button>
                         </Reveal>
                     ))}
                 </div>
@@ -249,27 +246,29 @@ function Achievements() {
                             aria-labelledby="achievement-modal-title"
                             tabIndex={-1}
                             className="
-    w-full max-w-5xl
-    h-fit max-h-[85vh]
-    md:h-[85vh]
-    bg-[#0B2F4F]/65
-    backdrop-blur-xl
-    border border-[#1596D1]/30
-    rounded-xl
-    shadow-[0_0_40px_rgba(8,114,173,0.15)]
-    overflow-hidden
-    flex flex-col
-"
+                                w-full max-w-5xl
+                                h-fit max-h-[85vh]
+                                md:h-[85vh]
+                                bg-[#0B2F4F]/65
+                                backdrop-blur-xl
+                                border border-[#1596D1]/30
+                                rounded-xl
+                                shadow-[0_0_40px_rgba(8,114,173,0.15)]
+                                overflow-hidden
+                                flex flex-col
+                            "
                             onClick={(event) => event.stopPropagation()}
                         >
                             {/* Modal Header */}
-                            <div className="
-                                flex items-center justify-between
-                                px-5 py-4
-                                bg-[#0B2F4F]/30
-                                border-b border-white/15
-                                shrink-0
-                            ">
+                            <div
+                                className="
+                                    flex items-center justify-between
+                                    px-5 py-4
+                                    bg-[#0B2F4F]/30
+                                    border-b border-white/15
+                                    shrink-0
+                                "
+                            >
                                 <div>
                                     <h3
                                         id="achievement-modal-title"
@@ -285,6 +284,7 @@ function Achievements() {
 
                                 <button
                                     ref={closeButtonRef}
+                                    type="button"
                                     onClick={handleCloseAchievement}
                                     aria-label="Close achievement preview"
                                     className="
@@ -293,6 +293,9 @@ function Achievements() {
                                         hover:bg-white/10
                                         hover:text-accent
                                         transition-colors
+                                        focus-visible:outline-none
+                                        focus-visible:ring-2
+                                        focus-visible:ring-accent
                                     "
                                 >
                                     <X size={22} />
@@ -300,29 +303,31 @@ function Achievements() {
                             </div>
 
                             {/* Image Preview */}
-                            <div className="
-    flex-1 min-h-0
-    max-h-[calc(85vh-80px)]
-    md:max-h-none
-    overflow-auto
-    overscroll-contain
-    flex items-center justify-center
-    p-3 sm:p-4
-    bg-[#061321]/35
-">
+                            <div
+                                className="
+                                    flex-1 min-h-0
+                                    max-h-[calc(85vh-80px)]
+                                    md:max-h-none
+                                    overflow-auto
+                                    overscroll-contain
+                                    flex items-center justify-center
+                                    p-3 sm:p-4
+                                    bg-[#061321]/35
+                                "
+                            >
                                 <img
                                     src={selectedAchievement.document}
                                     alt={selectedAchievement.title}
                                     className="
-            block
-            max-w-full
-            max-h-[calc(85vh-120px)]
-            md:max-h-full
-            w-auto
-            h-auto
-            object-contain
-            rounded-lg
-        "
+                                        block
+                                        max-w-full
+                                        max-h-[calc(85vh-120px)]
+                                        md:max-h-full
+                                        w-auto
+                                        h-auto
+                                        object-contain
+                                        rounded-lg
+                                    "
                                 />
                             </div>
                         </div>

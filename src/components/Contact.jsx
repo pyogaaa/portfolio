@@ -56,7 +56,7 @@ function Contact() {
                     <a
                         href="https://mail.google.com/mail/?view=cm&fs=1&to=yogapratama0467@gmail.com"
                         target="_blank"
-                        rel="noreferrer"
+                        rel="noopener noreferrer"
                         className="
                             inline-flex
                             items-center
@@ -90,7 +90,7 @@ function Contact() {
                         <a
                             href="https://www.instagram.com/yogappratama/"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             aria-label="Instagram"
                             className="
                                 w-12 h-12
@@ -112,7 +112,7 @@ function Contact() {
                         <a
                             href="https://www.linkedin.com/in/yoga-pratama-287a28392/"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             aria-label="LinkedIn"
                             className="
                                 w-12 h-12
@@ -134,7 +134,7 @@ function Contact() {
                         <a
                             href="https://github.com/pyogaaa"
                             target="_blank"
-                            rel="noreferrer"
+                            rel="noopener noreferrer"
                             aria-label="GitHub"
                             className="
                                 w-12 h-12

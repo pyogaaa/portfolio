@@ -53,7 +53,8 @@ function SocialSidebar() {
     }, []);
 
     return (
-        <div
+        <aside
+            aria-label="Social media links"
             className={`
                 hidden md:flex
                 fixed z-40
@@ -73,7 +74,11 @@ function SocialSidebar() {
                     key={social.name}
                     href={social.url}
                     target={social.name === "Email" ? undefined : "_blank"}
-                    rel={social.name === "Email" ? undefined : "noreferrer"}
+                    rel={
+                        social.name === "Email"
+                            ? undefined
+                            : "noopener noreferrer"
+                    }
                     aria-label={social.name}
                     title={social.name}
                     className="
@@ -85,12 +90,15 @@ function SocialSidebar() {
                         text-dark text-xl
                         glass glass-hover
                         transition-all duration-300
+                        focus-visible:outline-none
+                        focus-visible:ring-2
+                        focus-visible:ring-accent
                     "
                 >
                     {social.icon}
                 </a>
             ))}
-        </div>
+        </aside>
     );
 }
 

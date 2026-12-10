@@ -43,6 +43,7 @@ function Projects() {
 
     const modalRef = useRef(null);
     const closeButtonRef = useRef(null);
+    const triggerRef = useRef(null);
 
     // Sinkronisasi modal dengan URL
     useEffect(() => {
@@ -138,11 +139,14 @@ function Projects() {
             document.body.style.paddingRight = previousPaddingRight;
 
             document.removeEventListener("keydown", handleKeyDown);
+
+            triggerRef.current?.focus();
         };
     }, [selectedProject]);
 
     // Membuka modal
-    const handleOpenProject = (project) => {
+    const handleOpenProject = (project, event) => {
+        triggerRef.current = event.currentTarget;
         setSelectedProject(project);
         openDetail("projects", project.slug);
     };
@@ -209,73 +213,73 @@ function Projects() {
                             className={getCardPosition(index)}
                         >
                             <Reveal delay={index * 150}>
-                                <div
-                                    role="button"
-                                    tabIndex={0}
-                                    onClick={() => handleOpenProject(project)}
-                                    onKeyDown={(event) => {
-                                        if (
-                                            event.key === "Enter" ||
-                                            event.key === " "
-                                        ) {
-                                            event.preventDefault();
-                                            handleOpenProject(project);
-                                        }
-                                    }}
+                                <button
+                                    type="button"
+                                    onClick={(event) =>
+                                        handleOpenProject(project, event)
+                                    }
+                                    aria-label={`View ${project.name} project details`}
                                     className="
-                                        h-full
-                                        bg-[#0B2F4F]/45
-                                        backdrop-blur-md
-                                        border border-white/10
-                                        rounded-xl
-                                        overflow-hidden
-                                        cursor-pointer
-                                        hover:border-accent
-                                        hover:-translate-y-2
-                                        transition-all duration-300
-                                        group
-                                        focus-visible:outline-none
-                                        focus-visible:ring-2
-                                        focus-visible:ring-accent
-                                    "
+                    block
+                    text-left
+                    h-full w-full
+                    bg-[#0B2F4F]/45
+                    backdrop-blur-md
+                    border border-white/10
+                    rounded-xl
+                    overflow-hidden
+                    cursor-pointer
+                    hover:border-accent
+                    hover:-translate-y-2
+                    transition-all duration-300
+                    group
+                    focus-visible:outline-none
+                    focus-visible:ring-2
+                    focus-visible:ring-accent
+                "
                                 >
-                                    <div className="aspect-video w-full overflow-hidden">
+                                    <span className="block aspect-video w-full overflow-hidden">
                                         <img
                                             src={project.image}
                                             alt={project.name}
                                             className="
-            w-full h-full
-            object-cover
-            object-top
-            scale-110
-            group-hover:scale-115
-            transition-transform duration-500
-        "
+                            w-full h-full
+                            object-cover
+                            object-top
+                            scale-110
+                            group-hover:scale-115
+                            transition-transform duration-500
+                        "
                                         />
-                                    </div>
+                                    </span>
 
-                                    <div className="p-6 flex flex-col">
-                                        <p className="
-                                            inline-block w-fit
-                                            text-accent text-xs
-                                            font-semibold mb-3
-                                        ">
+                                    <span className="block p-6">
+                                        <span className="
+                        block w-fit
+                        text-accent text-xs
+                        font-semibold mb-3
+                    ">
                                             {project.category}
-                                        </p>
+                                        </span>
 
-                                        <h3 className="text-xl font-bold mb-3 text-dark">
+                                        <span className="
+                        block text-xl
+                        font-bold mb-3
+                        text-dark
+                    ">
                                             {project.name}
-                                        </h3>
+                                        </span>
 
-                                        <p className="
-    text-dark/65 text-sm
-    leading-relaxed
-    line-clamp-3
-">
+                                        <span className="
+                        block
+                        text-dark/65 text-sm
+                        leading-relaxed
+                        line-clamp-3
+                    ">
                                             {project.description}
-                                        </p>
-                                    </div>
-                                </div>
+                                        </span>
+                                    </span>
+                                </button>
                             </Reveal>
                         </div>
                     ))}
@@ -416,15 +420,19 @@ min-h-[380px]
                                     {/* Close Button */}
                                     <button
                                         ref={closeButtonRef}
+                                        type="button"
                                         onClick={handleCloseProject}
                                         aria-label="Close project preview"
                                         className="
-                p-2 rounded-lg
-                text-dark
-                hover:bg-white/10
-                hover:text-accent
-                transition-colors
-            "
+        p-2 rounded-lg
+        text-dark
+        hover:bg-white/10
+        hover:text-accent
+        transition-colors
+        focus-visible:outline-none
+        focus-visible:ring-2
+        focus-visible:ring-accent
+    "
                                     >
                                         <X size={20} />
                                     </button>
