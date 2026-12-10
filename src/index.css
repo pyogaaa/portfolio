@@ -162,7 +162,7 @@ a {
             transparent 1px
         ),
         radial-gradient(
-            ellipse at 85% 45%,
+            ellipse at 50% 50%,
             #0B2F4F 0%,
             #08233B 35%,
             #061321 78%
@@ -193,7 +193,7 @@ a {
             transparent 1px
         ),
         radial-gradient(
-            ellipse at 65% 110%,
+            ellipse at 50% 50%,
             #0872AD 0%,
             #0B2F4F 32%,
             #08233B 60%,
@@ -225,7 +225,7 @@ a {
             transparent 1px
         ),
         radial-gradient(
-            ellipse at 65% -10%,
+            ellipse at 50% 50%,
             #0872AD 0%,
             #0B2F4F 32%,
             #08233B 60%,
@@ -239,6 +239,7 @@ a {
 
     background-position: center;
 }
+
 
 /* Menyembunyikan scrollbar tanpa menonaktifkan scroll */
 .hide-scrollbar {

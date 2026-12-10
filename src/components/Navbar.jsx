@@ -65,68 +65,46 @@ function Navbar() {
         return () => observer.disconnect();
     }, []);
 
-    // Menutup menu dengan tombol Escape
-    useEffect(() => {
-        const handleKeyDown = (event) => {
-            if (event.key === "Escape") {
-                setIsOpen(false);
-            }
-        };
-
-        document.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-            document.removeEventListener("keydown", handleKeyDown);
-        };
-    }, []);
-
     return (
-        <nav
-            aria-label="Main navigation"
-            className="
-                fixed top-0 left-0
-                w-full
-                z-50
-                px-4 sm:px-6
-                py-3
-                pointer-events-none
-            "
-        >
-            <div
-                className="
-                    relative isolate
-                    max-w-7xl
-                    mx-auto
-                    glass
-                    text-dark
+        <nav className="
+            fixed top-0 left-0
+            w-full
+            z-50
+            px-4 sm:px-6
+            py-3
+            pointer-events-none
+        ">
+            <div className="
+                relative isolate
+                max-w-7xl
+                mx-auto
+                glass
+                text-dark
+                rounded-2xl
+                px-6 py-4
+                pointer-events-auto
+            ">
+
+                {/* Scroll Progress - Layer Background */}
+                <div className="
+                    absolute
+                    inset-0
+                    z-0
                     rounded-2xl
-                    px-6 py-4
-                    pointer-events-auto
-                "
-            >
-                {/* Scroll Progress */}
-                <div
-                    className="
-                        absolute inset-0 z-0
-                        rounded-2xl
-                        pointer-events-none
-                    "
-                    aria-hidden="true"
-                >
+                    pointer-events-none
+                ">
                     <ScrollProgress />
                 </div>
 
-                {/* Navbar Content */}
+                {/* Navbar Content - Layer Foreground */}
                 <div className="relative z-10">
+
                     <div className="flex items-center justify-between">
+
                         {/* Logo */}
-                        <a
-                            href="#home"
-                            className="text-2xl font-bold tracking-tight"
-                            aria-label="Portfolio home"
-                        >
+                        <h1 className="text-2xl font-bold tracking-tight">
                             Portfolio<span className="text-accent">.</span>
-                        </a>
+                        </h1>
 
                         {/* Desktop Navigation */}
                         <div className="hidden md:flex items-center gap-8">
@@ -142,7 +120,7 @@ function Navbar() {
                                     className={`relative text-sm transition-all duration-300 hover:text-accent ${
                                         activeSection === link.href.slice(1)
                                             ? "text-accent font-bold"
-                                            : "text-dark/70 font-semibold"
+                                            : "text-dark/70 font-semibold hover:text-accent"
                                     }`}
                                 >
                                     {link.name}
@@ -152,25 +130,15 @@ function Navbar() {
 
                         {/* Mobile Button */}
                         <button
-                            type="button"
-                            onClick={() => setIsOpen((prev) => !prev)}
-                            aria-label={
-                                isOpen
-                                    ? "Close navigation menu"
-                                    : "Open navigation menu"
-                            }
+                            onClick={() => setIsOpen(!isOpen)}
+                            aria-label="Toggle navigation"
                             aria-expanded={isOpen}
-                            aria-controls="mobile-navigation"
                             className="
                                 md:hidden
                                 text-2xl
                                 text-dark
                                 hover:text-accent
                                 transition-colors duration-300
-                                focus-visible:outline-none
-                                focus-visible:ring-2
-                                focus-visible:ring-accent
-                                rounded-md
                             "
                         >
                             {isOpen ? "✕" : "☰"}
@@ -179,15 +147,12 @@ function Navbar() {
 
                     {/* Mobile Navigation */}
                     {isOpen && (
-                        <div
-                            id="mobile-navigation"
-                            className="
-                                md:hidden
-                                flex flex-col gap-3
-                                mt-5 pt-4
-                                border-t border-dark/15
-                            "
-                        >
+                        <div className="
+                            md:hidden
+                            flex flex-col gap-3
+                            mt-5 pt-4
+                            border-t border-dark/15
+                        ">
                             {navLinks.map((link) => (
                                 <a
                                     key={link.name}
@@ -229,7 +194,7 @@ function Navbar() {
                                         rel={
                                             social.name === "Email"
                                                 ? undefined
-                                                : "noopener noreferrer"
+                                                : "noreferrer"
                                         }
                                         aria-label={social.name}
                                         title={social.name}
