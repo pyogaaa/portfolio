@@ -28,46 +28,37 @@ function Footer() {
                 </p>
 
                 {/* Back to Top */}
+{/* Back to Top - Mobile */}
+<a
+    href="#home"
+    className="
+        md:hidden
+        group inline-flex items-center justify-center gap-2
+        px-4 py-2.5 rounded-lg
+        border border-white/20
+        glass glass-hover
+        text-white text-sm font-semibold
+        transition-all duration-300
+        hover:-translate-y-1
+    "
+>
+    Back to Top
+    <ArrowUp size={18} className="group-hover:-translate-y-1 transition-transform" />
+</a>
 
-                {/* Back to Top */}
-                <a
-                    href="#home"
-                    className="
-    group
-    inline-flex
-    items-center
-    justify-center
-    gap-2
-    w-fit
-    px-4 py-2.5
-    rounded-lg
-    border border-white/20
-    glass glass-hover
-    text-white
-    text-sm font-semibold
-    transition-all duration-300
-    hover:-translate-y-1
-    focus-visible:outline-none
-    focus-visible:ring-2
-    focus-visible:ring-accent
-
-    md:px-0 md:py-0
-    md:border-transparent
-    md:bg-transparent
-    md:shadow-none
-    md:hover:translate-y-0
-"
-                >
-                    Back to Top
-
-                    <ArrowUp
-                        size={18}
-                        className="
-            transition-transform duration-300
-            group-hover:-translate-y-1
-        "
-                    />
-                </a>
+{/* Back to Top - Desktop */}
+<a
+    href="#home"
+    className="
+        hidden md:inline-flex
+        items-center gap-2
+        text-white/80 
+        hover:text-accent transition-colors
+    "
+>
+    Back to Top
+    <ArrowUp size={18} />
+</a>
 
 
             </div>
