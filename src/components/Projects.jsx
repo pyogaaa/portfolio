@@ -178,21 +178,18 @@ function Projects() {
     return (
         <section
             id="projects"
-            className="
-        projects-grid-background text-dark
-        py-16 sm:py-24
-        sm:pl-8 md:pl-12
-    "
+            className="projects-grid-background text-dark py-24 sm:pl-8
+    md:pl-12"
         >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto px-6">
 
                 {/* Section Heading */}
                 <Reveal>
-                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
+                    <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
                         My Projects
                     </h2>
 
-                    <p className="text-sm sm:text-base text-dark/70 mb-8 sm:mb-12 max-w-2xl leading-relaxed">
+                    <p className="text-dark/70 mb-12 max-w-2xl leading-relaxed">
                         Here are some projects I have developed
                         throughout my learning and development journey.
                     </p>
@@ -211,7 +208,7 @@ function Projects() {
                             key={project.slug}
                             className={getCardPosition(index)}
                         >
-                            <Reveal delay={index * 100}>
+                            <Reveal delay={index * 150}>
                                 <div
                                     role="button"
                                     tabIndex={0}
@@ -243,10 +240,10 @@ function Projects() {
                                     "
                                 >
                                     <div className="aspect-video w-full overflow-hidden">
-                                        <img
-                                            src={project.image}
-                                            alt={project.name}
-                                            className="
+    <img
+        src={project.image}
+        alt={project.name}
+        className="
             w-full h-full
             object-cover
             object-top
@@ -254,27 +251,27 @@ function Projects() {
             group-hover:scale-115
             transition-transform duration-500
         "
-                                        />
-                                    </div>
+    />
+</div>
 
-                                    <div className="p-4 sm:p-6 flex flex-col">
+                                    <div className="p-6 flex flex-col">
                                         <p className="
-        inline-block w-fit
-        text-accent text-[11px] sm:text-xs
-        font-semibold mb-2 sm:mb-3
-    ">
+                                            inline-block w-fit
+                                            text-accent text-xs
+                                            font-semibold mb-3
+                                        ">
                                             {project.category}
                                         </p>
 
-                                        <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-dark">
+                                        <h3 className="text-xl font-bold mb-3 text-dark">
                                             {project.name}
                                         </h3>
 
                                         <p className="
-        text-dark/65 text-xs sm:text-sm
-        leading-relaxed
-        line-clamp-3
-    ">
+    text-dark/65 text-sm
+    leading-relaxed
+    line-clamp-3
+">
                                             {project.description}
                                         </p>
                                     </div>
@@ -443,7 +440,7 @@ min-h-[380px]
                             <div className="
     flex-1 min-h-0
     grid
-    grid-rows-[minmax(0,1fr)_minmax(0,1fr)]
+    grid-rows-[auto_auto]
     content-start
     md:grid-rows-1
     md:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]
@@ -484,10 +481,10 @@ min-h-[380px]
 
 
                                 {/* Description */}
-
                                 <div className="
     min-h-0 min-w-0
-    h-full
+    h-fit
+    max-h-full
     overflow-y-auto
     overflow-x-hidden
     overscroll-contain
@@ -498,7 +495,10 @@ min-h-[380px]
     md:border-l
     border-white/10
 ">
-                                    <h4 className="text-sm font-semibold text-accent mb-3">
+                                    <h4 className="
+        text-sm font-semibold
+        text-accent mb-3
+    ">
                                         About This Project
                                     </h4>
 

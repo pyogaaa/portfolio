@@ -80,8 +80,9 @@ function SocialSidebar() {
                             : "noopener noreferrer"
                     }
                     aria-label={social.name}
-                    title={social.name}
                     className="
+                        group
+                        relative
                         w-10 h-10
                         lg:w-12 lg:h-12
                         rounded-lg
@@ -96,6 +97,34 @@ function SocialSidebar() {
                     "
                 >
                     {social.icon}
+
+                    {/* Tooltip */}
+                    <span
+                        className="
+                            absolute
+                            left-full
+                            ml-3
+                            px-3 py-2
+                            rounded-lg
+                            bg-[#0B2F4F]
+                            border border-[#1596D1]/30
+                            text-white text-xs font-semibold
+                            whitespace-nowrap
+                            opacity-0 invisible
+                            -translate-x-2
+                            group-hover:opacity-100
+                            group-hover:visible
+                            group-hover:translate-x-0
+                            group-focus-visible:opacity-100
+                            group-focus-visible:visible
+                            group-focus-visible:translate-x-0
+                            transition-all duration-200
+                            pointer-events-none
+                            shadow-lg
+                        "
+                    >
+                        {social.name}
+                    </span>
                 </a>
             ))}
         </aside>

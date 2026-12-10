@@ -146,7 +146,7 @@ function Achievements() {
                 {/* Section Heading */}
 
                 <Reveal>
-                    <h2 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4">
+                    <h2 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4">
                         My Achievements
                     </h2>
 

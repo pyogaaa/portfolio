@@ -46,7 +46,7 @@ function Skills() {
             <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 <Reveal>
                     <h2 className="
-        text-2xl sm:text-4xl
+        text-3xl sm:text-4xl
         font-bold mb-6 sm:mb-12
     ">
                         My Skills

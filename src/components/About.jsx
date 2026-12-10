@@ -64,7 +64,7 @@ function About() {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
 
                     {/* Education */}
-                    <Reveal delay={100}>
+                    <Reveal delay={50}>
                         <div className="
                             glass glass-hover
                             h-full rounded-2xl p-7
