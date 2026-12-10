@@ -10,13 +10,22 @@ function Reveal({ children, delay = 0 }) {
 
         if (!element) return;
 
+        // Langsung tampil jika browser tidak mendukung observer
+        if (!("IntersectionObserver" in window)) {
+            setIsVisible(true);
+            return;
+        }
+
         const observer = new IntersectionObserver(
             ([entry]) => {
-                setIsVisible(entry.isIntersecting);
+                if (entry.isIntersecting) {
+                    setIsVisible(true);
+                    observer.unobserve(element);
+                }
             },
             {
-                threshold: 0.01,
-                rootMargin: "0px",
+                threshold: 0.05,
+                rootMargin: "0px 0px -30px 0px",
             }
         );
 
@@ -31,11 +40,16 @@ function Reveal({ children, delay = 0 }) {
             style={{
                 transitionDelay: isVisible ? `${delay}ms` : "0ms",
             }}
-            className={`reveal-motion transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none ${
-                isVisible
-                    ? "opacity-100 translate-y-0"
-                    : "opacity-0 translate-y-8"
-            }`}
+            className={`
+                transition-[opacity,transform]
+                duration-500 ease-out
+                motion-reduce:transition-none
+                ${
+                    isVisible
+                        ? "opacity-100 translate-y-0"
+                        : "opacity-0 translate-y-5"
+                }
+            `}
         >
             {children}
         </div>
