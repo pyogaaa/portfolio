@@ -136,16 +136,21 @@ function Achievements() {
     return (
         <section
             id="achievements"
-            className="achievements-gradient text-dark py-24 sm:pl-8 md:pl-12"
+            className="
+        achievements-gradient text-dark
+        py-16 sm:py-24
+        sm:pl-8 md:pl-12
+    "
         >
-            <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
                 {/* Section Heading */}
+
                 <Reveal>
-                    <h2 className="text-4xl font-bold mb-4">
+                    <h2 className="text-2xl sm:text-4xl font-bold mb-3 sm:mb-4">
                         My Achievements
                     </h2>
 
-                    <p className="text-dark/70 mb-12 max-w-2xl">
+                    <p className="text-sm sm:text-base text-dark/70 mb-8 sm:mb-12 max-w-2xl">
                         Recognition and achievements from my
                         academic and technology journey.
                     </p>
@@ -155,10 +160,9 @@ function Achievements() {
                 <div
                     className={`
                         grid gap-8
-                        ${
-                            achievements.length === 1
-                                ? "grid-cols-1"
-                                : "grid-cols-1 md:grid-cols-2"
+                        ${achievements.length === 1
+                            ? "grid-cols-1"
+                            : "grid-cols-1 md:grid-cols-2"
                         }
                     `}
                 >
@@ -207,16 +211,16 @@ function Achievements() {
                                     />
                                 </span>
 
-                                <span className="block p-6">
-                                    <p className="text-accent text-sm font-semibold mb-3">
+                                <span className="block p-4 sm:p-6">
+                                    <p className="text-accent text-xs sm:text-sm font-semibold mb-2 sm:mb-3">
                                         {achievement.title}
                                     </p>
 
-                                    <h3 className="text-2xl font-bold mb-3 text-dark">
+                                    <h3 className="text-xl sm:text-2xl font-bold mb-2 sm:mb-3 text-dark">
                                         {achievement.event}
                                     </h3>
 
-                                    <p className="text-dark/70 leading-relaxed">
+                                    <p className="text-sm sm:text-base text-dark/70 leading-relaxed">
                                         {achievement.description}
                                     </p>
                                 </span>

@@ -50,7 +50,8 @@ function About() {
                         About Me
                     </p>
 
-                    <h2 className="text-4xl md:text-5xl font-bold mb-6">
+                    <h2 className="text-3xl sm:text-4xl
+        font-bold mb-6 sm:mb-12">
                         Turning ideas into
                         <br />
                         digital experiences.
@@ -60,7 +61,7 @@ function About() {
                 </Reveal>
 
                 {/* Information Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-16">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mt-12">
 
                     {/* Education */}
                     <Reveal delay={100}>

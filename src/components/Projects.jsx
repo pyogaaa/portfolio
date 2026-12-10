@@ -178,18 +178,21 @@ function Projects() {
     return (
         <section
             id="projects"
-            className="projects-grid-background text-dark py-24 sm:pl-8
-    md:pl-12"
+            className="
+        projects-grid-background text-dark
+        py-16 sm:py-24
+        sm:pl-8 md:pl-12
+    "
         >
-            <div className="max-w-6xl mx-auto px-6">
+            <div className="max-w-6xl mx-auto px-4 sm:px-6">
 
                 {/* Section Heading */}
                 <Reveal>
-                    <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+                    <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold tracking-tight mb-3 sm:mb-4">
                         My Projects
                     </h2>
 
-                    <p className="text-dark/70 mb-12 max-w-2xl leading-relaxed">
+                    <p className="text-sm sm:text-base text-dark/70 mb-8 sm:mb-12 max-w-2xl leading-relaxed">
                         Here are some projects I have developed
                         throughout my learning and development journey.
                     </p>
@@ -208,7 +211,7 @@ function Projects() {
                             key={project.slug}
                             className={getCardPosition(index)}
                         >
-                            <Reveal delay={index * 150}>
+                            <Reveal delay={index * 100}>
                                 <div
                                     role="button"
                                     tabIndex={0}
@@ -254,24 +257,24 @@ function Projects() {
                                         />
                                     </div>
 
-                                    <div className="p-6 flex flex-col">
+                                    <div className="p-4 sm:p-6 flex flex-col">
                                         <p className="
-                                            inline-block w-fit
-                                            text-accent text-xs
-                                            font-semibold mb-3
-                                        ">
+        inline-block w-fit
+        text-accent text-[11px] sm:text-xs
+        font-semibold mb-2 sm:mb-3
+    ">
                                             {project.category}
                                         </p>
 
-                                        <h3 className="text-xl font-bold mb-3 text-dark">
+                                        <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-dark">
                                             {project.name}
                                         </h3>
 
                                         <p className="
-    text-dark/65 text-sm
-    leading-relaxed
-    line-clamp-3
-">
+        text-dark/65 text-xs sm:text-sm
+        leading-relaxed
+        line-clamp-3
+    ">
                                             {project.description}
                                         </p>
                                     </div>
