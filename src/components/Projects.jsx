@@ -212,7 +212,7 @@ function Projects() {
                             key={project.slug}
                             className={getCardPosition(index)}
                         >
-                            <Reveal delay={index * 150}>
+                            <Reveal delay={index * 50}>
                                 <button
                                     type="button"
                                     onClick={(event) =>
@@ -473,16 +473,18 @@ min-h-[380px]
         p-2 sm:p-3 md:p-4
     ">
                                         <img
-                                            src={selectedProject.image}
-                                            alt={selectedProject.name}
+                                            src={project.image}
+                                            alt={project.name}
+                                            loading="lazy"
+                                            decoding="async"
                                             className="
-                block
-                w-auto
-                h-auto
-                max-w-full
-                object-contain
-                rounded-lg
-            "
+        w-full h-full
+        object-cover
+        object-top
+        scale-110
+        group-hover:scale-115
+        transition-transform duration-500
+    "
                                         />
                                     </div>
                                 </div>

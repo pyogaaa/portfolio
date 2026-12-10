@@ -2,7 +2,7 @@
 import {
     FaArrowRight,
     FaFileAlt,
-    FaRegFilePdf
+    FaIdCard
 } from "react-icons/fa";
 
 import Reveal from "./Reveal";
@@ -95,8 +95,9 @@ function Hero() {
                             {/* CV */}
                             <a
                                 href="/documents/cv.pdf"
-                                download
-                                aria-label="Download CV"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View CV"
                                 className="
                                     glass glass-hover inline-flex
                                     items-center gap-2
@@ -112,7 +113,7 @@ function Hero() {
                                     group-hover:bg-accent/30
                                     transition-all duration-300
                                 ">
-                                    <FaRegFilePdf className="text-base" />
+                                    <FaIdCard className="text-base" />
                                 </span>
 
                                 <span className="text-xs sm:text-sm font-semibold">
