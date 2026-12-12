@@ -105,41 +105,13 @@ function Hero() {
     }, []);
 
     const tools = [
-        {
-            name: "Visual Studio Code",
-            description: "Code Editor.",
-            icon: <img src="/images/tools/vscode.svg" alt="" />,
-        },
-        {
-            name: "Hermes",
-            description: "AI agent untuk menjalankan tugas secara mandiri.",
-            icon: <img src="/images/tools/hermes-agent.svg" alt="" />,
-        },
-        {
-            name: "9Router",
-            description: "Tool untuk routing dan pengelolaan model AI.",
-            icon: <img src="/images/tools/9router.svg" alt="" />,
-        },
-        {
-            name: "OpenDesign",
-            description: "Tool pendukung desain dan eksplorasi kreatif.",
-            icon: <img src="/images/tools/open-design.svg" alt="" />,
-        },
-        {
-            name: "OpenClaw",
-            description: "Platform AI agent untuk otomasi berbagai tugas.",
-            icon: <img src="/images/tools/openclaw.svg" alt="" />,
-        },
-        {
-            name: "OpenAI",
-            description: "Perusahaan pengembang teknologi kecerdasan buatan.",
-            icon: <img src="/images/tools/openai.svg" alt="" />,
-        },
-        {
-            name: "Claude",
-            description: "AI assistant yang dikembangkan oleh Anthropic.",
-            icon: <img src="/images/tools/claude.svg" alt="" />,
-        },
+        { name: "Visual Studio Code", icon: <img src="/images/tools/vscode.svg" alt="" /> },
+        { name: "Hermes", icon: <img src="/images/tools/hermes-agent.svg" alt="" /> },
+        { name: "9Router", icon: <img src="/images/tools/9router.svg" alt="" /> },
+        { name: "OpenDesign", icon: <img src="/images/tools/open-design.svg" alt="" /> },
+        { name: "OpenClaw", icon: <img src="/images/tools/openclaw.svg" alt="" /> },
+        { name: "OpenAI", icon: <img src="/images/tools/openai.svg" alt="" /> },
+        { name: "Claude", icon: <img src="/images/tools/claude.svg" alt="" /> },
     ];
 
     return (
@@ -327,7 +299,7 @@ function Hero() {
                     ${isToolsOverlapping ? "md:pl-16 lg:pl-20" : "pl-0"}
                 `}
             >
-                <div className="tools-track">
+                <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
                     <div className="tools-group">
                         {tools.map((tool) => (
                             <ToolIcon

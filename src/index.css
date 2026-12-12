@@ -306,6 +306,41 @@ nav > div > div:first-child {
     object-fit: contain;
 }
 
+/* ================================
+   TOOL TOOLTIP (nama saja)
+================================ */
+
+.tools-tooltip {
+    position: absolute;
+    bottom: calc(100% + 12px);
+    left: 50%;
+    transform: translate(-50%, 6px) scale(0.95);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #F5F5F2;
+    background: rgba(11, 47, 79, 0.95);
+    border: 1px solid rgba(21, 150, 209, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
+}
+
+/* Pause marquee saat ikon diklik (desktop dan mobile) */
+.tools-track.is-paused {
+    animation-play-state: paused;
+}
+
 /* Keyboard accessibility */
 .tools-logo-wrapper:focus-visible {
     outline: 2px solid #1596D1;
