@@ -138,7 +138,7 @@ function Achievements() {
             id="achievements"
             className="
         achievements-gradient text-dark
-        py-16 sm:py-24
+        py-20 sm:py-24
         sm:pl-8 md:pl-12
     "
         >
@@ -146,26 +146,33 @@ function Achievements() {
                 {/* Section Heading */}
 
                 <Reveal>
-                    <h2 className="text-3xl sm:text-4xl font-bold mb-3 sm:mb-4">
+                    <h2 className="
+        text-3xl sm:text-4xl
+        font-bold
+        mb-5 sm:mb-4
+    ">
                         My Achievements
                     </h2>
 
-                    <p className="text-sm sm:text-base text-dark/70 mb-8 sm:mb-12 max-w-2xl">
+                    <p className="
+        text-sm sm:text-base
+        text-dark/70
+        mb-12 sm:mb-14
+        max-w-2xl
+    ">
                         Recognition and achievements from my
                         academic and technology journey.
                     </p>
                 </Reveal>
 
                 {/* Achievement Cards */}
-                <div
-                    className={`
-                        grid gap-8
-                        ${achievements.length === 1
-                            ? "grid-cols-1"
-                            : "grid-cols-1 md:grid-cols-2"
-                        }
-                    `}
-                >
+                <div className={`
+    grid gap-10 sm:gap-8
+    ${achievements.length === 1
+                        ? "grid-cols-1"
+                        : "grid-cols-1 md:grid-cols-2"
+                    }
+`}>
                     {achievements.map((achievement, index) => (
                         <Reveal
                             key={achievement.slug}

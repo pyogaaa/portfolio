@@ -31,7 +31,7 @@ function Contact() {
             id="contact"
             className="
                 contact-gradient text-dark
-                py-16 sm:py-28
+                py-10 sm:py-20 md:py-24
                 sm:pl-8 md:pl-12
             "
         >

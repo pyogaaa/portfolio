@@ -28,6 +28,19 @@ html {
     scroll-behavior: smooth;
 }
 
+@media (max-width: 640px) {
+    section[id] {
+        min-height: 100svh;
+        scroll-margin-top: 50px;
+    }
+
+    #contact {
+        min-height: calc(100svh - 50px);
+        display: flex;
+        align-items: center;
+    }
+}
+
 body {
     margin: 0;
     min-width: 320px;

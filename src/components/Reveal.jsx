@@ -10,6 +10,7 @@ function Reveal({ children, delay = 0 }) {
 
         if (!element) return;
 
+        // Langsung tampil jika browser tidak mendukung observer
         if (!("IntersectionObserver" in window)) {
             setIsVisible(true);
             return;
@@ -23,8 +24,8 @@ function Reveal({ children, delay = 0 }) {
                 }
             },
             {
-                threshold: 0.12,
-                rootMargin: "0px 0px -50px 0px",
+                threshold: 0.05,
+                rootMargin: "0px 0px -30px 0px",
             }
         );
 
@@ -41,13 +42,12 @@ function Reveal({ children, delay = 0 }) {
             }}
             className={`
                 transition-[opacity,transform]
-                duration-[1200ms]
-                ease-[cubic-bezier(0.22,1,0.36,1)]
+                duration-300 ease-out
                 motion-reduce:transition-none
                 ${
                     isVisible
                         ? "opacity-100 translate-y-0"
-                        : "opacity-0 translate-y-8"
+                        : "opacity-0 translate-y-5"
                 }
             `}
         >
