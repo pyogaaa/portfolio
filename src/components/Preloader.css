@@ -1,0 +1,259 @@
+
+/* ================================
+   PRELOADER
+================================ */
+
+.preloader {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+
+    background: #061321;
+
+    opacity: 1;
+    animation: preloaderFadeIn 400ms ease forwards;
+}
+
+/* ================================
+   AMBIENT GLOW
+================================ */
+
+.preloader-glow {
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+    filter: blur(110px);
+
+    pointer-events: none;
+    opacity: 0.15;
+}
+
+.preloader-glow-one {
+    top: 15%;
+    left: 15%;
+
+    background: #0872AD;
+
+    animation: preloaderFloat 6s ease-in-out infinite alternate;
+}
+
+.preloader-glow-two {
+    right: 10%;
+    bottom: 10%;
+
+    background: #1596D1;
+
+    animation: preloaderFloat 7s ease-in-out infinite alternate-reverse;
+}
+
+/* ================================
+   CONTENT
+================================ */
+
+.preloader-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: min(380px, 80%);
+}
+
+/* ================================
+   BRAND
+================================ */
+
+.preloader-brand {
+    margin-bottom: 55px;
+
+    color: #F5F5F2;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 5px;
+
+    opacity: 0.85;
+}
+
+.preloader-brand span {
+    color: #1596D1;
+}
+
+/* ================================
+   LOADING
+================================ */
+
+.preloader-loading {
+    width: 100%;
+}
+
+.preloader-percentage {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+
+    margin-bottom: 18px;
+
+    color: #F5F5F2;
+
+    font-size: 52px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+}
+
+.preloader-percent-symbol {
+    margin-left: 3px;
+
+    color: #1596D1;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+/* ================================
+   PROGRESS BAR
+================================ */
+
+.preloader-track {
+    width: 100%;
+    height: 5px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: rgba(245, 245, 242, 0.12);
+}
+
+.preloader-bar {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        #0872AD,
+        #1596D1
+    );
+
+    box-shadow: 0 0 15px rgba(21, 150, 209, 0.5);
+
+    transition: width 180ms ease-out;
+}
+
+/* ================================
+   CAPTION
+================================ */
+
+.preloader-caption {
+    margin-top: 18px;
+
+    color: #A9BAC9;
+
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    text-align: center;
+}
+
+/* ================================
+   ANIMATIONS
+================================ */
+
+@keyframes preloaderFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes preloaderFloat {
+    from {
+        transform: translate(0, 0);
+    }
+
+    to {
+        transform: translate(45px, -35px);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 640px) {
+    .preloader-content {
+        width: 75%;
+    }
+
+    .preloader-brand {
+        margin-bottom: 45px;
+        font-size: 12px;
+        letter-spacing: 4px;
+    }
+
+    .preloader-percentage {
+        font-size: 46px;
+    }
+
+    .preloader-percent-symbol {
+        font-size: 17px;
+    }
+
+    .preloader-track {
+        height: 4px;
+    }
+
+    .preloader-glow {
+        width: 230px;
+        height: 230px;
+        filter: blur(85px);
+    }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    .preloader,
+    .preloader-glow {
+        animation: none;
+    }
+
+    .preloader-bar {
+        transition: none;
+    }
+}
+
+@keyframes preloaderFadeOut {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+.preloader-exit {
+    animation: preloaderFadeOut 450ms ease forwards;
+}
