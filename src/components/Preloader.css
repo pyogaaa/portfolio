@@ -1,4 +1,3 @@
-
 /* ================================
    PRELOADER
 ================================ */
@@ -16,8 +15,19 @@
 
     background: #061321;
 
+    /* Teks murni: tanpa seleksi dan highlight tap */
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+
     opacity: 1;
     animation: preloaderFadeIn 400ms ease forwards;
+}
+
+.preloader ::selection {
+    background: transparent;
+    color: inherit;
 }
 
 /* ================================
@@ -31,17 +41,15 @@
     height: 320px;
 
     border-radius: 50%;
-    filter: blur(110px);
-
     pointer-events: none;
-    opacity: 0.15;
+    opacity: 0.35;
 }
 
 .preloader-glow-one {
     top: 15%;
     left: 15%;
 
-    background: #0872AD;
+    background: radial-gradient(circle, #0872AD 0%, transparent 70%);
 
     animation: preloaderFloat 6s ease-in-out infinite alternate;
 }
@@ -50,7 +58,7 @@
     right: 10%;
     bottom: 10%;
 
-    background: #1596D1;
+    background: radial-gradient(circle, #1596D1 0%, transparent 70%);
 
     animation: preloaderFloat 7s ease-in-out infinite alternate-reverse;
 }
@@ -106,11 +114,20 @@
     margin-bottom: 18px;
 
     color: #F5F5F2;
+    background: none;
+    border: none;
+    box-shadow: none;
 
     font-size: 52px;
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+}
+
+.preloader-percentage span {
+    background: none;
+    border: none;
+    box-shadow: none;
 }
 
 .preloader-percent-symbol {
@@ -170,6 +187,14 @@
 }
 
 /* ================================
+   EXIT
+================================ */
+
+.preloader-exit {
+    animation: preloaderFadeOut 450ms ease forwards;
+}
+
+/* ================================
    ANIMATIONS
 ================================ */
 
@@ -180,6 +205,18 @@
 
     to {
         opacity: 1;
+    }
+}
+
+@keyframes preloaderFadeOut {
+    from {
+        opacity: 1;
+        visibility: visible;
+    }
+
+    to {
+        opacity: 0;
+        visibility: hidden;
     }
 }
 
@@ -194,7 +231,7 @@
 }
 
 /* ================================
-   RESPONSIVE
+   RESPONSIVE (MOBILE)
 ================================ */
 
 @media (max-width: 640px) {
@@ -223,7 +260,6 @@
     .preloader-glow {
         width: 230px;
         height: 230px;
-        filter: blur(85px);
     }
 }
 
@@ -240,20 +276,4 @@
     .preloader-bar {
         transition: none;
     }
-}
-
-@keyframes preloaderFadeOut {
-    from {
-        opacity: 1;
-        visibility: visible;
-    }
-
-    to {
-        opacity: 0;
-        visibility: hidden;
-    }
-}
-
-.preloader-exit {
-    animation: preloaderFadeOut 450ms ease forwards;
 }

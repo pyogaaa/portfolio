@@ -21,11 +21,9 @@ function ToolIcon({ children, label, isActive, onToggle }) {
                 {children}
             </div>
 
-            {isActive && (
-                <span className="tools-tooltip" role="tooltip">
-                    {label}
-                </span>
-            )}
+            <span className="tools-tooltip" role="tooltip">
+                {label}
+            </span>
         </button>
     );
 }

@@ -324,10 +324,11 @@ nav > div > div:first-child {
 ================================ */
 
 /* Active (desktop dan mobile) */
-.tools-logo-wrapper.active .tools-logo {
+.tools-logo-wrapper.active .tools-tooltip,
+.tools-logo-wrapper:focus-visible .tools-tooltip {
     opacity: 1;
-    transform: scale(1.12);
-    filter: drop-shadow(0 0 8px rgba(21, 150, 209, 0.45));
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
 }
 
 /* Hover hanya untuk perangkat dengan mouse */
@@ -336,6 +337,12 @@ nav > div > div:first-child {
         opacity: 1;
         transform: scale(1.12);
         filter: drop-shadow(0 0 8px rgba(21, 150, 209, 0.45));
+    }
+
+     .tools-logo-wrapper:hover .tools-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
     }
 
     /* Pause marquee hanya pada desktop */
@@ -373,6 +380,36 @@ nav > div > div:first-child {
         width: 40px;
         height: 40px;
     }
+}
+
+/* ================================
+   TOOL TOOLTIP (nama di atas ikon)
+================================ */
+
+.tools-tooltip {
+    position: absolute;
+    bottom: calc(100% + 18px);
+    left: 50%;
+    transform: translate(-50%, 6px) scale(0.95);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+    white-space: nowrap;
+    pointer-events: none;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #F5F5F2;
+    background: rgba(11, 47, 79, 0.95);
+    border: 1px solid rgba(21, 150, 209, 0.45);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
 }
 
 /* ================================
