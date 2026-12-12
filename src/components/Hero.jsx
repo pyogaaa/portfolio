@@ -82,6 +82,23 @@ function Hero() {
         };
     }, []);
 
+    useEffect(() => {
+        const handleOutsideTap = (event) => {
+            if (
+                toolsContainerRef.current &&
+                !toolsContainerRef.current.contains(event.target)
+            ) {
+                setActiveTool(null);
+            }
+        };
+
+        document.addEventListener("pointerdown", handleOutsideTap);
+
+        return () => {
+            document.removeEventListener("pointerdown", handleOutsideTap);
+        };
+    }, []);
+
     const tools = [
         {
             name: "Hermes",
@@ -307,18 +324,31 @@ function Hero() {
                     }
         `}
             >
-                <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
-                    <div className="tools-group">
-                        {tools.map((tool) => (
-                            <ToolIcon
-                                key={tool.name}
-                                label={tool.name}
-                                isActive={activeTool === tool.name}
-                                onToggle={() => handleToolToggle(tool.name)}
-                            >
-                                {tool.icon}
-                            </ToolIcon>
-                        ))}
+                {/* Supporting Tools */}
+
+                <div
+                    ref={toolsContainerRef}
+                    className={`
+        relative w-full
+        mt-auto pb-10 sm:pb-10
+        -translate-y-4
+        transition-[padding] duration-300 ease-in-out
+        ${isToolsOverlapping ? "md:pl-16 lg:pl-20" : "pl-0"}
+    `}
+                >
+                    <div className="tools-track">
+                        <div className="tools-group">
+                            {tools.map((tool) => (
+                                <ToolIcon
+                                    key={tool.name}
+                                    label={tool.name}
+                                    isActive={activeTool === tool.name}
+                                    onToggle={() => handleToolToggle(tool.name)}
+                                >
+                                    {tool.icon}
+                                </ToolIcon>
+                            ))}
+                        </div>
                     </div>
                 </div>
             </div>
