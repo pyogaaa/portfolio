@@ -28,23 +28,10 @@ html {
     scroll-behavior: smooth;
 }
 
-@media (max-width: 640px) {
-    section[id] {
-        min-height: 100svh;
-        scroll-margin-top: 50px;
-    }
-
-    #contact {
-        min-height: calc(100svh - 50px);
-        display: flex;
-        align-items: center;
-    }
-}
-
 body {
     margin: 0;
     min-width: 320px;
-    font-family:Arial, Helvetica, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background-color: #061321;
     color: #F5F5F2;
 }
@@ -57,6 +44,23 @@ body {
 button,
 a {
     -webkit-tap-highlight-color: transparent;
+}
+
+/* ================================
+   MOBILE SECTION
+================================ */
+
+@media (max-width: 640px) {
+    section[id] {
+        min-height: 100svh;
+        scroll-margin-top: 50px;
+    }
+
+    #contact {
+        min-height: calc(100svh - 50px);
+        display: flex;
+        align-items: center;
+    }
 }
 
 /* ================================
@@ -253,8 +257,10 @@ a {
     background-position: center;
 }
 
+/* ================================
+   SCROLLBAR
+================================ */
 
-/* Menyembunyikan scrollbar tanpa menonaktifkan scroll */
 .hide-scrollbar {
     -ms-overflow-style: none;
     scrollbar-width: none;
@@ -267,7 +273,6 @@ a {
 /* ================================
    GLASSMORPHISM
 ================================ */
-
 
 .glass {
     background: rgba(11, 47, 79, 0.42);
@@ -290,7 +295,7 @@ a {
 }
 
 /* ================================
-   SHARED BUTTON STYLE
+   SHARED BUTTON
 ================================ */
 
 .btn-primary {
@@ -306,6 +311,7 @@ a {
     color: #F5F5F2;
 
     font-weight: 600;
+
     transition: all 300ms ease;
 }
 
@@ -328,6 +334,16 @@ a {
     box-shadow: 0 0 10px rgba(8, 114, 173, 0.7);
 }
 
+@property --progress {
+    syntax: "<percentage>";
+    inherits: false;
+    initial-value: 0%;
+}
+
+nav > div > div:first-child {
+    transition: --progress 150ms linear;
+}
+
 /* ================================
    REVEAL ANIMATION
 ================================ */
@@ -344,40 +360,15 @@ a {
     }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .reveal-motion {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
-    }
-
-    html {
-        scroll-behavior: auto;
-    }
-}
-
-@property --progress {
-    syntax: "<percentage>";
-    inherits: false;
-    initial-value: 0%;
-}
-
-nav > div > div:first-child {
-    transition: --progress 150ms linear;
-}
-
-
-/* ================================
-   HERO TOOLS - INFINITE MARQUEE
-================================ */
 /* ================================
    HERO TOOLS - INFINITE MARQUEE
 ================================ */
 
 .tools-marquee {
+    position: relative;
     width: 100%;
     overflow: hidden;
-    position: relative;
+
     padding-top: 45px;
     padding-bottom: 15px;
 }
@@ -385,6 +376,7 @@ nav > div > div:first-child {
 .tools-track {
     display: flex;
     width: max-content;
+
     animation: toolsScroll 24s linear infinite;
     will-change: transform;
 }
@@ -396,22 +388,35 @@ nav > div > div:first-child {
     gap: 90px;
 }
 
+/* ================================
+   TOOL ICON
+================================ */
+
 .tools-logo-wrapper {
     position: relative;
+
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
 }
 
-/* Logo hover effect */
 .tools-logo {
     width: 48px;
     height: 48px;
+
     display: flex;
     align-items: center;
     justify-content: center;
+
     opacity: 0.9;
+
     transition:
         opacity 250ms ease,
         transform 250ms ease,
@@ -424,23 +429,38 @@ nav > div > div:first-child {
     object-fit: contain;
 }
 
-.tools-logo-wrapper:hover .tools-logo {
+/* Hover desktop dan active mobile */
+
+.tools-logo-wrapper:hover .tools-logo,
+.tools-logo-wrapper.active .tools-logo {
     opacity: 1;
     transform: scale(1.12);
     filter: drop-shadow(0 0 8px rgba(21, 150, 209, 0.45));
 }
 
-/* Tooltip */
+/* Keyboard accessibility */
+
+.tools-logo-wrapper:focus-visible {
+    outline: 2px solid #1596D1;
+    outline-offset: 8px;
+    border-radius: 4px;
+}
+
+/* ================================
+   TOOL TOOLTIP
+================================ */
+
 .tools-tooltip {
     position: absolute;
     bottom: calc(100% + 12px);
     left: 50%;
+
     transform: translate(-50%, 6px) scale(0.92);
 
     padding: 6px 12px;
-    border: 1px solid rgba(21, 150, 209, 0.25);
-    border-radius: 7px;
-    background: rgba(11, 47, 79, 0.95);
+    border-radius: 6px;
+
+    background: #0B2F4F;
     color: #F5F5F2;
 
     font-size: 12px;
@@ -459,15 +479,21 @@ nav > div > div:first-child {
     z-index: 50;
 }
 
-.tools-logo-wrapper:hover .tools-tooltip {
+/* Desktop hover dan mobile tap */
+
+.tools-logo-wrapper:hover .tools-tooltip,
+.tools-logo-wrapper.active .tools-tooltip {
     opacity: 1;
     visibility: visible;
     transform: translate(-50%, 0) scale(1);
 }
 
-/* Pause marquee saat hover */
+/* ================================
+   MARQUEE ANIMATION
+================================ */
 
-.tools-track:hover {
+.tools-track:hover,
+.tools-track.is-paused {
     animation-play-state: paused;
 }
 
@@ -480,6 +506,10 @@ nav > div > div:first-child {
         transform: translateX(100vw);
     }
 }
+
+/* ================================
+   RESPONSIVE
+================================ */
 
 @media (max-width: 640px) {
     .tools-group {
@@ -501,45 +531,23 @@ nav > div > div:first-child {
     }
 }
 
+/* ================================
+   REDUCED MOTION
+================================ */
+
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal-motion {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
     .tools-track {
         animation: none;
         transform: none;
     }
-}
-
-.tools-logo-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.tools-tooltip {
-    position: absolute;
-    bottom: calc(100% + 12px);
-    left: 50%;
-    transform: translateX(-50%) translateY(5px);
-
-    padding: 6px 12px;
-    border-radius: 6px;
-    background: #0B2F4F;
-    color: #F5F5F2;
-
-    font-size: 12px;
-    font-weight: 500;
-    white-space: nowrap;
-
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    z-index: 20;
-}
-
-.tools-logo-wrapper:hover .tools-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translateX(-50%) translateY(0);
 }

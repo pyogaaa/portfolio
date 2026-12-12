@@ -8,17 +8,23 @@ import {
 import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 
-function ToolIcon({ children, label }) {
+function ToolIcon({ children, label, isActive, onToggle }) {
     return (
-        <div className="tools-logo-wrapper">
-            <div className="tools-logo" aria-label={label}>
+        <button
+            type="button"
+            onClick={onToggle}
+            aria-label={label}
+            aria-expanded={isActive}
+            className={`tools-logo-wrapper ${isActive ? "active" : ""}`}
+        >
+            <div className="tools-logo">
                 {children}
             </div>
 
             <span className="tools-tooltip">
                 {label}
             </span>
-        </div>
+        </button>
     );
 }
 
@@ -27,7 +33,13 @@ function ToolIcon({ children, label }) {
 ================================ */
 
 function Hero() {
+    const [activeTool, setActiveTool] = useState(null);
 
+    const handleToolToggle = (toolName) => {
+        setActiveTool((current) =>
+            current === toolName ? null : toolName
+        );
+    };
     const toolsContainerRef = useRef(null);
     const [isToolsOverlapping, setIsToolsOverlapping] = useState(false);
 
@@ -295,18 +307,18 @@ function Hero() {
                     }
         `}
             >
-                <div className="tools-marquee">
-                    <div className="tools-track">
-                        <div className="tools-group">
-                            {tools.map((tool) => (
-                                <ToolIcon
-                                    key={tool.name}
-                                    label={tool.name}
-                                >
-                                    {tool.icon}
-                                </ToolIcon>
-                            ))}
-                        </div>
+                <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
+                    <div className="tools-group">
+                        {tools.map((tool) => (
+                            <ToolIcon
+                                key={tool.name}
+                                label={tool.name}
+                                isActive={activeTool === tool.name}
+                                onToggle={() => handleToolToggle(tool.name)}
+                            >
+                                {tool.icon}
+                            </ToolIcon>
+                        ))}
                     </div>
                 </div>
             </div>
