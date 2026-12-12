@@ -331,6 +331,10 @@ nav > div > div:first-child {
     transform: translate(-50%, 0) scale(1);
 }
 
+.tools-logo-wrapper.active {
+    z-index: 10;
+}
+
 /* Hover hanya untuk perangkat dengan mouse */
 @media (hover: hover) and (pointer: fine) {
     .tools-logo-wrapper:hover .tools-logo {
@@ -379,6 +383,16 @@ nav > div > div:first-child {
     .tools-logo img {
         width: 40px;
         height: 40px;
+    }
+
+    .tools-tooltip {
+        bottom: calc(100% + 8px);
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .tools-logo-wrapper {
+        touch-action: manipulation;
     }
 }
 
