@@ -10,7 +10,6 @@
     --color-secondary: #0B2F4F;
     --color-accent: #0872AD;
     --color-dark: #F5F5F2;
-
     --color-blue-light: #1596D1;
     --color-surface: #103553;
     --color-muted: #A9BAC9;
@@ -74,29 +73,11 @@ a {
 
     background-color: #061321;
     background-image:
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            180deg,
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            115deg,
-            #0872AD 0%,
-            #0B2F4F 32%,
-            #061321 75%,
-            #061321 100%
-        );
+        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        linear-gradient(115deg, #0872AD 0%, #0B2F4F 32%, #061321 75%, #061321 100%);
 
-    background-size:
-        90px 90px,
-        90px 90px,
-        cover;
-
+    background-size: 90px 90px, 90px 90px, cover;
     background-position: center;
 }
 
@@ -107,27 +88,11 @@ a {
 .about-gradient {
     background-color: #061321;
     background-image:
-        linear-gradient(
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        radial-gradient(
-            ellipse at 50% 45%,
-            #0B2F4F 0%,
-            #08233B 42%,
-            #061321 100%
-        );
+        linear-gradient(rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 45%, #0B2F4F 0%, #08233B 42%, #061321 100%);
 
-    background-size:
-        126px 112px,
-        126px 112px,
-        cover;
-
+    background-size: 126px 112px, 126px 112px, cover;
     background-position: center;
 }
 
@@ -138,27 +103,11 @@ a {
 .skills-grid-background {
     background-color: #071725;
     background-image:
-        linear-gradient(
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            135deg,
-            #08233B 0%,
-            #071725 55%,
-            #061321 100%
-        );
+        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(135deg, #08233B 0%, #071725 55%, #061321 100%);
 
-    background-size:
-        126px 112px,
-        126px 112px,
-        cover;
-
+    background-size: 126px 112px, 126px 112px, cover;
     background-position: center top;
 }
 
@@ -169,27 +118,11 @@ a {
 .projects-grid-background {
     background-color: #061321;
     background-image:
-        linear-gradient(
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        radial-gradient(
-            ellipse at 85% 45%,
-            #0B2F4F 0%,
-            #08233B 35%,
-            #061321 78%
-        );
+        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        radial-gradient(ellipse at 85% 45%, #0B2F4F 0%, #08233B 35%, #061321 78%);
 
-    background-size:
-        126px 112px,
-        126px 112px,
-        cover;
-
+    background-size: 126px 112px, 126px 112px, cover;
     background-position: center;
 }
 
@@ -200,28 +133,11 @@ a {
 .achievements-gradient {
     background-color: #061321;
     background-image:
-        linear-gradient(
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.04) 1px,
-            transparent 1px
-        ),
-        radial-gradient(
-            ellipse at 50% 110%,
-            #0872AD 0%,
-            #0B2F4F 32%,
-            #08233B 60%,
-            #061321 100%
-        );
+        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% 110%, #0872AD 0%, #0B2F4F 32%, #08233B 60%, #061321 100%);
 
-    background-size:
-        126px 112px,
-        126px 112px,
-        cover;
-
+    background-size: 126px 112px, 126px 112px, cover;
     background-position: center;
 }
 
@@ -232,28 +148,11 @@ a {
 .contact-gradient {
     background-color: #061321;
     background-image:
-        linear-gradient(
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        linear-gradient(
-            90deg,
-            rgba(245, 245, 242, 0.035) 1px,
-            transparent 1px
-        ),
-        radial-gradient(
-            ellipse at 50% -10%,
-            #0872AD 0%,
-            #0B2F4F 32%,
-            #08233B 60%,
-            #061321 100%
-        );
+        linear-gradient(rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
+        radial-gradient(ellipse at 50% -10%, #0872AD 0%, #0B2F4F 32%, #08233B 60%, #061321 100%);
 
-    background-size:
-        126px 112px,
-        126px 112px,
-        cover;
-
+    background-size: 126px 112px, 126px 112px, cover;
     background-position: center;
 }
 
@@ -309,7 +208,6 @@ a {
 
     background: #0872AD;
     color: #F5F5F2;
-
     font-weight: 600;
 
     transition: all 300ms ease;
@@ -378,7 +276,14 @@ nav > div > div:first-child {
     width: max-content;
 
     animation: toolsScroll 24s linear infinite;
+    animation-play-state: running;
+
     will-change: transform;
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
 }
 
 .tools-group {
@@ -492,7 +397,14 @@ nav > div > div:first-child {
    MARQUEE ANIMATION
 ================================ */
 
-.tools-track:hover,
+/* Pause hanya saat menggunakan mouse/trackpad */
+@media (hover: hover) and (pointer: fine) {
+    .tools-track:hover {
+        animation-play-state: paused;
+    }
+}
+
+/* Pause jika dikontrol secara eksplisit dari JavaScript */
 .tools-track.is-paused {
     animation-play-state: paused;
 }
@@ -544,10 +456,5 @@ nav > div > div:first-child {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
-    }
-
-    .tools-track {
-        animation: none;
-        transform: none;
     }
 }
