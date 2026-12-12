@@ -29,46 +29,46 @@ function ToolIcon({ children, label }) {
 function Hero() {
 
     const toolsContainerRef = useRef(null);
-const [isToolsOverlapping, setIsToolsOverlapping] = useState(false);
+    const [isToolsOverlapping, setIsToolsOverlapping] = useState(false);
 
-useEffect(() => {
-    let animationFrame;
+    useEffect(() => {
+        let animationFrame;
 
-    const checkOverlap = () => {
-        cancelAnimationFrame(animationFrame);
+        const checkOverlap = () => {
+            cancelAnimationFrame(animationFrame);
 
-        animationFrame = requestAnimationFrame(() => {
-            const toolsElement = toolsContainerRef.current;
-            const socialElement = document.querySelector("#social-sidebar");
+            animationFrame = requestAnimationFrame(() => {
+                const toolsElement = toolsContainerRef.current;
+                const socialElement = document.querySelector("#social-sidebar");
 
-            if (!toolsElement || !socialElement) return;
+                if (!toolsElement || !socialElement) return;
 
-            const toolsRect = toolsElement.getBoundingClientRect();
-            const socialRect = socialElement.getBoundingClientRect();
+                const toolsRect = toolsElement.getBoundingClientRect();
+                const socialRect = socialElement.getBoundingClientRect();
 
-            const isDesktop = window.innerWidth >= 768;
+                const isDesktop = window.innerWidth >= 768;
 
-            const isOverlapping =
-                isDesktop &&
-                socialRect.width > 0 &&
-                toolsRect.top < socialRect.bottom &&
-                toolsRect.bottom > socialRect.top;
+                const isOverlapping =
+                    isDesktop &&
+                    socialRect.width > 0 &&
+                    toolsRect.top < socialRect.bottom &&
+                    toolsRect.bottom > socialRect.top;
 
-            setIsToolsOverlapping(isOverlapping);
-        });
-    };
+                setIsToolsOverlapping(isOverlapping);
+            });
+        };
 
-    checkOverlap();
+        checkOverlap();
 
-    window.addEventListener("scroll", checkOverlap, { passive: true });
-    window.addEventListener("resize", checkOverlap);
+        window.addEventListener("scroll", checkOverlap, { passive: true });
+        window.addEventListener("resize", checkOverlap);
 
-    return () => {
-        cancelAnimationFrame(animationFrame);
-        window.removeEventListener("scroll", checkOverlap);
-        window.removeEventListener("resize", checkOverlap);
-    };
-}, []);
+        return () => {
+            cancelAnimationFrame(animationFrame);
+            window.removeEventListener("scroll", checkOverlap);
+            window.removeEventListener("resize", checkOverlap);
+        };
+    }, []);
 
     const tools = [
         {
@@ -110,7 +110,7 @@ useEffect(() => {
             className="
             hero-gradient relative min-h-screen
             flex flex-col overflow-hidden
-            text-dark
+            text-dark 
         "
         >
             {/* Main Hero Content */}
@@ -280,35 +280,37 @@ useEffect(() => {
             </div>
 
             {/* Supporting Tools */}
-            <Reveal delay={400}>
-                <div
-                    ref={toolsContainerRef}
-                    className={`
+
+            <div
+                ref={toolsContainerRef}
+                className={`
             relative w-full
-            mt-auto pb-8 sm:pb-10
+        mt-auto pb-10 sm:pb-10
+        -translate-y-4
+            
             transition-[padding] duration-300 ease-in-out
             ${isToolsOverlapping
-                            ? "md:pl-16 lg:pl-20"
-                            : "pl-0"
-                        }
+                        ? "md:pl-16 lg:pl-20"
+                        : "pl-0"
+                    }
         `}
-                >
-                    <div className="tools-marquee">
-                        <div className="tools-track">
-                            <div className="tools-group">
-                                {tools.map((tool) => (
-                                    <ToolIcon
-                                        key={tool.name}
-                                        label={tool.name}
-                                    >
-                                        {tool.icon}
-                                    </ToolIcon>
-                                ))}
-                            </div>
+            >
+                <div className="tools-marquee">
+                    <div className="tools-track">
+                        <div className="tools-group">
+                            {tools.map((tool) => (
+                                <ToolIcon
+                                    key={tool.name}
+                                    label={tool.name}
+                                >
+                                    {tool.icon}
+                                </ToolIcon>
+                            ))}
                         </div>
                     </div>
                 </div>
-            </Reveal>
+            </div>
+
         </section>
     );
 
