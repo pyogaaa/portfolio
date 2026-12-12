@@ -54,20 +54,20 @@ function SocialSidebar() {
 
     return (
         <aside
+            id="social-sidebar"
             aria-label="Social media links"
             className={`
-                hidden md:flex
-                fixed z-40
-                left-4 lg:left-6
-                top-1/2 -translate-y-1/2
-                flex-col gap-3
-                transition-all duration-300
-                ${
-                    isContactSocialVisible
-                        ? "opacity-0 invisible pointer-events-none"
-                        : "opacity-100 visible"
+        hidden md:flex
+        fixed z-40
+        left-4 lg:left-6
+        top-1/2 -translate-y-1/2
+        flex-col gap-3
+        transition-all duration-300
+        ${isContactSocialVisible
+                    ? "opacity-0 invisible pointer-events-none"
+                    : "opacity-100 visible"
                 }
-            `}
+    `}
         >
             {socialMedia.map((social) => (
                 <a

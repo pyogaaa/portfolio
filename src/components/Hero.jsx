@@ -5,7 +5,7 @@ import {
     FaIdCard
 } from "react-icons/fa";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Reveal from "./Reveal";
 
 function ToolIcon({ children, label }) {
@@ -27,6 +27,48 @@ function ToolIcon({ children, label }) {
 ================================ */
 
 function Hero() {
+
+    const toolsContainerRef = useRef(null);
+const [isToolsOverlapping, setIsToolsOverlapping] = useState(false);
+
+useEffect(() => {
+    let animationFrame;
+
+    const checkOverlap = () => {
+        cancelAnimationFrame(animationFrame);
+
+        animationFrame = requestAnimationFrame(() => {
+            const toolsElement = toolsContainerRef.current;
+            const socialElement = document.querySelector("#social-sidebar");
+
+            if (!toolsElement || !socialElement) return;
+
+            const toolsRect = toolsElement.getBoundingClientRect();
+            const socialRect = socialElement.getBoundingClientRect();
+
+            const isDesktop = window.innerWidth >= 768;
+
+            const isOverlapping =
+                isDesktop &&
+                socialRect.width > 0 &&
+                toolsRect.top < socialRect.bottom &&
+                toolsRect.bottom > socialRect.top;
+
+            setIsToolsOverlapping(isOverlapping);
+        });
+    };
+
+    checkOverlap();
+
+    window.addEventListener("scroll", checkOverlap, { passive: true });
+    window.addEventListener("resize", checkOverlap);
+
+    return () => {
+        cancelAnimationFrame(animationFrame);
+        window.removeEventListener("scroll", checkOverlap);
+        window.removeEventListener("resize", checkOverlap);
+    };
+}, []);
 
     const tools = [
         {
@@ -61,128 +103,128 @@ function Hero() {
         },
     ];
 
-   
-return (
-    <section
-        id="home"
-        className="
+
+    return (
+        <section
+            id="home"
+            className="
             hero-gradient relative min-h-screen
             flex flex-col overflow-hidden
             text-dark
-            sm:pl-8
-    md:pl-12
         "
-    >
-        {/* Main Hero Content */}
-        <div
-            className="
-                relative flex-1 w-full
-                max-w-6xl mx-auto
-                px-5 sm:px-8 lg:px-10
-                pt-28 sm:pt-32 md:pt-28
-                pb-12 md:pb-10
-                grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr]
-                items-center
-                gap-12 md:gap-8 lg:gap-14
-            "
         >
-            {/* Text Content */}
-            <div className="w-full max-w-xl mx-auto md:mx-0 text-center md:text-left">
-                <Reveal>
-                    <p className="
+            {/* Main Hero Content */}
+            <div
+                className="
+    relative flex-1 w-full
+    max-w-6xl mx-auto
+    px-5 sm:px-8
+    pl-8
+    md:pl-12
+    pt-28 sm:pt-32 md:pt-28
+    pb-12 md:pb-10
+    grid grid-cols-1 md:grid-cols-[1.05fr_0.95fr]
+    items-center
+    gap-12 md:gap-8 lg:gap-14
+"
+            >
+                {/* Text Content */}
+                <div className="w-full max-w-xl mx-auto md:mx-0 text-center md:text-left">
+                    <Reveal>
+                        <p className="
                         text-accent font-semibold tracking-widest
                         text-base sm:text-lg md:text-xl mb-2
                     ">
-                        Welcome,
-                    </p>
+                            Welcome,
+                        </p>
 
-                    <h1 className="
+                        <h1 className="
                         text-4xl sm:text-5xl md:text-6xl
                         font-bold tracking-tight leading-tight
                     ">
-                        I'm Yoga<span className="text-accent">.</span>
-                    </h1>
+                            I'm Yoga<span className="text-accent">.</span>
+                        </h1>
 
-                    <p className="
+                        <p className="
                         mt-4 max-w-lg mx-auto md:mx-0
                         text-sm sm:text-base leading-relaxed
                         text-dark/70
                     ">
-                        Informatics student passionate about software
-                        development, artificial intelligence, and
-                        building meaningful digital solutions.
-                    </p>
-                </Reveal>
+                            Informatics student passionate about software
+                            development, artificial intelligence, and
+                            building meaningful digital solutions.
+                        </p>
+                    </Reveal>
 
-                {/* Resume & CV */}
-                <Reveal delay={200}>
-                    <div className="
+                    {/* Resume & CV */}
+                    <Reveal delay={200}>
+                        <div className="
                         flex flex-row justify-center md:justify-start
                         items-center gap-3 mt-7
                     ">
-                        <a
-                            href="/documents/resume.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="View Resume"
-                            className="
+                            <a
+                                href="/documents/resume.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View Resume"
+                                className="
                                 glass glass-hover inline-flex
                                 items-center gap-2
                                 px-3 sm:px-4 py-2
                                 rounded-lg text-dark
                                 transition-all duration-300 group
                             "
-                        >
-                            <span className="
+                            >
+                                <span className="
                                 flex items-center justify-center
                                 w-8 h-8 rounded-md
                                 bg-accent/20 text-blue-light
                                 group-hover:bg-accent/30
                                 transition-all duration-300
                             ">
-                                <FaFileAlt className="text-base" />
-                            </span>
+                                    <FaFileAlt className="text-base" />
+                                </span>
 
-                            <span className="text-xs sm:text-sm font-semibold">
-                                Resume
-                            </span>
-                        </a>
+                                <span className="text-xs sm:text-sm font-semibold">
+                                    Resume
+                                </span>
+                            </a>
 
-                        <a
-                            href="/documents/cv.pdf"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label="View CV"
-                            className="
+                            <a
+                                href="/documents/cv.pdf"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label="View CV"
+                                className="
                                 glass glass-hover inline-flex
                                 items-center gap-2
                                 px-3 sm:px-4 py-2
                                 rounded-lg text-dark
                                 transition-all duration-300 group
                             "
-                        >
-                            <span className="
+                            >
+                                <span className="
                                 flex items-center justify-center
                                 w-8 h-8 rounded-md
                                 bg-accent/20 text-blue-light
                                 group-hover:bg-accent/30
                                 transition-all duration-300
                             ">
-                                <FaIdCard className="text-base" />
-                            </span>
+                                    <FaIdCard className="text-base" />
+                                </span>
 
-                            <span className="text-xs sm:text-sm font-semibold">
-                                CV
-                            </span>
-                        </a>
-                    </div>
-                </Reveal>
+                                <span className="text-xs sm:text-sm font-semibold">
+                                    CV
+                                </span>
+                            </a>
+                        </div>
+                    </Reveal>
 
-                {/* Explore Button */}
-                <Reveal delay={300}>
-                    <a
-                        href="#projects"
-                        className="
+                    {/* Explore Button */}
+                    <Reveal delay={300}>
+                        <a
+                            href="#projects"
+                            className="
                             inline-flex items-center gap-2
                             mt-7 px-6 sm:px-8 py-3
                             bg-accent text-dark rounded-lg
@@ -190,40 +232,40 @@ return (
                             hover:brightness-110 hover:-translate-y-1
                             transition-all duration-300 group
                         "
-                    >
-                        Explore My Work
+                        >
+                            Explore My Work
 
-                        <FaArrowRight className="
+                            <FaArrowRight className="
                             text-sm group-hover:translate-x-1
                             transition-transform duration-300
                         " />
-                    </a>
-                </Reveal>
-            </div>
+                        </a>
+                    </Reveal>
+                </div>
 
-            {/* Profile Image */}
-            <Reveal delay={200}>
-                <div className="
+                {/* Profile Image */}
+                <Reveal delay={200}>
+                    <div className="
                     w-full flex justify-center
                     md:justify-end items-center
                 ">
-                    <div className="
+                        <div className="
                         relative
                         w-64 h-80
                         sm:w-72 sm:h-96
                         lg:w-[360px] lg:h-[470px]
                     ">
-                        <div className="
+                            <div className="
                             absolute inset-4
                             border border-accent/50
                             rounded-2xl
                             translate-x-4 translate-y-4
                         " />
 
-                        <img
-                            src="/images/profile.jpg"
-                            alt="Profile Yoga Pratama"
-                            className="
+                            <img
+                                src="/images/profile.jpg"
+                                alt="Profile Yoga Pratama"
+                                className="
                                 relative w-full h-full
                                 object-cover object-top
                                 rounded-2xl shadow-2xl
@@ -231,36 +273,44 @@ return (
                                 hover:scale-[1.02]
                                 transition-transform duration-500
                             "
-                        />
+                            />
+                        </div>
                     </div>
-                </div>
-            </Reveal>
-        </div>
+                </Reveal>
+            </div>
 
-        {/* Supporting Tools */}
-        <Reveal delay={400}>
-            <div className="
-                relative w-full
-                mt-auto pb-8 sm:pb-10
-            ">
-                <div className="tools-marquee">
-                    <div className="tools-track">
-                        <div className="tools-group">
-                            {tools.map((tool) => (
-                                <ToolIcon
-                                    key={tool.name}
-                                    label={tool.name}
-                                >
-                                    {tool.icon}
-                                </ToolIcon>
-                            ))}
+            {/* Supporting Tools */}
+            <Reveal delay={400}>
+                <div
+                    ref={toolsContainerRef}
+                    className={`
+            relative w-full
+            mt-auto pb-8 sm:pb-10
+            transition-[padding] duration-300 ease-in-out
+            ${isToolsOverlapping
+                            ? "md:pl-16 lg:pl-20"
+                            : "pl-0"
+                        }
+        `}
+                >
+                    <div className="tools-marquee">
+                        <div className="tools-track">
+                            <div className="tools-group">
+                                {tools.map((tool) => (
+                                    <ToolIcon
+                                        key={tool.name}
+                                        label={tool.name}
+                                    >
+                                        {tool.icon}
+                                    </ToolIcon>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-        </Reveal>
-    </section>
-);
+            </Reveal>
+        </section>
+    );
 
 }
 
