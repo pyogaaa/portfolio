@@ -1,5 +1,8 @@
 /* ================================
    PRELOADER
+   Warna mengikuti tema (gelap / terang) lewat
+   variabel di index.css, jadi tidak ada warna
+   yang ditulis langsung di sini.
 ================================ */
 
 .preloader {
@@ -13,7 +16,13 @@
 
     overflow: hidden;
 
-    background: #061321;
+    background-color: var(--bg-base);
+    background-image: radial-gradient(
+        ellipse at 50% 45%,
+        var(--g-glow) 0%,
+        var(--g-mid) 42%,
+        var(--bg-base) 100%
+    );
 
     /* Teks murni: tanpa seleksi dan highlight tap */
     -webkit-user-select: none;
@@ -42,14 +51,14 @@
 
     border-radius: 50%;
     pointer-events: none;
-    opacity: 0.35;
+    opacity: 0.3;
 }
 
 .preloader-glow-one {
     top: 15%;
     left: 15%;
 
-    background: radial-gradient(circle, #0872AD 0%, transparent 70%);
+    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
 
     animation: preloaderFloat 6s ease-in-out infinite alternate;
 }
@@ -58,7 +67,7 @@
     right: 10%;
     bottom: 10%;
 
-    background: radial-gradient(circle, #1596D1 0%, transparent 70%);
+    background: radial-gradient(circle, var(--accent-hover) 0%, transparent 70%);
 
     animation: preloaderFloat 7s ease-in-out infinite alternate-reverse;
 }
@@ -85,7 +94,7 @@
 .preloader-brand {
     margin-bottom: 55px;
 
-    color: #F5F5F2;
+    color: var(--color-dark);
 
     font-size: 14px;
     font-weight: 700;
@@ -95,7 +104,7 @@
 }
 
 .preloader-brand span {
-    color: #1596D1;
+    color: var(--accent);
 }
 
 /* ================================
@@ -113,7 +122,7 @@
 
     margin-bottom: 18px;
 
-    color: #F5F5F2;
+    color: var(--color-dark);
     background: none;
     border: none;
     box-shadow: none;
@@ -133,7 +142,7 @@
 .preloader-percent-symbol {
     margin-left: 3px;
 
-    color: #1596D1;
+    color: var(--accent);
 
     font-size: 19px;
     font-weight: 600;
@@ -151,7 +160,7 @@
 
     border-radius: 20px;
 
-    background: rgba(245, 245, 242, 0.12);
+    background: var(--progress-track);
 }
 
 .preloader-bar {
@@ -159,13 +168,9 @@
 
     border-radius: inherit;
 
-    background: linear-gradient(
-        90deg,
-        #0872AD,
-        #1596D1
-    );
+    background: linear-gradient(90deg, var(--accent), var(--accent-hover));
 
-    box-shadow: 0 0 15px rgba(21, 150, 209, 0.5);
+    box-shadow: 0 0 15px color-mix(in srgb, var(--accent) 50%, transparent);
 
     transition: width 180ms ease-out;
 }
@@ -177,7 +182,7 @@
 .preloader-caption {
     margin-top: 18px;
 
-    color: #A9BAC9;
+    color: var(--color-muted);
 
     font-size: 10px;
     font-weight: 600;

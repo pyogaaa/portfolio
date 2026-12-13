@@ -10,28 +10,39 @@ function Reveal({ children, delay = 0 }) {
 
         if (!element) return;
 
-        // Langsung tampil jika browser tidak mendukung observer
         if (!("IntersectionObserver" in window)) {
             setIsVisible(true);
             return;
         }
+
+        let fallbackTimer;
 
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
                     observer.unobserve(element);
+                    clearTimeout(fallbackTimer);
                 }
             },
             {
-                threshold: 0.05,
-                rootMargin: "0px 0px -30px 0px",
+                threshold: 0,
+                rootMargin: "0px",
             }
         );
 
         observer.observe(element);
 
-        return () => observer.disconnect();
+        // Fallback jika observer tidak memberikan respons.
+        fallbackTimer = setTimeout(() => {
+            setIsVisible(true);
+            observer.disconnect();
+        }, 2000);
+
+        return () => {
+            observer.disconnect();
+            clearTimeout(fallbackTimer);
+        };
     }, []);
 
     return (

@@ -11,17 +11,20 @@ import {
 } from "react-icons/si";
 
 import Reveal from "./Reveal";
+import { useSettings } from "../context/SettingsContext";
 
 function Skills() {
+    const { t } = useSettings();
+
     const skills = [
+        { name: "Firebase", category: "Advanced", icon: <SiFirebase /> },
+        { name: "MySQL", category: "Advanced", icon: <SiMysql /> },
+        { name: "Git", category: "Advanced", icon: <SiGit /> },
         { name: "Flutter", category: "Intermediate", icon: <SiFlutter /> },
         { name: "Dart", category: "Intermediate", icon: <SiDart /> },
         { name: "Python", category: "Intermediate", icon: <SiPython /> },
         { name: "React", category: "Intermediate", icon: <SiReact /> },
         { name: "Laravel", category: "Intermediate", icon: <SiLaravel /> },
-        { name: "Firebase", category: "Advanced", icon: <SiFirebase /> },
-        { name: "MySQL", category: "Advanced", icon: <SiMysql /> },
-        { name: "Git", category: "Advanced", icon: <SiGit /> },
     ];
 
     const sortedSkills = [...skills].sort((a, b) => {
@@ -31,7 +34,7 @@ function Skills() {
             Beginner: 3,
         };
 
-        return (order[a.category] ?? 99) - (order[b.category] ?? 99);
+        return order[a.category] - order[b.category];
     });
 
     return (
@@ -39,66 +42,70 @@ function Skills() {
             id="skills"
             className="
                 skills-grid-background text-dark
-                py-16 sm:py-20 md:py-24
+                py-24 sm:py-28
                 sm:pl-8 md:pl-12
             "
         >
-            <div className="max-w-6xl mx-auto px-4 sm:px-6">
+            <div className="max-w-6xl mx-auto px-6">
+
+                {/* Section Heading */}
                 <Reveal>
-                    <h2 className="
-        text-3xl sm:text-4xl
-        font-bold mb-6 sm:mb-12
-    ">
-                        My Skills
+                    <p className="text-accent font-semibold tracking-widest text-sm sm:text-base mb-5">
+                        {t.skills.eyebrow}
+                    </p>
+
+                    <h2 className="text-3xl sm:text-4xl font-bold leading-tight mb-5">
+                        {t.skills.heading}
+                        <br />
+                        <span className="text-accent">
+                            {t.skills.headingAccent}
+                        </span>
                     </h2>
+
+                    <p className="text-muted text-sm sm:text-base leading-relaxed max-w-2xl">
+                        {t.skills.description}
+                    </p>
                 </Reveal>
 
+                {/* Skills Grid */}
                 <div className="
                     grid grid-cols-2
                     sm:grid-cols-2
                     md:grid-cols-3
+                    lg:grid-cols-4
                     gap-3 sm:gap-5 md:gap-6
+                    mt-12
                 ">
                     {sortedSkills.map((skill, index) => (
-                        <div key={skill.name}>
-                            <Reveal delay={index * 70}>
+                        <Reveal key={skill.name} delay={index * 70}>
+                            <div className="
+                                panel panel-hover panel-shadow
+                                h-full min-h-[145px] sm:min-h-[175px]
+                                rounded-xl
+                                p-4 sm:p-5 md:p-6
+                            ">
                                 <div className="
-                                    h-full
-                                    bg-black/50
-                                    backdrop-blur-sm
-                                    border border-white/10
-                                    p-3 sm:p-5 md:p-6
-                                    rounded-lg sm:rounded-xl
-                                    hover:border-accent
-                                    hover:-translate-y-1 sm:hover:-translate-y-2
-                                    transition-all duration-300
+                                    text-3xl sm:text-4xl
+                                    text-accent
+                                    mb-4 sm:mb-5
                                 ">
-                                    <div className="
-                                        text-2xl sm:text-3xl md:text-4xl
-                                        text-accent
-                                        mb-3 sm:mb-4 md:mb-5
-                                    ">
-                                        {skill.icon}
-                                    </div>
-
-                                    <h3 className="
-                                        text-sm sm:text-base md:text-xl
-                                        font-bold
-                                        mb-1 sm:mb-2
-                                        text-dark
-                                    ">
-                                        {skill.name}
-                                    </h3>
-
-                                    <p className="
-                                        text-[11px] sm:text-xs md:text-sm
-                                        text-dark/60
-                                    ">
-                                        {skill.category}
-                                    </p>
+                                    {skill.icon}
                                 </div>
-                            </Reveal>
-                        </div>
+
+                                <h3 className="
+                                    text-base sm:text-lg
+                                    font-bold
+                                    text-dark
+                                    mb-2
+                                ">
+                                    {skill.name}
+                                </h3>
+
+                                <p className="text-xs sm:text-sm text-muted">
+                                    {t.skills.levels[skill.category.toLowerCase()]}
+                                </p>
+                            </div>
+                        </Reveal>
                     ))}
                 </div>
             </div>

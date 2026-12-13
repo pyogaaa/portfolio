@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from "react";
 import {
     FaInstagram,
@@ -42,9 +41,7 @@ function SocialSidebar() {
             ([entry]) => {
                 setIsContactSocialVisible(entry.isIntersecting);
             },
-            {
-                threshold: 0.5,
-            }
+            { threshold: 0.5 }
         );
 
         observer.observe(contactSocial);
@@ -57,17 +54,18 @@ function SocialSidebar() {
             id="social-sidebar"
             aria-label="Social media links"
             className={`
-        hidden md:flex
-        fixed z-40
-        left-4 lg:left-6
-        top-1/2 -translate-y-1/2
-        flex-col gap-3
-        transition-all duration-300
-        ${isContactSocialVisible
-                    ? "opacity-0 invisible pointer-events-none"
-                    : "opacity-100 visible"
+                hidden md:flex
+                fixed z-40
+                left-4 lg:left-6
+                top-1/2 -translate-y-1/2
+                flex-col gap-3
+                transition-all duration-300
+                ${
+                    isContactSocialVisible
+                        ? "opacity-0 invisible pointer-events-none"
+                        : "opacity-100 visible"
                 }
-    `}
+            `}
         >
             {socialMedia.map((social) => (
                 <a
@@ -81,15 +79,14 @@ function SocialSidebar() {
                     }
                     aria-label={social.name}
                     className="
-                        group
-                        relative
-                        w-10 h-10
-                        lg:w-12 lg:h-12
+                        group relative
+                        w-10 h-10 lg:w-12 lg:h-12
                         rounded-lg
                         border border-dark/20
                         flex items-center justify-center
                         text-dark text-xl
-                        glass glass-hover
+                        bg-[var(--panel-bg)]
+                        hover:bg-[var(--panel-bg-hover)]
                         transition-all duration-300
                         focus-visible:outline-none
                         focus-visible:ring-2
@@ -98,12 +95,9 @@ function SocialSidebar() {
                 >
                     {social.icon}
 
-                    {/* Tooltip */}
                     <span
                         className="
-                            absolute
-                            left-full
-                            ml-3
+                            absolute left-full ml-3
                             px-3 py-2
                             rounded-lg
                             bg-[#0B2F4F]

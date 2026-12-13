@@ -2,16 +2,130 @@
 
 /* ================================
    COLOR SYSTEM
+   P1 - Navy       #131B2B
+   P2 - Steel Blue #2F4A63
+   P3 - Blue Gray  #5B91A3
+   P4 - Mint       #CFEAE0
+
+   LIGHT : White background
+   DARK  : Soft charcoal background
+
+   P1-P4 digunakan untuk accent,
+   bukan background utama.
 ================================ */
 
 @theme {
-    --color-primary: #061321;
-    --color-secondary: #0B2F4F;
-    --color-accent: #0872AD;
-    --color-dark: #F5F5F2;
-    --color-blue-light: #1596D1;
-    --color-surface: #103553;
-    --color-muted: #A9BAC9;
+    --color-primary: var(--p1);
+    --color-secondary: var(--p2);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-dark: var(--text);
+    --color-blue-light: var(--p3);
+    --color-surface: var(--panel-bg);
+    --color-muted: var(--muted);
+}
+
+/* ================================
+   THEME TOKENS
+================================ */
+
+:root {
+    color-scheme: dark;
+
+    /* Brand palette */
+    --p1: #131B2B;
+    --p2: #2F4A63;
+    --p3: #5B91A3;
+    --p4: #CFEAE0;
+
+    /* Background */
+    --bg-base: #171B22;
+    --bg-section: #202630;
+
+    /* Text */
+    --text: #F5F7FA;
+    --muted: #A9B3C0;
+
+    /* Accent */
+    --accent: #5B91A3;
+    --accent-hover: #CFEAE0;
+    --on-accent: #131B2B;
+
+    /* Panel */
+    --panel-bg: #252D38;
+    --panel-bg-hover: #303B48;
+
+    --panel-border: color-mix(
+        in srgb,
+        var(--p3) 20%,
+        transparent
+    );
+
+    --panel-border-hover: color-mix(
+        in srgb,
+        var(--p3) 55%,
+        transparent
+    );
+
+    --panel-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+
+    --inset-bg: #202630;
+
+    /* Tooltip */
+    --tooltip-bg: #131B2B;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-border: color-mix(
+        in srgb,
+        var(--p3) 45%,
+        transparent
+    );
+
+    --tooltip-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+
+    /* Scroll progress */
+    --progress-track: rgb(255 255 255 / 12%);
+}
+
+/* ================================
+   LIGHT THEME
+================================ */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Background */
+    --bg-base: #FFFFFF;
+    --bg-section: #F3F5F7;
+
+    /* Text */
+    --text: #131B2B;
+    --muted: #64748B;
+
+    /* Accent */
+    --accent: #2F4A63;
+    --accent-hover: #5B91A3;
+    --on-accent: #FFFFFF;
+
+    /* Panel */
+    --panel-bg: #F3F5F7;
+    --panel-bg-hover: #E9EEF2;
+
+    --panel-border: rgb(19 27 43 / 9%);
+    --panel-border-hover: rgb(47 74 99 / 30%);
+
+    --panel-shadow: 0 8px 24px rgb(19 27 43 / 7%);
+
+    --inset-bg: #EEF1F4;
+
+    /* Tooltip */
+    --tooltip-bg: #131B2B;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-border: rgb(91 145 163 / 50%);
+
+    --tooltip-shadow: 0 8px 20px rgb(19 27 43 / 15%);
+
+    /* Scroll progress */
+    --progress-track: rgb(19 27 43 / 12%);
 }
 
 /* ================================
@@ -22,21 +136,33 @@
     box-sizing: border-box;
 }
 
+/* Smooth Navigation */
 html {
     scroll-behavior: smooth;
+}
+
+/* Offset agar section tidak tertutup navbar */
+section[id] {
+    scroll-margin-top: 90px;
 }
 
 body {
     margin: 0;
     min-width: 320px;
+
     font-family: Arial, Helvetica, sans-serif;
-    background-color: #061321;
-    color: #F5F5F2;
+
+    background: var(--bg-base);
+    color: var(--text);
+
+    transition:
+        background-color 300ms ease,
+        color 300ms ease;
 }
 
 ::selection {
-    background: #0872AD;
-    color: #F5F5F2;
+    background: var(--accent);
+    color: var(--on-accent);
 }
 
 button,
@@ -46,77 +172,184 @@ a {
 
 /* ================================
    SECTION BACKGROUNDS
+   Solid background, tanpa gradient.
+================================ */
+/* ================================
+   SECTION BACKGROUNDS
+   Tinggi minimum seluruh section seragam.
 ================================ */
 
+:where(section[id]) {
+    min-height: 100svh;
+    background: var(--bg-base);
+}
+
+/* Hero */
 .hero-gradient {
     position: relative;
     isolation: isolate;
     overflow: hidden;
-
-    background-color: #061321;
-    background-image:
-        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        linear-gradient(180deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        linear-gradient(115deg, #0872AD 0%, #0B2F4F 32%, #061321 75%, #061321 100%);
-
-    background-size: 90px 90px, 90px 90px, cover;
-    background-position: center;
+    background: var(--bg-base);
 }
 
+/* About */
 .about-gradient {
-    background-color: #061321;
-    background-image:
-        linear-gradient(rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% 45%, #0B2F4F 0%, #08233B 42%, #061321 100%);
-
-    background-size: 126px 112px, 126px 112px, cover;
-    background-position: center;
+    background: var(--bg-section);
 }
 
+/* Skills */
 .skills-grid-background {
-    background-color: #071725;
-    background-image:
-        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(135deg, #08233B 0%, #071725 55%, #061321 100%);
-
-    background-size: 126px 112px, 126px 112px, cover;
-    background-position: center top;
+    background: var(--bg-base);
 }
 
+/* Projects */
 .projects-grid-background {
-    background-color: #061321;
-    background-image:
-        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        radial-gradient(ellipse at 85% 45%, #0B2F4F 0%, #08233B 35%, #061321 78%);
-
-    background-size: 126px 112px, 126px 112px, cover;
-    background-position: center;
+    background: var(--bg-section);
 }
 
+/* Achievements */
 .achievements-gradient {
-    background-color: #061321;
-    background-image:
-        linear-gradient(rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 242, 0.04) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% 110%, #0872AD 0%, #0B2F4F 32%, #08233B 60%, #061321 100%);
-
-    background-size: 126px 112px, 126px 112px, cover;
-    background-position: center;
+    background: var(--bg-base);
 }
 
+/* Contact */
 .contact-gradient {
-    background-color: #061321;
-    background-image:
-        linear-gradient(rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(245, 245, 242, 0.035) 1px, transparent 1px),
-        radial-gradient(ellipse at 50% -10%, #0872AD 0%, #0B2F4F 32%, #08233B 60%, #061321 100%);
-
-    background-size: 126px 112px, 126px 112px, cover;
-    background-position: center;
+    background: var(--bg-section);
 }
+
+
+/* ================================
+   PROJECT CARD INTERACTION
+================================ */
+
+.project-card {
+    transition:
+        transform 150ms ease-out,
+        background-color 150ms ease-out,
+        border-color 150ms ease-out;
+    transition-delay: 0ms;
+    will-change: transform;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-card-image {
+    transition: transform 200ms ease-out;
+    transition-delay: 0ms;
+    will-change: transform;
+}
+
+.project-card:hover .project-card-image {
+    transform: scale(1.05);
+}
+
+@media (hover: none) {
+    .project-card,
+    .project-card-image {
+        transition: none;
+        will-change: auto;
+    }
+}
+
+
+/* ================================
+   ACHIEVEMENT CARD INTERACTION
+================================ */
+
+.achievement-card {
+    transition:
+        transform 150ms ease-out,
+        background-color 150ms ease-out,
+        border-color 150ms ease-out;
+    transition-delay: 0ms;
+    will-change: transform;
+}
+
+.achievement-card:hover {
+    transform: translateY(-5px);
+    background-color: var(--panel-bg-hover);
+    border-color: var(--panel-border-hover);
+}
+
+.achievement-card-image {
+    transition: transform 200ms ease-out;
+    transition-delay: 0ms;
+    will-change: transform;
+}
+
+.achievement-card:hover .achievement-card-image {
+    transform: scale(1.05);
+}
+
+@media (hover: none) {
+    .achievement-card,
+    .achievement-card-image {
+        transition: none;
+        will-change: auto;
+    }
+}
+
+
+/* ================================
+   NAVBAR INTERACTION
+================================ */
+
+/* Desktop navigation */
+
+.nav-link {
+    transition:
+        color 150ms ease-out,
+        transform 150ms ease-out;
+}
+
+.nav-link:hover {
+    color: var(--accent);
+    transform: translateY(-2px);
+}
+
+.nav-link-active {
+    color: var(--accent);
+}
+
+.nav-link-indicator {
+    width: 0;
+    opacity: 0;
+    transition:
+        width 180ms ease-out,
+        opacity 150ms ease-out;
+}
+
+.nav-link:hover .nav-link-indicator,
+.nav-link-indicator.is-active {
+    width: 100%;
+    opacity: 1;
+}
+
+/* Mobile navigation */
+
+.nav-mobile-link {
+    transition:
+        color 150ms ease-out,
+        background-color 150ms ease-out,
+        border-color 150ms ease-out;
+}
+
+.nav-mobile-link:hover {
+    color: var(--accent);
+    background-color: var(--panel-bg-hover);
+    border-color: var(--panel-border-hover);
+}
+
+.nav-mobile-active {
+    color: var(--accent);
+    background-color: var(--panel-bg-hover);
+    border-color: var(--panel-border-hover);
+    font-weight: 700;
+}
+
+
 
 /* ================================
    SCROLLBAR
@@ -132,27 +365,31 @@ a {
 }
 
 /* ================================
-   GLASSMORPHISM
+   PANEL SYSTEM
+   Solid background.
+   Tanpa glass dan blur.
 ================================ */
 
-.glass {
-    background: rgba(11, 47, 79, 0.42);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(245, 245, 242, 0.12);
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
 }
 
-.glass-hover {
+.panel-hover {
     transition:
-        background 300ms ease,
+        background-color 300ms ease,
         border-color 300ms ease,
         transform 300ms ease;
 }
 
-.glass-hover:hover {
-    background: rgba(16, 53, 83, 0.58);
-    border-color: rgba(21, 150, 209, 0.55);
+.panel-hover:hover {
+    background: var(--panel-bg-hover);
+    border-color: var(--panel-border-hover);
     transform: translateY(-5px);
+}
+
+.panel-shadow {
+    box-shadow: var(--panel-shadow);
 }
 
 /* ================================
@@ -168,17 +405,97 @@ a {
     padding: 14px 28px;
     border-radius: 8px;
 
-    background: #0872AD;
-    color: #F5F5F2;
+    background: var(--accent);
+    color: var(--on-accent);
+
     font-weight: 600;
 
     transition: all 300ms ease;
 }
 
 .btn-primary:hover {
-    background: #1596D1;
+    background: var(--accent-hover);
     transform: translateY(-3px);
-    box-shadow: 0 8px 24px rgba(8, 114, 173, 0.25);
+
+    box-shadow: 0 8px 24px color-mix(
+        in srgb,
+        var(--accent) 25%,
+        transparent
+    );
+}
+
+/* ================================
+   SEGMENTED CONTROL
+================================ */
+
+.segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    padding: 3px;
+    border-radius: 10px;
+
+    background: var(--inset-bg);
+    border: 1px solid var(--panel-border);
+}
+
+.segmented-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 36px;
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease;
+}
+
+.segmented-btn:hover {
+    color: var(--text);
+}
+
+.segmented-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.segmented-btn:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 2px;
+}
+
+/* Compact navbar */
+.segmented-compact {
+    padding: 2px;
+    border-radius: 9px;
+}
+
+.segmented-compact .segmented-btn {
+    width: 32px;
+    height: 28px;
+    min-width: 0;
+    padding: 0;
+
+    font-size: 0.7rem;
+    line-height: 1;
 }
 
 /* ================================
@@ -186,12 +503,17 @@ a {
 ================================ */
 
 .scroll-progress-track {
-    background: rgba(11, 47, 79, 0.8);
+    background: var(--progress-track);
 }
 
 .scroll-progress-bar {
-    background: #0872AD;
-    box-shadow: 0 0 10px rgba(8, 114, 173, 0.7);
+    background: var(--accent);
+
+    box-shadow: 0 0 10px color-mix(
+        in srgb,
+        var(--accent) 70%,
+        transparent
+    );
 }
 
 @property --progress {
@@ -225,12 +547,16 @@ nav > div > div:first-child {
 ================================ */
 
 .tools-marquee {
+    --tools-offset: 0px;
+
     position: relative;
     width: 100%;
     overflow: hidden;
 
     padding-top: 45px;
     padding-bottom: 15px;
+
+    transition: --tools-offset 500ms ease-in-out;
 }
 
 .tools-track {
@@ -242,19 +568,31 @@ nav > div > div:first-child {
 
     will-change: transform;
     backface-visibility: hidden;
+
+    --tools-offset: 0px;
 }
+
 
 .tools-group {
     display: flex;
     align-items: center;
     flex-shrink: 0;
+
     gap: 90px;
-    padding-right: 90px; /* sama dengan gap, supaya sambungan antar-grup rata */
+    padding-right: 90px;
 }
 
 @keyframes toolsScroll {
-    from { transform: translate3d(-50%, 0, 0); }
-    to   { transform: translate3d(0, 0, 0); }
+    from {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+.tools-track.is-paused {
+    animation-play-state: paused;
 }
 
 /* ================================
@@ -298,57 +636,169 @@ nav > div > div:first-child {
     object-fit: contain;
 }
 
-
-/* Pause marquee saat ikon diklik (desktop dan mobile) */
-.tools-track.is-paused {
-    animation-play-state: paused;
-}
-
-/* Keyboard accessibility */
 .tools-logo-wrapper:focus-visible {
-    outline: 2px solid #1596D1;
+    outline: 2px solid var(--accent-hover);
     outline-offset: 8px;
     border-radius: 4px;
 }
 
 /* ================================
-   TOOL ICON + TOOLTIP STATES
+   TOOLTIP
 ================================ */
 
-/* Active (desktop dan mobile) */
-.tools-logo-wrapper.active .tools-tooltip,
-.tools-logo-wrapper:focus-visible .tools-tooltip {
-    opacity: 1;
-    visibility: visible;
-    transform: translate(-50%, 0) scale(1);
+.tools-tooltip,
+.control-tooltip {
+    position: absolute;
+    left: 50%;
+
+    padding: 6px 12px;
+    border-radius: 8px;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: normal;
+
+    color: var(--tooltip-fg);
+    background: var(--tooltip-bg);
+
+    border: 1px solid var(--tooltip-border);
+    box-shadow: var(--tooltip-shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
 }
+
+.tools-tooltip {
+    bottom: calc(100% + 18px);
+    transform: translate(-50%, 6px) scale(0.95);
+}
+
+.control-tooltip {
+    top: calc(100% + 12px);
+    z-index: 20;
+    transform: translate(-50%, -6px) scale(0.95);
+}
+
+/* ================================
+   TOOL ICON STATES
+================================ */
 
 .tools-logo-wrapper.active {
     z-index: 10;
 }
 
-/* Hover hanya untuk perangkat dengan mouse */
+.tools-logo-wrapper.active .tools-logo {
+    opacity: 1;
+    transform: scale(1.12);
+
+    filter: drop-shadow(
+        0 0 8px color-mix(
+            in srgb,
+            var(--accent) 45%,
+            transparent
+        )
+    );
+}
+
+.tools-logo-wrapper.active .tools-tooltip,
+.tools-logo-wrapper:focus-visible .tools-tooltip,
+.segmented-btn:focus-visible .control-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+}
+
+/* Hover desktop */
 @media (hover: hover) and (pointer: fine) {
     .tools-logo-wrapper:hover .tools-logo {
         opacity: 1;
         transform: scale(1.12);
-        filter: drop-shadow(0 0 8px rgba(21, 150, 209, 0.45));
+
+        filter: drop-shadow(
+            0 0 8px color-mix(
+                in srgb,
+                var(--accent) 45%,
+                transparent
+            )
+        );
     }
 
-     .tools-logo-wrapper:hover .tools-tooltip {
+    .tools-logo-wrapper:hover .tools-tooltip,
+    .segmented-btn:hover .control-tooltip {
         opacity: 1;
         visibility: visible;
         transform: translate(-50%, 0) scale(1);
     }
 
-    /* Pause marquee hanya pada desktop */
     .tools-track:hover {
         animation-play-state: paused;
     }
 }
 
 /* ================================
-   RESPONSIVE (MOBILE)
+   SOCIAL SIDEBAR TOOLTIP
+================================ */
+
+.social-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+
+    transform: translate(-6px, -50%) scale(0.95);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: var(--tooltip-fg);
+    background: var(--tooltip-bg);
+
+    border: 1px solid var(--tooltip-border);
+    box-shadow: var(--tooltip-shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
+}
+
+.social-link:focus-visible .social-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .social-link:hover .social-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, -50%) scale(1);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+/* ================================
+   RESPONSIVE
 ================================ */
 
 @media (max-width: 640px) {
@@ -358,12 +808,12 @@ nav > div > div:first-child {
     }
 
     #contact {
-        min-height: calc(100svh - 50px);
+        min-height: 100svh;
         display: flex;
         align-items: center;
     }
 
-.tools-group {
+    .tools-group {
         gap: 55px;
         padding-right: 55px;
     }
@@ -391,36 +841,15 @@ nav > div > div:first-child {
     .tools-logo-wrapper {
         touch-action: manipulation;
     }
-}
 
-/* ================================
-   TOOL TOOLTIP (nama di atas ikon)
-================================ */
+    .segmented-btn {
+        padding: 6px 9px;
+    }
 
-.tools-tooltip {
-    position: absolute;
-    bottom: calc(100% + 18px);
-    left: 50%;
-    transform: translate(-50%, 6px) scale(0.95);
-
-    padding: 6px 12px;
-    border-radius: 8px;
-    white-space: nowrap;
-    pointer-events: none;
-
-    font-size: 0.75rem;
-    font-weight: 600;
-    color: #F5F5F2;
-    background: rgba(11, 47, 79, 0.95);
-    border: 1px solid rgba(21, 150, 209, 0.45);
-
-    opacity: 0;
-    visibility: hidden;
-
-    transition:
-        opacity 200ms ease,
-        transform 200ms ease,
-        visibility 200ms ease;
+    .segmented-compact .segmented-btn {
+        width: 28px;
+        height: 26px;
+    }
 }
 
 /* ================================
@@ -430,6 +859,10 @@ nav > div > div:first-child {
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
+    }
+
+    body {
+        transition: none;
     }
 
     .reveal-motion {
