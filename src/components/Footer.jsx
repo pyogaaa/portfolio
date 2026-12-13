@@ -36,33 +36,48 @@ function Footer() {
                     © 2026 Yoga Pratama. {t.footer.copyright}
                 </p>
 
-                {/* Back to Top */}
+                {/* Back to Top - Desktop */}
                 <a
                     href="#home"
                     className="
-                        group
-                        inline-flex items-center justify-center
-                        gap-2
-                        text-muted
-                        text-sm font-semibold
-                        hover:text-accent
-                        transition-colors duration-150
-                        focus-visible:outline-none
-                        focus-visible:ring-2
-                        focus-visible:ring-accent
-                        rounded-sm
-                    "
+        hidden md:inline-flex
+        group items-center justify-center gap-2
+        text-muted text-sm font-semibold
+        hover:text-accent
+        transition-colors duration-150
+    "
                 >
                     {t.footer.backToTop}
-
                     <ArrowUp
                         size={17}
-                        className="
-                            transition-transform duration-150
-                            group-hover:-translate-y-1
-                        "
+                        className="transition-transform duration-150 group-hover:-translate-y-1"
                     />
                 </a>
+
+                {/* Back to Top - Mobile */}
+                <button
+                    type="button"
+                    onClick={() =>
+                        window.scrollTo({
+                            top: 0,
+                            behavior: "smooth",
+                        })
+                    }
+                    className="
+        md:hidden
+        inline-flex items-center justify-center gap-2
+        px-4 py-2.5
+        rounded-lg
+        bg-accent text-[var(--on-accent)]
+        text-sm font-semibold
+        hover:opacity-90
+        active:scale-95
+        transition-all duration-150
+    "
+                >
+                    {t.footer.backToTop}
+                    <ArrowUp size={17} />
+                </button>
 
             </div>
         </footer>
