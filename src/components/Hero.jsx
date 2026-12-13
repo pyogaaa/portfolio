@@ -13,6 +13,7 @@ function ToolIcon({ children, label, isActive, onToggle }) {
         <button
             type="button"
             onClick={onToggle}
+            tabIndex={tabIndex}
             aria-label={label}
             aria-expanded={isActive}
             className={`tools-logo-wrapper ${isActive ? "active" : ""}`}
@@ -289,30 +290,26 @@ function Hero() {
             </div>
 
             {/* Supporting Tools */}
-            <div
-                ref={toolsContainerRef}
-                className={`
-                    relative w-full
-                    mt-auto pb-10 sm:pb-10
-                    -translate-y-4
-                    transition-[padding] duration-300 ease-in-out
-                    ${isToolsOverlapping ? "md:pl-16 lg:pl-20" : "pl-0"}
-                `}
-            >
-                <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
-                    <div className="tools-group">
-                        {tools.map((tool) => (
-                            <ToolIcon
-                                key={tool.name}
-                                label={tool.name}
-                                isActive={activeTool === tool.name}
-                                onToggle={() => handleToolToggle(tool.name)}
-                            >
-                                {tool.icon}
-                            </ToolIcon>
-                        ))}
+            <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
+                {[0, 1].map((copy) => (
+                    <div className="tools-group" key={copy} aria-hidden={copy === 1}>
+                        {[...tools, ...tools].map((tool, index) => {
+                            const id = `${copy}-${index}`;
+
+                            return (
+                                <ToolIcon
+                                    key={id}
+                                    label={tool.name}
+                                    tabIndex={copy === 1 ? -1 : 0}
+                                    isActive={activeTool === id}
+                                    onToggle={() => handleToolToggle(id)}
+                                >
+                                    {tool.icon}
+                                </ToolIcon>
+                            );
+                        })}
                     </div>
-                </div>
+                ))}
             </div>
         </section>
     );

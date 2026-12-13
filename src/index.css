@@ -237,14 +237,10 @@ nav > div > div:first-child {
     display: flex;
     width: max-content;
 
-    animation: toolsScroll 22s linear infinite;
+    animation: toolsScroll 40s linear infinite;
     animation-play-state: running;
 
     will-change: transform;
-    -webkit-transform: translateZ(0);
-    transform: translateZ(0);
-
-    -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
 }
 
@@ -253,16 +249,12 @@ nav > div > div:first-child {
     align-items: center;
     flex-shrink: 0;
     gap: 90px;
+    padding-right: 90px; /* sama dengan gap, supaya sambungan antar-grup rata */
 }
 
 @keyframes toolsScroll {
-    from {
-        transform: translate3d(0, 0, 0);
-    }
-
-    to {
-        transform: translate3d(100vw, 0, 0);
-    }
+    from { transform: translate3d(-50%, 0, 0); }
+    to   { transform: translate3d(0, 0, 0); }
 }
 
 /* ================================
@@ -371,8 +363,13 @@ nav > div > div:first-child {
         align-items: center;
     }
 
-    .tools-group {
+.tools-group {
         gap: 55px;
+        padding-right: 55px;
+    }
+
+    .tools-track {
+        animation-duration: 30s;
     }
 
     .tools-logo {
