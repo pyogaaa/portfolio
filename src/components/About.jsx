@@ -35,32 +35,36 @@ function Timeline({ items = [], type }) {
 
                             <span
                                 className={`
-                                    relative z-10
-                                    mt-1
-                                    w-3 h-3
-                                    shrink-0
-                                    rounded-full
-                                    ring-4
-                                    ring-[var(--panel-bg)]
-                                    ${
-                                        item.active
-                                            ? "bg-accent"
-                                            : "bg-[var(--muted)]/50"
+        relative z-10
+        mt-[5px]
+        w-3 h-3
+        shrink-0
+        rounded-full
+        ring-4
+        ring-[var(--panel-bg)]
+        ${item.active
+                                        ? "bg-accent"
+                                        : "bg-[var(--muted)]/50"
                                     }
-                                `}
+    `}
                             />
                         </div>
 
                         {/* Timeline Content */}
                         <div className="min-w-0">
                             <div className="mb-3">
-                                <span className="
-                                    text-xs sm:text-[15px]
-                                    font-semibold tracking-wide
-                                    text-accent
-                                ">
-                                    {item.period}
-                                </span>
+                                <div className="mb-3">
+    <span className="
+        inline-block
+        text-sm sm:text-[13px]
+        font-semibold
+        tracking-wide
+        leading-none
+        text-accent
+    ">
+        {item.period}
+    </span>
+</div>
                             </div>
 
                             <div className="
@@ -68,23 +72,20 @@ function Timeline({ items = [], type }) {
                                 gap-3 sm:gap-4
                             ">
                                 <div className="
-                                    shrink-0
-                                    w-12 h-12 sm:w-14 sm:h-14
-                                    rounded-xl
-                                    bg-[var(--inset-bg)]
-                                    flex items-center justify-center
-                                    p-2.5
-                                ">
-                                    <img
-                                        src={item.logo}
-                                        alt={`Logo ${item.institution ?? ""}`}
-                                        loading="lazy"
-                                        className="
-                                            w-full h-full
-                                            object-contain
-                                        "
-                                    />
-                                </div>
+    shrink-0
+    w-12 h-12 sm:w-14 sm:h-14
+    flex items-center justify-center
+">
+    <img
+        src={item.logo}
+        alt={`Logo ${item.institution ?? ""}`}
+        loading="lazy"
+        className="
+            w-full h-full
+            object-contain
+        "
+    />
+</div>
 
                                 <div className="min-w-0 flex-1 pt-0.5">
                                     <h4 className="

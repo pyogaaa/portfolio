@@ -2,8 +2,6 @@
 import {
     FaArrowRight,
     FaExternalLinkAlt,
-    FaFileAlt,
-    FaIdCard,
 } from "react-icons/fa";
 
 import { useEffect, useState } from "react";
@@ -92,73 +90,37 @@ function ToolImage({ tool, theme }) {
 /* ================================
    DOCUMENT LINK
 ================================ */
-
-function DocumentLink({ href, label, hint, ariaLabel, Icon }) {
-    const [suppressHover, setSuppressHover] = useState(false);
-
-    useEffect(() => {
-        const enableHover = () => {
-            setSuppressHover(false);
-            window.removeEventListener("pointermove", enableHover);
-        };
-
-        const disableHover = () => {
-            setSuppressHover(true);
-            window.removeEventListener("pointermove", enableHover);
-            window.addEventListener("pointermove", enableHover);
-        };
-
-        const handleVisibilityChange = () => {
-            if (document.hidden) {
-                disableHover();
-            }
-        };
-
-        window.addEventListener("blur", disableHover);
-        document.addEventListener("visibilitychange", handleVisibilityChange);
-
-        return () => {
-            window.removeEventListener("blur", disableHover);
-            window.removeEventListener("pointermove", enableHover);
-            document.removeEventListener(
-                "visibilitychange",
-                handleVisibilityChange
-            );
-        };
-    }, []);
-
+function DocumentLink({ href, label, ariaLabel }) {
     return (
         <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={ariaLabel}
-            onClick={() => setSuppressHover(true)}
-            className={`
-                document-link panel panel-shadow group
-                flex flex-1 items-center gap-3
-                min-w-0 px-3 sm:px-4 py-2.5
-                rounded-xl text-dark
-                ${suppressHover ? "is-hover-disabled" : ""}
-            `}
+            className="
+                inline-flex items-center gap-1.5
+                px-3 py-1.5
+                border border-[var(--panel-border)]
+                rounded-md
+                text-xs sm:text-sm
+                text-muted
+                hover:text-accent
+                hover:border-accent
+                transition-all duration-200
+                group
+            "
         >
-            <span className="document-link-icon">
-                <Icon className="text-lg" aria-hidden="true" />
-            </span>
+            <span>{label}</span>
 
-            <span className="flex min-w-0 flex-col text-left leading-tight">
-                <span className="text-sm font-bold truncate">
-                    {label}
-                </span>
-
-                <span className="mt-0.5 text-[11px] text-muted truncate">
-                    {hint}
-                </span>
-            </span>
-
-            <span className="document-link-external">
-                <FaExternalLinkAlt aria-hidden="true" />
-            </span>
+            <FaExternalLinkAlt
+                className="
+                    text-[9px] sm:text-[10px]
+                    opacity-60
+                    group-hover:opacity-100
+                    transition-opacity duration-200
+                "
+                aria-hidden="true"
+            />
         </a>
     );
 }
@@ -278,58 +240,53 @@ function Hero() {
                         </p>
                     </Reveal>
 
-                    {/* Resume & CV */}
-                    <Reveal delay={200}>
-                        <div className="
-                            flex w-full max-w-sm
-                            mx-auto md:mx-0
-                            gap-3 mt-7
-                        ">
-                            <DocumentLink
-                                href="/documents/resume.pdf"
-                                label={t.hero.resume}
-                                hint={t.hero.pdfHint}
-                                ariaLabel={t.hero.viewResume}
-                                Icon={FaFileAlt}
-                            />
-
-                            <DocumentLink
-                                href="/documents/cv.pdf"
-                                label={t.hero.cv}
-                                hint={t.hero.pdfHint}
-                                ariaLabel={t.hero.viewCv}
-                                Icon={FaIdCard}
-                            />
-                        </div>
-                    </Reveal>
-
                     {/* Explore Button */}
-                    <Reveal delay={300}>
-                        <a
-                            href="#projects"
-                            className="
-                                inline-flex items-center gap-2
-                                mt-7 px-6 sm:px-8 py-3
-                                bg-accent
-                                text-[var(--on-accent)]
-                                rounded-lg
-                                text-sm sm:text-base font-semibold
-                                hover:brightness-110
-                                hover:-translate-y-1
-                                transition-all duration-300 group
-                            "
-                        >
-                            {t.hero.explore}
+<Reveal delay={200}>
+    <a
+        href="#projects"
+        className="
+            inline-flex items-center gap-2
+            mt-7 px-6 sm:px-8 py-3
+            bg-accent
+            text-[var(--on-accent)]
+            rounded-lg
+            text-sm sm:text-base font-semibold
+            hover:brightness-110
+            hover:-translate-y-1
+            transition-all duration-300 group
+        "
+    >
+        {t.hero.explore}
 
-                            <FaArrowRight
-                                className="
-                                    text-sm
-                                    group-hover:translate-x-1
-                                    transition-transform duration-300
-                                "
-                            />
-                        </a>
-                    </Reveal>
+        <FaArrowRight
+            className="
+                text-sm
+                group-hover:translate-x-1
+                transition-transform duration-300
+            "
+        />
+    </a>
+</Reveal>
+{/* Resume & CV */}
+<Reveal delay={300}>
+    <div className="
+        flex items-center justify-center md:justify-start
+        gap-3
+        mt-4
+    ">
+        <DocumentLink
+            href="/documents/resume.pdf"
+            label={t.hero.resume}
+            ariaLabel={t.hero.viewResume}
+        />
+
+        <DocumentLink
+            href="/documents/cv.pdf"
+            label={t.hero.cv}
+            ariaLabel={t.hero.viewCv}
+        />
+    </div>
+</Reveal>
                 </div>
 
                 {/* Profile Image */}
