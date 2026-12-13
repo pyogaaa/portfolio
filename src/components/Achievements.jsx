@@ -1,27 +1,31 @@
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Reveal from "./Reveal";
 import { X } from "lucide-react";
 import { openDetail, closeDetail } from "./DetailNavigation";
+import { useSettings } from "../context/SettingsContext";
 
 function Achievements() {
+    const { t } = useSettings();
+
     const [selectedAchievement, setSelectedAchievement] = useState(null);
 
     const modalRef = useRef(null);
     const closeButtonRef = useRef(null);
     const triggerRef = useRef(null);
 
-    const achievements = [
-        {
-            slug: "kmipn-2025",
-            title: "2nd Place - Art & Visualization",
-            event: "KMIPN 2025",
-            description:
-                "Achieved second place in the Art & Visualization category at the 2025 National Vocational Student Competition.",
-            image: "/images/kmipn-2025.jpg",
-            document: "/images/kmipn-2025.jpg",
-        },
-    ];
+    // Data pencapaian mengikuti bahasa yang dipilih
+    const achievements = useMemo(
+        () => [
+            {
+                slug: "kmipn-2025",
+                ...t.achievements.items[0],
+                image: "/images/kmipn-2025.jpg",
+                document: "/images/kmipn-2025.jpg",
+            },
+        ],
+        [t.achievements.items]
+    );
 
     // Sinkronisasi modal dengan URL
     useEffect(() => {
@@ -49,7 +53,7 @@ function Achievements() {
             window.removeEventListener("popstate", syncAchievementWithUrl);
             window.removeEventListener("hashchange", syncAchievementWithUrl);
         };
-    }, []);
+    }, [achievements]);
 
     // Pengelolaan fokus dan scroll modal
     useEffect(() => {
@@ -142,8 +146,11 @@ function Achievements() {
 
                 {/* Section Heading */}
                 <Reveal>
-                    <p className="text-accent font-semibold tracking-widest text-sm sm:text-base mb-5">
-                        ACHIEVEMENTS
+                    <p className="
+                        text-accent font-semibold tracking-widest
+                        text-sm sm:text-base mb-5
+                    ">
+                        {t.achievements.eyebrow}
                     </p>
 
                     <h2 className="
@@ -151,7 +158,7 @@ function Achievements() {
                         font-bold leading-tight
                         mb-5
                     ">
-                        My Achievements
+                        {t.achievements.heading}
                     </h2>
 
                     <p className="
@@ -160,8 +167,7 @@ function Achievements() {
                         mb-12 sm:mb-14
                         max-w-2xl
                     ">
-                        Recognition and achievements from my academic and
-                        technology journey.
+                        {t.achievements.description}
                     </p>
                 </Reveal>
 
@@ -180,7 +186,7 @@ function Achievements() {
                                 onClick={(event) =>
                                     handleOpenAchievement(achievement, event)
                                 }
-                                aria-label={`View ${achievement.event} achievement details`}
+                                aria-label={`${t.achievements.view}: ${achievement.event}`}
                                 className="
                                     achievement-card
                                     panel panel-shadow
@@ -300,7 +306,7 @@ function Achievements() {
                                     ref={closeButtonRef}
                                     type="button"
                                     onClick={handleCloseAchievement}
-                                    aria-label="Close achievement preview"
+                                    aria-label={t.achievements.close}
                                     className="
                                         p-2 rounded-lg
                                         text-muted
