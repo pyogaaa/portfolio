@@ -94,30 +94,55 @@ function ToolImage({ tool, theme }) {
 ================================ */
 
 function DocumentLink({ href, label, hint, ariaLabel, Icon }) {
+    const [suppressHover, setSuppressHover] = useState(false);
+
+    useEffect(() => {
+        const enableHover = () => {
+            setSuppressHover(false);
+            window.removeEventListener("pointermove", enableHover);
+        };
+
+        const disableHover = () => {
+            setSuppressHover(true);
+            window.removeEventListener("pointermove", enableHover);
+            window.addEventListener("pointermove", enableHover);
+        };
+
+        const handleVisibilityChange = () => {
+            if (document.hidden) {
+                disableHover();
+            }
+        };
+
+        window.addEventListener("blur", disableHover);
+        document.addEventListener("visibilitychange", handleVisibilityChange);
+
+        return () => {
+            window.removeEventListener("blur", disableHover);
+            window.removeEventListener("pointermove", enableHover);
+            document.removeEventListener(
+                "visibilitychange",
+                handleVisibilityChange
+            );
+        };
+    }, []);
+
     return (
         <a
             href={href}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={ariaLabel}
-            className="
-                panel panel-hover group
+            onClick={() => setSuppressHover(true)}
+            className={`
+                document-link panel panel-shadow group
                 flex flex-1 items-center gap-3
-                min-w-0
-                px-3 sm:px-4 py-2.5
+                min-w-0 px-3 sm:px-4 py-2.5
                 rounded-xl text-dark
-            "
+                ${suppressHover ? "is-hover-disabled" : ""}
+            `}
         >
-            <span
-                className="
-                    flex shrink-0 items-center justify-center
-                    w-10 h-10 rounded-lg
-                    bg-accent/15 text-accent
-                    group-hover:bg-accent
-                    group-hover:text-[var(--on-accent)]
-                    transition-colors duration-300
-                "
-            >
+            <span className="document-link-icon">
                 <Icon className="text-lg" aria-hidden="true" />
             </span>
 
@@ -131,21 +156,12 @@ function DocumentLink({ href, label, hint, ariaLabel, Icon }) {
                 </span>
             </span>
 
-            <FaExternalLinkAlt
-                aria-hidden="true"
-                className="
-                    ml-auto shrink-0
-                    text-xs text-muted
-                    group-hover:text-accent
-                    group-hover:translate-x-0.5
-                    group-hover:-translate-y-0.5
-                    transition-all duration-300
-                "
-            />
+            <span className="document-link-external">
+                <FaExternalLinkAlt aria-hidden="true" />
+            </span>
         </a>
     );
 }
-
 /* ================================
    TOOL ICON
 ================================ */
@@ -353,10 +369,12 @@ function Hero() {
             </div>
 
             {/* Supporting Tools */}
+            {/* Supporting Tools */}
             <div className="
-                relative w-full mt-auto
-                pb-10 sm:pb-10 -translate-y-4
-            ">
+    tools-marquee
+    relative w-full mt-auto
+    pb-10 sm:pb-10 -translate-y-4
+">
                 <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
                     {[0, 1].map((copy) => (
                         <div
@@ -364,7 +382,7 @@ function Hero() {
                             key={copy}
                             aria-hidden={copy === 1}
                         >
-                            {[...TOOLS, ...TOOLS].map((tool, index) => {
+                            {TOOLS.map((tool, index) => {
                                 const id = `${copy}-${index}`;
 
                                 return (

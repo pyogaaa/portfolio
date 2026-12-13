@@ -582,6 +582,10 @@ nav > div > div:first-child {
     padding-right: 90px;
 }
 
+.tools-group[aria-hidden="true"] {
+    pointer-events: none;
+}
+
 @keyframes toolsScroll {
     from {
         transform: translate3d(-50%, 0, 0);
@@ -818,6 +822,10 @@ nav > div > div:first-child {
         padding-right: 55px;
     }
 
+    .tools-group[aria-hidden="true"] {
+    pointer-events: none;
+}
+
     .tools-track {
         animation-duration: 30s;
     }
@@ -869,5 +877,65 @@ nav > div > div:first-child {
         opacity: 1 !important;
         transform: none !important;
         transition: none !important;
+    }
+}
+
+/* ================================
+   DOCUMENT LINK INTERACTION
+================================ */
+
+.document-link {
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        transform 200ms ease;
+}
+
+.document-link-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.document-link-external {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: auto;
+
+    font-size: 12px;
+    color: var(--muted);
+
+    transition:
+        color 200ms ease,
+        transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .document-link:not(.is-hover-disabled):hover {
+        background: var(--panel-bg-hover);
+        border-color: var(--panel-border-hover);
+        transform: translateY(-5px);
+    }
+
+    .document-link:not(.is-hover-disabled):hover .document-link-icon {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .document-link:not(.is-hover-disabled):hover .document-link-external {
+        color: var(--accent);
+        transform: translate(2px, -2px);
     }
 }

@@ -252,7 +252,6 @@ function Projects() {
                     ))}
                 </div>
 
-                {/* Project Preview Modal */}
 
                 {/* Project Preview Modal */}
                 {selectedProject && (
@@ -274,9 +273,10 @@ function Projects() {
                             tabIndex={-1}
                             className="
     panel panel-shadow
-    w-full max-w-5xl
+    w-[92%] max-w-5xl
     h-[60dvh] max-h-[540px]
     min-h-[280px]
+    sm:w-full
     sm:h-[75dvh] sm:max-h-[720px]
     sm:min-h-[380px]
     rounded-xl overflow-hidden
@@ -380,43 +380,44 @@ function Projects() {
 
                             {/* Modal Content */}
                             {/* Modal Content */}
-<div
-    className="
+                            <div
+                                className="
     flex-1 min-h-0 min-w-0
     grid
-    grid-rows-[minmax(100px,25dvh)_minmax(0,1fr)]
-    sm:grid-rows-[minmax(150px,32dvh)_minmax(0,1fr)]
+   grid-rows-[minmax(190px,30dvh)_minmax(0,1fr)]
+    sm:grid-rows-[minmax(210px,43dvh)_minmax(0,1fr)]
     md:grid-rows-1
     md:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]
 "
+                            >
+                                {/* Image */}
+                                <div
+    className="
+        min-h-0 min-w-0
+        overflow-y-auto overflow-x-hidden
+        overscroll-contain
+        hide-scrollbar
+        bg-[var(--inset-bg)]
+        flex justify-center
+        p-0
+    "
 >
-    {/* Image */}
-    <div
+    <img
+        src={selectedProject.image}
+        alt={selectedProject.name}
         className="
-            min-h-0 min-w-0
-            overflow-y-auto overflow-x-hidden
-            overscroll-contain
-            hide-scrollbar
-            bg-[var(--inset-bg)]
-            p-2 sm:p-4
+            block
+            w-full max-w-full
+            h-fit
+            object-contain
+            object-top
         "
-    >
-        <img
-            src={selectedProject.image}
-            alt={selectedProject.name}
-            className="
-                block
-                w-full h-auto
-                max-w-full
-                object-contain
-                rounded-lg
-            "
-        />
-    </div>
+    />
+</div>
 
-    {/* Description */}
-    <div
-        className="
+                                {/* Description */}
+                                <div
+                                    className="
             min-h-0 min-w-0
             overflow-y-auto
             overscroll-contain
@@ -427,28 +428,28 @@ function Projects() {
             md:border-l
             border-[var(--panel-border)]
         "
-    >
-        <h4
-            className="
+                                >
+                                    <h4
+                                        className="
                 text-sm font-semibold
                 text-accent mb-3
             "
-        >
-            {t.projects.aboutProject}
-        </h4>
+                                    >
+                                        {t.projects.aboutProject}
+                                    </h4>
 
-        <p
-            className="
+                                    <p
+                                        className="
                 text-muted
                 leading-relaxed
                 text-sm sm:text-base
                 break-words
             "
-        >
-            {selectedProject.description}
-        </p>
-    </div>
-</div>
+                                    >
+                                        {selectedProject.description}
+                                    </p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 )}

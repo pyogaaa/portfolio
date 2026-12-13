@@ -35,13 +35,13 @@ const translations = {
             explore: "Explore My Work",
             profileAlt: "Profile Yoga Pratama",
         },
-
 about: {
     eyebrow: "ABOUT ME",
     heading: "Turning ideas into",
     headingAccent: "digital experiences.",
     description:
         "I enjoy exploring new technologies, developing practical solutions, and turning ideas into digital products that create real value.",
+
     education: {
         title: "Education",
         items: [
@@ -57,6 +57,7 @@ about: {
             },
         ],
     },
+
     experience: {
         title: "Experience",
         items: [
@@ -185,13 +186,14 @@ footer: {
             explore: "Lihat Karya Saya",
             profileAlt: "Foto profil Yoga Pratama",
         },
-
 about: {
     eyebrow: "TENTANG SAYA",
     heading: "Mengubah ide menjadi",
     headingAccent: "pengalaman digital.",
     description:
         "Saya senang mengeksplorasi teknologi baru, mengembangkan solusi praktis, dan mengubah ide menjadi produk digital yang memberikan manfaat nyata.",
+
+
     education: {
         title: "Pendidikan",
         items: [
@@ -207,6 +209,7 @@ about: {
             },
         ],
     },
+
     experience: {
         title: "Pengalaman",
         items: [
