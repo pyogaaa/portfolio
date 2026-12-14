@@ -380,25 +380,28 @@ function Projects() {
 
                             {/* Modal Content */}
                             {/* Modal Content */}
+                            
                             <div
-                                className="
-    flex-1 min-h-0 min-w-0
-    grid
-   grid-rows-[minmax(190px,30dvh)_minmax(0,1fr)]
-    sm:grid-rows-[minmax(210px,43dvh)_minmax(0,1fr)]
-    md:grid-rows-1
-    md:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]
-"
-                            >
-                                {/* Image */}
-                                <div
     className="
+        flex-1 min-h-0 min-w-0
+        grid
+        grid-rows-[minmax(190px,30dvh)_minmax(0,1fr)]
+        sm:grid-rows-[minmax(210px,43dvh)_minmax(0,1fr)]
+        md:grid-rows-1
+        md:grid-cols-[minmax(0,1.8fr)_minmax(260px,1fr)]
+    "
+>
+                                {/* Image */}
+                                {/* Image */}
+<div
+    className="
+        relative
         min-h-0 min-w-0
         overflow-y-auto overflow-x-hidden
         overscroll-contain
         hide-scrollbar
         bg-[var(--inset-bg)]
-        flex justify-center
+        flex items-start justify-center
         p-0
     "
 >
@@ -408,7 +411,8 @@ function Projects() {
         className="
             block
             w-full max-w-full
-            h-fit
+            h-auto
+            shrink-0
             object-contain
             object-top
         "
