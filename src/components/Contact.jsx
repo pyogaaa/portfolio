@@ -35,13 +35,15 @@ function Contact() {
         setFeedback("");
 
         try {
-            const response = await fetch("/api/contact", {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(form),
-            });
+            const response = await fetch(
+                "https://portfolio-yogap.vercel.app/api/contact",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(form),
+                });
 
             const result = await response.json().catch(() => ({}));
 
@@ -253,11 +255,10 @@ function Contact() {
                             <p
                                 role="status"
                                 aria-live="polite"
-                                className={`text-sm font-medium ${
-                                    status === "success"
+                                className={`text-sm font-medium ${status === "success"
                                         ? "text-green-600"
                                         : "text-red-500"
-                                }`}
+                                    }`}
                             >
                                 {feedback}
                             </p>

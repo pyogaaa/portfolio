@@ -1,4 +1,3 @@
-```jsx
 import {
     FaInstagram,
     FaLinkedin,
@@ -101,4 +100,3 @@ function SocialSidebar() {
 }
 
 export default SocialSidebar;
-```
