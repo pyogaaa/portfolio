@@ -9,6 +9,20 @@ function cleanInput(value) {
         .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, "");
 }
 
+function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, (char) => {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;",
+        };
+
+        return entities[char];
+    });
+}
+
 function isValidString(value, min, max) {
     return (
         typeof value === "string" &&
@@ -30,29 +44,23 @@ export default async function handler(req, res) {
         "http://localhost:5173",
     ].filter(Boolean);
 
-    // Validate origin
     if (!origin || !allowedOrigins.includes(origin)) {
         return res.status(403).json({
             message: "Forbidden request.",
         });
     }
 
-    // CORS headers for approved origins only
+    // CORS
     res.setHeader("Access-Control-Allow-Origin", origin);
     res.setHeader("Vary", "Origin");
     res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-    res.setHeader(
-        "Access-Control-Allow-Headers",
-        "Content-Type"
-    );
+    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
     res.setHeader("Access-Control-Max-Age", "86400");
 
-    // Handle browser preflight request
     if (req.method === "OPTIONS") {
         return res.status(204).end();
     }
 
-    // Only accept POST requests
     if (req.method !== "POST") {
         res.setHeader("Allow", "POST, OPTIONS");
 
@@ -94,7 +102,6 @@ export default async function handler(req, res) {
         const safeSubject = cleanInput(subject);
         const safeMessage = cleanInput(message);
 
-        // Validate email format
         if (!EMAIL_REGEX.test(safeEmail)) {
             return res.status(400).json({
                 message: "Invalid email address.",
@@ -108,7 +115,6 @@ export default async function handler(req, res) {
             });
         }
 
-        // Read credentials from environment
         const gmailUser = process.env.GMAIL_USER;
         const gmailPassword = process.env.GMAIL_APP_PASSWORD;
 
@@ -120,7 +126,6 @@ export default async function handler(req, res) {
             });
         }
 
-        // Create Gmail SMTP transporter
         const transporter = nodemailer.createTransport({
             service: "gmail",
             auth: {
@@ -129,10 +134,251 @@ export default async function handler(req, res) {
             },
         });
 
-        // Send email
+        // Escape all user-provided content before inserting into HTML
+        const htmlName = escapeHtml(safeName);
+        const htmlEmail = escapeHtml(safeEmail);
+        const htmlSubject = escapeHtml(safeSubject);
+        const htmlMessage = escapeHtml(safeMessage).replace(/\n/g, "<br>");
+
+        const currentDate = new Intl.DateTimeFormat("en-US", {
+            dateStyle: "full",
+            timeStyle: "short",
+            timeZone: "Asia/Jakarta",
+        }).format(new Date());
+
+        const emailHtml = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Portfolio Message</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 30px 12px;
+    background-color: #f3f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+">
+
+    <table
+        role="presentation"
+        width="100%"
+        cellspacing="0"
+        cellpadding="0"
+        border="0"
+        style="max-width: 620px; margin: 0 auto;"
+    >
+        <tr>
+            <td
+                style="
+                    background-color: #071E49;
+                    padding: 34px 32px;
+                    border-radius: 14px 14px 0 0;
+                "
+            >
+                <p style="
+                    margin: 0 0 12px;
+                    color: #B5E0EA;
+                    font-size: 11px;
+                    font-weight: bold;
+                    letter-spacing: 2px;
+                ">
+                    YP PORTFOLIO
+                </p>
+
+                <h1 style="
+                    margin: 0 0 10px;
+                    color: #ffffff;
+                    font-size: 25px;
+                    line-height: 1.35;
+                ">
+                    You have a new message!
+                </h1>
+
+                <p style="
+                    margin: 0;
+                    color: #d6e1f2;
+                    font-size: 14px;
+                    line-height: 1.6;
+                ">
+                    Someone has contacted you through your portfolio website.
+                </p>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                background-color: #ffffff;
+                padding: 30px 32px;
+            ">
+
+                <h2 style="
+                    margin: 0 0 22px;
+                    color: #071E49;
+                    font-size: 17px;
+                ">
+                    Contact Information
+                </h2>
+
+                <table
+                    role="presentation"
+                    width="100%"
+                    cellspacing="0"
+                    cellpadding="0"
+                    border="0"
+                >
+                    <tr>
+                        <td style="padding: 0 0 17px;">
+                            <p style="
+                                margin: 0 0 6px;
+                                color: #8791a3;
+                                font-size: 10px;
+                                font-weight: bold;
+                                letter-spacing: 1.2px;
+                            ">
+                                FULL NAME
+                            </p>
+
+                            <p style="
+                                margin: 0;
+                                color: #172033;
+                                font-size: 14px;
+                                font-weight: bold;
+                            ">
+                                ${htmlName}
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 0 0 17px;">
+                            <p style="
+                                margin: 0 0 6px;
+                                color: #8791a3;
+                                font-size: 10px;
+                                font-weight: bold;
+                                letter-spacing: 1.2px;
+                            ">
+                                EMAIL ADDRESS
+                            </p>
+
+                            <p style="
+                                margin: 0;
+                                font-size: 14px;
+                            ">
+                                <a
+                                    href="mailto:${htmlEmail}"
+                                    style="
+                                        color: #1769aa;
+                                        text-decoration: none;
+                                    "
+                                >
+                                    ${htmlEmail}
+                                </a>
+                            </p>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <td style="padding: 0 0 8px;">
+                            <p style="
+                                margin: 0 0 6px;
+                                color: #8791a3;
+                                font-size: 10px;
+                                font-weight: bold;
+                                letter-spacing: 1.2px;
+                            ">
+                                SUBJECT
+                            </p>
+
+                            <p style="
+                                margin: 0;
+                                color: #172033;
+                                font-size: 14px;
+                                font-weight: bold;
+                            ">
+                                ${htmlSubject}
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="
+                    height: 1px;
+                    background-color: #e9edf3;
+                    margin: 23px 0;
+                "></div>
+
+                <h2 style="
+                    margin: 0 0 14px;
+                    color: #071E49;
+                    font-size: 17px;
+                ">
+                    Message
+                </h2>
+
+                <div style="
+                    background-color: #f5f7fb;
+                    border-left: 4px solid #B5E0EA;
+                    border-radius: 5px;
+                    padding: 18px;
+                    color: #39445a;
+                    font-size: 14px;
+                    line-height: 1.8;
+                    overflow-wrap: anywhere;
+                ">
+                    ${htmlMessage}
+                </div>
+
+                <p style="
+                    margin: 25px 0 0;
+                    color: #8791a3;
+                    font-size: 11px;
+                    line-height: 1.6;
+                ">
+                    Received on ${escapeHtml(currentDate)} (WIB)
+                </p>
+
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                background-color: #071E49;
+                padding: 20px 25px;
+                text-align: center;
+                border-radius: 0 0 14px 14px;
+            ">
+                <p style="
+                    margin: 0 0 5px;
+                    color: #ffffff;
+                    font-size: 12px;
+                    font-weight: bold;
+                ">
+                    YP Portfolio
+                </p>
+
+                <p style="
+                    margin: 0;
+                    color: #b8c5d9;
+                    font-size: 11px;
+                ">
+                    This email was automatically generated from your portfolio contact form.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+`;
+
         await transporter.sendMail({
             from: {
-                name: "Portfolio Contact",
+                name: "YP Portfolio Contact",
                 address: gmailUser,
             },
             to: gmailUser,
@@ -142,7 +388,7 @@ export default async function handler(req, res) {
             },
             subject: `Portfolio Contact: ${safeSubject}`,
             text: [
-                "NEW MESSAGE FROM PORTFOLIO WEBSITE",
+                "NEW MESSAGE FROM YP PORTFOLIO",
                 "",
                 `Name: ${safeName}`,
                 `Email: ${safeEmail}`,
@@ -150,7 +396,10 @@ export default async function handler(req, res) {
                 "",
                 "Message:",
                 safeMessage,
+                "",
+                `Received on ${currentDate} (WIB)`,
             ].join("\n"),
+            html: emailHtml,
         });
 
         return res.status(200).json({

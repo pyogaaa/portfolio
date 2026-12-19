@@ -1,0 +1,1217 @@
+@import "tailwindcss";
+
+/* ================================
+   COLOR SYSTEM
+   P1 - Navy       #131B2B
+   P2 - Steel Blue #2F4A63
+   P3 - Blue Gray  #5B91A3
+   P4 - Mint       #CFEAE0
+
+   LIGHT : White background
+   DARK  : Soft charcoal background
+
+   P1-P4 digunakan untuk accent,
+   bukan background utama.
+================================ */
+
+@theme {
+    --color-primary: var(--p1);
+    --color-secondary: var(--p2);
+    --color-accent: var(--accent);
+    --color-on-accent: var(--on-accent);
+    --color-dark: var(--text);
+    --color-blue-light: var(--p3);
+    --color-surface: var(--panel-bg);
+    --color-muted: var(--muted);
+}
+
+/* ================================
+   THEME TOKENS
+================================ */
+
+:root {
+    color-scheme: dark;
+
+    /* Brand palette */
+    --p1: #131B2B;
+    --p2: #2F4A63;
+    --p3: #5B91A3;
+    --p4: #CFEAE0;
+
+    /* Background (turunan palet P1-P2) */
+    --bg-base: var(--p1);
+    --bg-section: color-mix(in srgb, var(--p1) 84%, var(--p2));
+
+    /* Easing */
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+    /* Text */
+    --text: #F5F7FA;
+    --muted: #A9B3C0;
+
+    /* Accent */
+    --accent: #5B91A3;
+    --accent-hover: #CFEAE0;
+    --on-accent: #131B2B;
+
+    /* Panel */
+    --panel-bg: color-mix(in srgb, var(--p1) 54%, var(--p2));
+    --panel-bg-hover: color-mix(in srgb, var(--p1) 40%, var(--p2));
+
+    --panel-border: color-mix(
+        in srgb,
+        var(--p3) 20%,
+        transparent
+    );
+
+    --panel-border-hover: color-mix(
+        in srgb,
+        var(--p3) 55%,
+        transparent
+    );
+
+    --panel-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    --shadow-lift: 0 18px 40px rgb(0 0 0 / 22%);
+
+    /* Lapisan gelap di belakang modal */
+    --overlay: color-mix(in srgb, var(--p1) 78%, transparent);
+
+    /* Latar tile logo. Logo institusi dibuat untuk latar terang,
+       jadi tetap terang di kedua tema agar selalu terbaca. */
+    --logo-bg: #FFFFFF;
+
+    --inset-bg: color-mix(in srgb, var(--p1) 78%, var(--p2));
+
+    /* Tooltip */
+    --tooltip-bg: #131B2B;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-border: color-mix(
+        in srgb,
+        var(--p3) 45%,
+        transparent
+    );
+
+    --tooltip-shadow: 0 8px 20px rgb(0 0 0 / 25%);
+
+    /* Scroll progress */
+    --progress-track: rgb(255 255 255 / 12%);
+}
+
+/* ================================
+   LIGHT THEME
+================================ */
+
+:root[data-theme="light"] {
+    color-scheme: light;
+
+    /* Background (turunan palet P3-P4) */
+    --bg-base: #FFFFFF;
+    --bg-section: color-mix(in srgb, #FFFFFF 78%, var(--p4));
+
+    /* Text */
+    --text: #131B2B;
+    --muted: #64748B;
+
+    /* Accent */
+    --accent: #2F4A63;
+    --accent-hover: #5B91A3;
+    --on-accent: #FFFFFF;
+
+    /* Panel */
+    --panel-bg: #FFFFFF;
+    --panel-bg-hover: color-mix(in srgb, #FFFFFF 72%, var(--p4));
+
+    --panel-border: rgb(19 27 43 / 9%);
+    --panel-border-hover: rgb(47 74 99 / 30%);
+
+    --panel-shadow: 0 8px 24px rgb(19 27 43 / 7%);
+    --shadow-lift: 0 18px 40px rgb(19 27 43 / 14%);
+
+    --overlay: color-mix(in srgb, var(--p1) 55%, transparent);
+    --logo-bg: #FFFFFF;
+
+    --inset-bg: color-mix(in srgb, #FFFFFF 70%, var(--p4));
+
+    /* Tooltip */
+    --tooltip-bg: #131B2B;
+    --tooltip-fg: #FFFFFF;
+    --tooltip-border: rgb(91 145 163 / 50%);
+
+    --tooltip-shadow: 0 8px 20px rgb(19 27 43 / 15%);
+
+    /* Scroll progress */
+    --progress-track: rgb(19 27 43 / 12%);
+}
+
+/* ================================
+   SECTION GRADIENT FLOW
+   Rantai warna: bawah satu section = atas section
+   berikutnya, jadi tidak ada garis sambungan.
+   Seluruhnya diturunkan dari palet P1-P4.
+================================ */
+
+:root {
+    --flow-0: var(--p1);
+    --flow-1: color-mix(in srgb, var(--p1) 88%, var(--p2));
+    --flow-2: color-mix(in srgb, var(--p1) 78%, var(--p2));
+    --flow-3: color-mix(in srgb, var(--p1) 90%, var(--p2));
+    --flow-4: color-mix(in srgb, var(--p1) 76%, var(--p2));
+    --flow-5: color-mix(in srgb, var(--p1) 89%, var(--p2));
+    --flow-6: color-mix(in srgb, var(--p1) 80%, var(--p2));
+    --flow-7: var(--p1);
+
+    --glow-a: color-mix(in srgb, var(--p3) 20%, transparent);
+    --glow-b: color-mix(in srgb, var(--p2) 55%, transparent);
+    --glow-c: color-mix(in srgb, var(--p4) 7%, transparent);
+    --hairline: color-mix(in srgb, var(--p3) 42%, transparent);
+
+    /* Preloader */
+    --g-glow: color-mix(in srgb, var(--p2) 55%, var(--p1));
+    --g-mid: color-mix(in srgb, var(--p2) 20%, var(--p1));
+}
+
+:root[data-theme="light"] {
+    --flow-0: #FFFFFF;
+    --flow-1: color-mix(in srgb, #FFFFFF 62%, var(--p4));
+    --flow-2: color-mix(in srgb, #FFFFFF 84%, var(--p4));
+    --flow-3: color-mix(in srgb, #FFFFFF 58%, var(--p4));
+    --flow-4: color-mix(in srgb, #FFFFFF 82%, var(--p4));
+    --flow-5: color-mix(in srgb, #FFFFFF 60%, var(--p4));
+    --flow-6: color-mix(in srgb, #FFFFFF 76%, var(--p4));
+    --flow-7: color-mix(in srgb, #FFFFFF 50%, var(--p4));
+
+    --glow-a: color-mix(in srgb, var(--p4) 80%, transparent);
+    --glow-b: color-mix(in srgb, var(--p3) 16%, transparent);
+    --glow-c: color-mix(in srgb, var(--p3) 10%, transparent);
+    --hairline: color-mix(in srgb, var(--p2) 22%, transparent);
+
+    --g-glow: color-mix(in srgb, var(--p4) 90%, #FFFFFF);
+    --g-mid: color-mix(in srgb, var(--p4) 35%, #FFFFFF);
+}
+
+/* ================================
+   GLOBAL
+================================ */
+
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth Navigation */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Offset agar section tidak tertutup navbar */
+section[id] {
+    scroll-margin-top: 90px;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: var(--flow-0);
+    color: var(--text);
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ================================
+   SECTION BACKGROUNDS
+   Gradient dari warna tema, satu rantai
+   yang menyambung dari Hero sampai Footer.
+================================ */
+
+:where(section[id]) {
+    min-height: 100svh;
+}
+
+.hero-gradient,
+.about-gradient,
+.skills-grid-background,
+.projects-grid-background,
+.achievements-gradient,
+.contact-gradient,
+.footer-gradient {
+    position: relative;
+
+    /* Radius cahaya: tetap membulat di layar sempit dan tidak
+       pernah menyentuh tepi atas/bawah (supaya tanpa sambungan). */
+    --rx: clamp(280px, 46%, 700px);
+    --ry: clamp(240px, 34%, 460px);
+
+    background-color: var(--sec-to);
+    background-image:
+        radial-gradient(
+            ellipse var(--rx) var(--ry) at var(--ax, 82%) var(--ay, 36%),
+            var(--glow-a) 0%,
+            transparent 100%
+        ),
+        radial-gradient(
+            ellipse var(--rx) var(--ry) at var(--bx, 10%) var(--by, 68%),
+            var(--glow-b) 0%,
+            transparent 100%
+        ),
+        linear-gradient(
+            180deg,
+            var(--sec-from) 0%,
+            var(--sec-to) 100%
+        );
+}
+
+.hero-gradient          { --sec-from: var(--flow-0); --sec-to: var(--flow-1); --ax: 78%; --ay: 34%; --bx: 8%;  --by: 70%; overflow: hidden; isolation: isolate; }
+.about-gradient         { --sec-from: var(--flow-1); --sec-to: var(--flow-2); --ax: 12%; --ay: 30%; --bx: 88%; --by: 72%; }
+.skills-grid-background { --sec-from: var(--flow-2); --sec-to: var(--flow-3); --ax: 86%; --ay: 28%; --bx: 14%; --by: 74%; }
+.projects-grid-background { --sec-from: var(--flow-3); --sec-to: var(--flow-4); --ax: 10%; --ay: 26%; --bx: 90%; --by: 70%; }
+.achievements-gradient  { --sec-from: var(--flow-4); --sec-to: var(--flow-5); --ax: 84%; --ay: 32%; --bx: 12%; --by: 72%; }
+.contact-gradient       { --sec-from: var(--flow-5); --sec-to: var(--flow-6); --ax: 50%; --ay: 30%; --bx: 50%; --by: 74%; }
+.footer-gradient        { --sec-from: var(--flow-6); --sec-to: var(--flow-7); --ax: 80%; --ay: 50%; --bx: 15%; --by: 50%; --rx: 40%; --ry: 48%; }
+
+/* Garis tipis pemisah di tepi atas tiap section */
+.about-gradient::before,
+.skills-grid-background::before,
+.projects-grid-background::before,
+.achievements-gradient::before,
+.contact-gradient::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--hairline) 50%,
+        transparent 100%
+    );
+}
+
+/* Cahaya Hero bergerak pelan (hanya transform, ringan untuk GPU) */
+.hero-gradient::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -10%;
+    right: -18%;
+    width: min(115vw, 960px);
+    aspect-ratio: 1 / 1;
+    pointer-events: none;
+
+    background: radial-gradient(
+        closest-side,
+        var(--glow-a) 0%,
+        var(--glow-c) 55%,
+        transparent 100%
+    );
+
+    animation: heroGlowDrift 20s var(--ease-in-out) infinite alternate;
+    will-change: transform;
+}
+
+@keyframes heroGlowDrift {
+    from {
+        transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    to {
+        transform: translate3d(-9%, 12%, 0) scale(1.16);
+    }
+}
+
+/* Foto profil melayang pelan */
+.hero-float {
+    animation: heroFloat 7s var(--ease-in-out) infinite;
+    will-change: transform;
+}
+
+@keyframes heroFloat {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+
+    50% {
+        transform: translate3d(0, -10px, 0);
+    }
+}
+
+
+/* ================================
+   CARD INTERACTION
+   Hover hanya untuk perangkat dengan mouse.
+   Di layar sentuh tidak ada transisi hover,
+   supaya tidak ada efek "menempel" setelah tap.
+================================ */
+
+.project-card,
+.achievement-card {
+    transition:
+        transform 420ms var(--ease-out),
+        background-color 300ms ease,
+        border-color 300ms ease,
+        box-shadow 420ms var(--ease-out);
+}
+
+.project-card-image,
+.achievement-card-image {
+    transition: transform 700ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .project-card:hover,
+    .achievement-card:hover {
+        transform: translate3d(0, -6px, 0);
+        background-color: var(--panel-bg-hover);
+        border-color: var(--panel-border-hover);
+        box-shadow: var(--shadow-lift);
+    }
+
+    .project-card:hover .project-card-image,
+    .achievement-card:hover .achievement-card-image {
+        transform: scale(1.05);
+    }
+}
+
+@media (hover: none) {
+    .project-card,
+    .project-card-image,
+    .achievement-card,
+    .achievement-card-image {
+        transition: none;
+    }
+}
+
+.project-card:active,
+.achievement-card:active {
+    transform: scale(0.985);
+}
+
+
+/* ================================
+   NAVBAR INTERACTION
+================================ */
+
+/* Desktop navigation */
+
+.nav-link {
+    position: relative;
+    padding-block: 4px;
+    transition: color 250ms ease;
+}
+
+.nav-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -2px;
+    height: 2px;
+    border-radius: 2px;
+
+    background: linear-gradient(
+        90deg,
+        var(--accent),
+        var(--accent-hover)
+    );
+
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 380ms var(--ease-out);
+}
+
+.nav-link-active::after {
+    transform: scaleX(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .nav-link:hover {
+        color: var(--accent);
+    }
+
+    .nav-link:hover::after {
+        transform: scaleX(1);
+    }
+}
+
+.nav-link-active {
+    color: var(--accent);
+}
+
+/* Mobile navigation: membuka dan menutup dengan halus */
+
+.mobile-menu {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+
+    transition:
+        grid-template-rows 420ms var(--ease-out),
+        opacity 280ms ease;
+}
+
+.mobile-menu.is-open {
+    grid-template-rows: 1fr;
+    opacity: 1;
+}
+
+.mobile-menu-inner {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.mobile-menu-item {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+
+    transition:
+        opacity 300ms ease,
+        transform 420ms var(--ease-out),
+        color 200ms ease;
+}
+
+.mobile-menu.is-open .mobile-menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i, 0) * 45ms + 90ms), calc(var(--i, 0) * 45ms + 90ms), 0ms;
+}
+
+@media (min-width: 768px) {
+    .mobile-menu {
+        display: none;
+    }
+}
+
+/* Ikon hamburger yang berubah menjadi X */
+
+.burger {
+    position: relative;
+    display: block;
+    width: 20px;
+    height: 14px;
+}
+
+.burger span {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+
+    transition:
+        transform 380ms var(--ease-out),
+        opacity 200ms ease,
+        top 380ms var(--ease-out);
+}
+
+.burger span:nth-child(1) { top: 0; }
+.burger span:nth-child(2) { top: 6px; }
+.burger span:nth-child(3) { top: 12px; }
+
+.burger[data-open="true"] span:nth-child(1) {
+    top: 6px;
+    transform: rotate(45deg);
+}
+
+.burger[data-open="true"] span:nth-child(2) {
+    opacity: 0;
+    transform: scaleX(0.3);
+}
+
+.burger[data-open="true"] span:nth-child(3) {
+    top: 6px;
+    transform: rotate(-45deg);
+}
+
+
+
+/* ================================
+   SCROLLBAR
+================================ */
+
+.hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+    display: none;
+}
+
+/* ================================
+   PANEL SYSTEM
+   Solid background.
+   Tanpa glass dan blur.
+================================ */
+
+.panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+}
+
+.panel-hover {
+    transition:
+        background-color 300ms ease,
+        border-color 300ms ease,
+        transform 420ms var(--ease-out),
+        box-shadow 420ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .panel-hover:hover {
+        background: var(--panel-bg-hover);
+        border-color: var(--panel-border-hover);
+        transform: translate3d(0, -6px, 0);
+    }
+}
+
+.panel-shadow {
+    box-shadow: var(--panel-shadow);
+}
+
+/* ================================
+   SHARED BUTTON
+================================ */
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 14px 28px;
+    border-radius: 8px;
+
+    background: var(--accent);
+    color: var(--on-accent);
+
+    font-weight: 600;
+
+    transition:
+        background-color 300ms ease,
+        transform 380ms var(--ease-out),
+        box-shadow 380ms var(--ease-out);
+}
+
+.btn-primary:hover {
+    background: var(--accent-hover);
+    transform: translate3d(0, -3px, 0);
+
+    box-shadow: 0 8px 24px color-mix(
+        in srgb,
+        var(--accent) 25%,
+        transparent
+    );
+}
+
+/* ================================
+   SEGMENTED CONTROL
+================================ */
+
+.segmented {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+
+    padding: 3px;
+    border-radius: 10px;
+
+    background: var(--inset-bg);
+    border: 1px solid var(--panel-border);
+}
+
+.segmented-btn {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    min-width: 36px;
+    padding: 6px 10px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+
+    cursor: pointer;
+
+    transition:
+        background 200ms ease,
+        color 200ms ease;
+}
+
+.segmented-btn:hover {
+    color: var(--text);
+}
+
+.segmented-btn[aria-pressed="true"] {
+    background: var(--accent);
+    color: var(--on-accent);
+}
+
+.segmented-btn:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 2px;
+}
+
+/* Compact navbar */
+.segmented-compact {
+    padding: 2px;
+    border-radius: 9px;
+}
+
+.segmented-compact .segmented-btn {
+    width: 32px;
+    height: 28px;
+    min-width: 0;
+    padding: 0;
+
+    font-size: 0.7rem;
+    line-height: 1;
+}
+
+/* ================================
+   SCROLL PROGRESS
+================================ */
+
+.scroll-progress-track {
+    background: var(--progress-track);
+}
+
+.scroll-progress-bar {
+    background: var(--accent);
+
+    box-shadow: 0 0 10px color-mix(
+        in srgb,
+        var(--accent) 70%,
+        transparent
+    );
+}
+
+/* Cincin progress di navbar. Nilai --sp (0-100) diisi lewat JS
+   tanpa render ulang React. */
+.scroll-ring {
+    --sp: 0;
+
+    background: conic-gradient(
+        from -90deg,
+        var(--accent) 0%,
+        var(--accent-hover) calc(var(--sp) * 1%),
+        transparent calc(var(--sp) * 1%),
+        transparent 100%
+    );
+}
+
+/* ================================
+   REVEAL ANIMATION
+================================ */
+
+.reveal {
+    opacity: 0;
+    transform: translate3d(0, 32px, 0);
+    will-change: opacity, transform;
+
+    transition:
+        opacity 900ms var(--ease-out) var(--reveal-delay, 0ms),
+        transform 1000ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+
+.reveal[data-reveal="left"]  { transform: translate3d(-36px, 0, 0); }
+.reveal[data-reveal="right"] { transform: translate3d(36px, 0, 0); }
+.reveal[data-reveal="scale"] { transform: translate3d(0, 20px, 0) scale(0.96); }
+.reveal[data-reveal="fade"]  { transform: none; }
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Lepas layer GPU setelah animasi selesai */
+.reveal.is-done {
+    will-change: auto;
+}
+
+/* ================================
+   HERO TOOLS - INFINITE MARQUEE
+================================ */
+
+.tools-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+
+    padding-top: 45px;
+    padding-bottom: 15px;
+
+    -webkit-mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 9%,
+        #000 91%,
+        transparent 100%
+    );
+    mask-image: linear-gradient(
+        90deg,
+        transparent 0%,
+        #000 9%,
+        #000 91%,
+        transparent 100%
+    );
+}
+
+.tools-track {
+    display: flex;
+    width: max-content;
+
+    animation: toolsScroll 40s linear infinite;
+    animation-play-state: running;
+
+    will-change: transform;
+    backface-visibility: hidden;
+}
+
+
+.tools-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+
+    gap: 90px;
+    padding-right: 90px;
+}
+
+.tools-group[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+@keyframes toolsScroll {
+    from {
+        transform: translate3d(-50%, 0, 0);
+    }
+
+    to {
+        transform: translate3d(0, 0, 0);
+    }
+}
+.tools-track.is-paused {
+    animation-play-state: paused;
+}
+
+/* ================================
+   TOOL ICON
+================================ */
+
+.tools-logo-wrapper {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+}
+
+.tools-logo {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    opacity: 0.9;
+
+    transition:
+        opacity 300ms ease,
+        transform 420ms var(--ease-out),
+        filter 300ms ease;
+}
+
+.tools-logo img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+}
+
+.tools-logo-wrapper:focus-visible {
+    outline: 2px solid var(--accent-hover);
+    outline-offset: 8px;
+    border-radius: 4px;
+}
+
+/* ================================
+   TOOLTIP
+================================ */
+
+.tools-tooltip,
+.control-tooltip {
+    position: absolute;
+    left: 50%;
+
+    padding: 6px 12px;
+    border-radius: 8px;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: normal;
+    line-height: normal;
+
+    color: var(--tooltip-fg);
+    background: var(--tooltip-bg);
+
+    border: 1px solid var(--tooltip-border);
+    box-shadow: var(--tooltip-shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
+}
+
+.tools-tooltip {
+    bottom: calc(100% + 18px);
+    transform: translate(-50%, 6px) scale(0.95);
+}
+
+.control-tooltip {
+    top: calc(100% + 12px);
+    z-index: 20;
+    transform: translate(-50%, -6px) scale(0.95);
+}
+
+/* ================================
+   TOOL ICON STATES
+================================ */
+
+.tools-logo-wrapper.active {
+    z-index: 10;
+}
+
+.tools-logo-wrapper.active .tools-logo {
+    opacity: 1;
+    transform: scale(1.12);
+
+    filter: drop-shadow(
+        0 0 8px color-mix(
+            in srgb,
+            var(--accent) 45%,
+            transparent
+        )
+    );
+}
+
+.tools-logo-wrapper.active .tools-tooltip,
+.tools-logo-wrapper:focus-visible .tools-tooltip,
+.segmented-btn:focus-visible .control-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0) scale(1);
+}
+
+/* Hover desktop */
+@media (hover: hover) and (pointer: fine) {
+    .tools-logo-wrapper:hover .tools-logo {
+        opacity: 1;
+        transform: scale(1.12);
+
+        filter: drop-shadow(
+            0 0 8px color-mix(
+                in srgb,
+                var(--accent) 45%,
+                transparent
+            )
+        );
+    }
+
+    .tools-logo-wrapper:hover .tools-tooltip,
+    .segmented-btn:hover .control-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(-50%, 0) scale(1);
+    }
+
+    .tools-track:hover {
+        animation-play-state: paused;
+    }
+}
+
+/* ================================
+   SOCIAL SIDEBAR TOOLTIP
+================================ */
+
+.social-tooltip {
+    position: absolute;
+    left: calc(100% + 12px);
+    top: 50%;
+
+    transform: translate(-6px, -50%) scale(0.95);
+
+    padding: 6px 12px;
+    border-radius: 8px;
+
+    white-space: nowrap;
+    pointer-events: none;
+
+    font-size: 0.75rem;
+    font-weight: 600;
+
+    color: var(--tooltip-fg);
+    background: var(--tooltip-bg);
+
+    border: 1px solid var(--tooltip-border);
+    box-shadow: var(--tooltip-shadow);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity 200ms ease,
+        transform 200ms ease,
+        visibility 200ms ease;
+}
+
+.social-link:focus-visible .social-tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%) scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .social-link:hover .social-tooltip {
+        opacity: 1;
+        visibility: visible;
+        transform: translate(0, -50%) scale(1);
+    }
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media (max-width: 640px) {
+    section[id] {
+        min-height: 100svh;
+        scroll-margin-top: 50px;
+    }
+
+    #contact {
+        min-height: 100svh;
+        display: flex;
+        align-items: center;
+    }
+
+    .tools-group {
+        gap: 55px;
+        padding-right: 55px;
+    }
+
+    .tools-group[aria-hidden="true"] {
+    pointer-events: none;
+}
+
+    .tools-track {
+        animation-duration: 30s;
+    }
+
+    .tools-logo {
+        width: 60px;
+        height: 60px;
+    }
+
+    .tools-logo img {
+        width: 40px;
+        height: 40px;
+    }
+
+    .tools-tooltip {
+        bottom: calc(100% + 8px);
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .tools-logo-wrapper {
+        touch-action: manipulation;
+    }
+
+    .segmented-btn {
+        padding: 6px 9px;
+    }
+
+    .segmented-compact .segmented-btn {
+        width: 28px;
+        height: 26px;
+    }
+}
+
+/* ================================
+   REDUCED MOTION
+================================ */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .reveal-motion {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .hero-gradient::before,
+    .hero-float,
+    .modal-backdrop,
+    .modal-panel {
+        animation: none !important;
+    }
+
+    .mobile-menu,
+    .mobile-menu-item,
+    .burger span,
+    .nav-link::after {
+        transition: none !important;
+    }
+}
+
+/* ================================
+   DOCUMENT LINK INTERACTION
+================================ */
+
+.document-link {
+    transition:
+        background-color 200ms ease,
+        border-color 200ms ease,
+        transform 200ms ease;
+}
+
+.document-link-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+
+    background: color-mix(in srgb, var(--accent) 15%, transparent);
+    color: var(--accent);
+
+    transition:
+        background-color 200ms ease,
+        color 200ms ease;
+}
+
+.document-link-external {
+    display: flex;
+    flex-shrink: 0;
+    margin-left: auto;
+
+    font-size: 12px;
+    color: var(--muted);
+
+    transition:
+        color 200ms ease,
+        transform 200ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .document-link:not(.is-hover-disabled):hover {
+        background: var(--panel-bg-hover);
+        border-color: var(--panel-border-hover);
+        transform: translateY(-5px);
+    }
+
+    .document-link:not(.is-hover-disabled):hover .document-link-icon {
+        background: var(--accent);
+        color: var(--on-accent);
+    }
+
+    .document-link:not(.is-hover-disabled):hover .document-link-external {
+        color: var(--accent);
+        transform: translate(2px, -2px);
+    }
+}
+
+/* ================================
+   MODAL ENTRANCE
+================================ */
+
+.modal-backdrop {
+    animation: modalBackdropIn 260ms ease both;
+}
+
+.modal-panel {
+    animation: modalPanelIn 460ms var(--ease-out) both;
+}
+
+@keyframes modalBackdropIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes modalPanelIn {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 24px, 0) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ================================
+   THEME SWITCH (View Transitions)
+   Pergantian tema memudar halus ke seluruh halaman.
+================================ */
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 420ms;
+    animation-timing-function: var(--ease-out);
+}
