@@ -9,7 +9,7 @@ export const projectMeta = [
     },
     {
         slug: "trusttok",
-        image: "/images/projects/trusttok.webp",
+        image: "/images/projects/trusttok.jpg",
         githubUrl: "https://github.com/pyogaaa/TrustTok",
         ownership: "personal",
     },

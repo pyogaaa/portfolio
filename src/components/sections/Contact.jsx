@@ -1,5 +1,10 @@
-import { useState } from "react";
-import { FaPaperPlane } from "react-icons/fa";
+import { useEffect, useState } from "react";
+import {
+    FaPaperPlane,
+    FaCheckCircle,
+    FaTimesCircle,
+    FaTimes,
+} from "react-icons/fa";
 import Reveal from "../ui/Reveal";
 import { useSettings } from "../../context/SettingsContext";
 
@@ -14,8 +19,21 @@ function Contact() {
         website: "",
     });
 
+    // status: "idle" | "sending"
     const [status, setStatus] = useState("idle");
-    const [feedback, setFeedback] = useState("");
+
+    // notice: null | "success" | "error"
+    // Hanya menyimpan jenisnya, teks diambil dari `t` saat render
+    // sehingga selalu mengikuti bahasa yang aktif.
+    const [notice, setNotice] = useState(null);
+
+    // Tutup otomatis setelah 5 detik
+    useEffect(() => {
+        if (!notice) return;
+
+        const timer = setTimeout(() => setNotice(null), 5000);
+        return () => clearTimeout(timer);
+    }, [notice]);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -32,7 +50,7 @@ function Contact() {
         if (status === "sending") return;
 
         setStatus("sending");
-        setFeedback("");
+        setNotice(null);
 
         try {
             const response = await fetch(
@@ -43,7 +61,8 @@ function Contact() {
                         "Content-Type": "application/json",
                     },
                     body: JSON.stringify(form),
-                });
+                }
+            );
 
             const result = await response.json().catch(() => ({}));
 
@@ -51,8 +70,7 @@ function Contact() {
                 throw new Error(result.message || "Request failed");
             }
 
-            setStatus("success");
-            setFeedback(t.contact.success);
+            setNotice("success");
 
             setForm({
                 name: "",
@@ -62,8 +80,9 @@ function Contact() {
                 website: "",
             });
         } catch {
-            setStatus("error");
-            setFeedback(t.contact.error);
+            setNotice("error");
+        } finally {
+            setStatus("idle");
         }
     };
 
@@ -95,32 +114,89 @@ function Contact() {
                 sm:pl-8 md:pl-12
             "
         >
-            <div className="
-                w-full max-w-6xl
-                mx-auto px-4 sm:px-6
-                text-center
-            ">
+            {/* Popup notification */}
+            {notice && (
+                <div
+                    role="alert"
+                    aria-live="assertive"
+                    className="
+                        toast-in
+                        fixed top-5 left-1/2 -translate-x-1/2
+                        z-[100]
+                        w-[calc(100%-2rem)] max-w-md
+                        flex items-start gap-3
+                        panel
+                        border border-[var(--tooltip-border)]
+                        rounded-xl
+                        px-4 py-3.5
+                        shadow-xl
+                        text-left
+                    "
+                >
+                    {notice === "success" ? (
+                        <FaCheckCircle className="text-green-500 text-xl mt-0.5 shrink-0" />
+                    ) : (
+                        <FaTimesCircle className="text-red-500 text-xl mt-0.5 shrink-0" />
+                    )}
+
+                    <div className="flex-1">
+                        <p className="text-sm font-semibold text-dark">
+                            {notice === "success"
+                                ? t.contact.successTitle
+                                : t.contact.errorTitle}
+                        </p>
+                        <p className="text-sm text-muted">
+                            {notice === "success"
+                                ? t.contact.success
+                                : t.contact.error}
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={() => setNotice(null)}
+                        aria-label={t.contact.closeNotice}
+                        className="text-muted hover:text-dark transition-colors"
+                    >
+                        <FaTimes />
+                    </button>
+                </div>
+            )}
+
+            <div
+                className="
+                    w-full max-w-6xl
+                    mx-auto px-4 sm:px-6
+                    text-center
+                "
+            >
                 <Reveal>
-                    <p className="
-                        text-accent font-semibold tracking-widest
-                        text-sm sm:text-base mb-4 sm:mb-5
-                    ">
+                    <p
+                        className="
+                            text-accent font-semibold tracking-widest
+                            text-sm sm:text-base mb-4 sm:mb-5
+                        "
+                    >
                         {t.contact.eyebrow}
                     </p>
 
-                    <h2 className="
-                        text-3xl sm:text-4xl md:text-5xl
-                        font-bold tracking-tight leading-tight
-                        mb-5 sm:mb-6
-                    ">
+                    <h2
+                        className="
+                            text-3xl sm:text-4xl md:text-5xl
+                            font-bold tracking-tight leading-tight
+                            mb-5 sm:mb-6
+                        "
+                    >
                         {t.contact.heading}
                     </h2>
 
-                    <p className="
-                        text-muted text-sm sm:text-base md:text-lg
-                        leading-relaxed max-w-2xl mx-auto
-                        mb-9 sm:mb-10
-                    ">
+                    <p
+                        className="
+                            text-muted text-sm sm:text-base md:text-lg
+                            leading-relaxed max-w-2xl mx-auto
+                            mb-9 sm:mb-10
+                        "
+                    >
                         {t.contact.description}
                     </p>
                 </Reveal>
@@ -130,6 +206,7 @@ function Contact() {
                     <form
                         onSubmit={handleSubmit}
                         className="
+                            relative
                             max-w-2xl mx-auto
                             text-left panel
                             p-5 sm:p-8
@@ -235,9 +312,7 @@ function Contact() {
                             className="absolute w-px h-px overflow-hidden opacity-0"
                             aria-hidden="true"
                         >
-                            <label htmlFor="contact-website">
-                                Website
-                            </label>
+                            <label htmlFor="contact-website">Website</label>
 
                             <input
                                 id="contact-website"
@@ -250,25 +325,12 @@ function Contact() {
                             />
                         </div>
 
-                        {/* Feedback */}
-                        {feedback && (
-                            <p
-                                role="status"
-                                aria-live="polite"
-                                className={`text-sm font-medium ${status === "success"
-                                        ? "text-green-600"
-                                        : "text-red-500"
-                                    }`}
-                            >
-                                {feedback}
-                            </p>
-                        )}
-
                         <button
                             type="submit"
                             disabled={status === "sending"}
                             className="
                                 w-full sm:w-auto
+                                sm:mx-auto sm:flex
                                 inline-flex items-center justify-center
                                 gap-3
                                 bg-accent
@@ -289,11 +351,13 @@ function Contact() {
                         >
                             {status === "sending" ? (
                                 <>
-                                    <span className="
-                                        w-4 h-4 border-2
-                                        border-current border-t-transparent
-                                        rounded-full animate-spin
-                                    " />
+                                    <span
+                                        className="
+                                            w-4 h-4 border-2
+                                            border-current border-t-transparent
+                                            rounded-full animate-spin
+                                        "
+                                    />
                                     {t.contact.sending}
                                 </>
                             ) : (

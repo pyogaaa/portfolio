@@ -160,9 +160,10 @@ contact: {
     sending: "Sending...",
     success: "Your message has been sent successfully!",
     error: "Failed to send your message. Please try again.",
+    successTitle: "Success",
+    errorTitle: "Failed",
+    closeNotice: "Close notification",
 },
-
-
 footer: {
     copyright: "All rights reserved.",
     backToTop: "Back to Top",
@@ -328,6 +329,10 @@ contact: {
     sending: "Mengirim...",
     success: "Pesan berhasil dikirim!",
     error: "Pesan gagal dikirim. Silakan coba lagi.",
+
+    successTitle: "Berhasil",
+    errorTitle: "Gagal",
+    closeNotice: "Tutup notifikasi",
 },
 
 footer: {
