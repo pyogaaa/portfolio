@@ -1,11 +1,4 @@
-
 import { useState, useEffect } from "react";
-import {
-    FaInstagram,
-    FaLinkedin,
-    FaGithub,
-    FaEnvelope,
-} from "react-icons/fa";
 import ScrollProgress from "./ScrollProgress";
 import SettingsControls from "./SettingsControls";
 import { useSettings } from "../context/SettingsContext";
@@ -17,29 +10,6 @@ const NAV_LINKS = [
     { key: "projects", href: "#projects" },
     { key: "achievements", href: "#achievements" },
     { key: "contact", href: "#contact" },
-];
-
-const SOCIAL_MEDIA = [
-    {
-        name: "Instagram",
-        url: "https://www.instagram.com/yogappratama/",
-        icon: <FaInstagram />,
-    },
-    {
-        name: "LinkedIn",
-        url: "https://www.linkedin.com/in/yoga-pratama-287a28392/",
-        icon: <FaLinkedin />,
-    },
-    {
-        name: "GitHub",
-        url: "https://github.com/pyogaaa",
-        icon: <FaGithub />,
-    },
-    {
-        name: "Email",
-        url: "mailto:yogapratama0467@gmail.com",
-        icon: <FaEnvelope />,
-    },
 ];
 
 function Navbar() {
@@ -121,25 +91,28 @@ function Navbar() {
                         </a>
 
                         {/* Desktop Navigation */}
-                        {/* Desktop Navigation */}
                         <div className="hidden md:flex items-center gap-4 lg:gap-6">
                             {NAV_LINKS.map((link) => {
-                                const isActive = activeSection === link.href.slice(1);
+                                const isActive =
+                                    activeSection === link.href.slice(1);
 
                                 return (
                                     <a
                                         key={link.key}
                                         href={link.href}
-                                        aria-current={isActive ? "location" : undefined}
+                                        aria-current={
+                                            isActive ? "location" : undefined
+                                        }
                                         className={`
-        text-sm
-        font-semibold
-        transition-colors duration-150
-        ${isActive
-                                                ? "text-accent"
-                                                : "text-muted hover:text-accent"
+                                            text-sm
+                                            font-semibold
+                                            transition-colors duration-150
+                                            ${
+                                                isActive
+                                                    ? "text-accent"
+                                                    : "text-muted hover:text-accent"
                                             }
-    `}
+                                        `}
                                     >
                                         {t.nav[link.key]}
                                     </a>
@@ -172,17 +145,15 @@ function Navbar() {
                     </div>
 
                     {/* Mobile Navigation */}
-
-                    {/* Mobile Navigation */}
                     {isOpen && (
                         <div
                             className="
-            md:hidden
-            flex flex-col
-            gap-1.5
-            mt-4 pt-4
-            border-t border-[var(--panel-border)]
-        "
+                                md:hidden
+                                flex flex-col
+                                gap-1.5
+                                mt-4 pt-4
+                                border-t border-[var(--panel-border)]
+                            "
                         >
                             {NAV_LINKS.map((link) => {
                                 const isActive =
@@ -197,62 +168,25 @@ function Navbar() {
                                             isActive ? "location" : undefined
                                         }
                                         className={`
-                        block
-                        px-3 py-3
-                        text-sm
-                        leading-relaxed
-                        font-semibold
-                        transition-colors duration-150
-                        ${isActive
-                                                ? "text-accent"
-                                                : "text-muted hover:text-accent"
+                                            block
+                                            px-3 py-3
+                                            text-sm
+                                            leading-relaxed
+                                            font-semibold
+                                            transition-colors duration-150
+                                            ${
+                                                isActive
+                                                    ? "text-accent"
+                                                    : "text-muted hover:text-accent"
                                             }
-                    `}
+                                        `}
                                     >
                                         {t.nav[link.key]}
                                     </a>
                                 );
                             })}
-
-                            {/* Social Media */}
-                            <div className="
-            flex items-center gap-4
-            pt-4 mt-2
-            border-t border-[var(--panel-border)]
-        ">
-                                {SOCIAL_MEDIA.map((social) => (
-                                    <a
-                                        key={social.name}
-                                        href={social.url}
-                                        target={
-                                            social.name === "Email"
-                                                ? undefined
-                                                : "_blank"
-                                        }
-                                        rel={
-                                            social.name === "Email"
-                                                ? undefined
-                                                : "noreferrer"
-                                        }
-                                        aria-label={social.name}
-                                        title={social.name}
-                                        className="
-                        w-10 h-10
-                        rounded-lg
-                        border border-[var(--panel-border)]
-                        flex items-center justify-center
-                        text-dark text-lg
-                        panel panel-hover
-                        transition-all duration-150
-                    "
-                                    >
-                                        {social.icon}
-                                    </a>
-                                ))}
-                            </div>
                         </div>
                     )}
-
                 </div>
             </div>
         </nav>
