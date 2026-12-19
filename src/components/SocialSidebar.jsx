@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+```jsx
 import {
     FaInstagram,
     FaLinkedin,
@@ -7,8 +7,6 @@ import {
 } from "react-icons/fa";
 
 function SocialSidebar() {
-    const [isContactSocialVisible, setIsContactSocialVisible] = useState(false);
-
     const socialMedia = [
         {
             name: "Instagram",
@@ -32,40 +30,17 @@ function SocialSidebar() {
         },
     ];
 
-    useEffect(() => {
-        const contactSocial = document.querySelector("#contact-social");
-
-        if (!contactSocial) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                setIsContactSocialVisible(entry.isIntersecting);
-            },
-            { threshold: 0.5 }
-        );
-
-        observer.observe(contactSocial);
-
-        return () => observer.disconnect();
-    }, []);
-
     return (
         <aside
             id="social-sidebar"
             aria-label="Social media links"
-            className={`
+            className="
                 hidden md:flex
                 fixed z-40
                 left-4 lg:left-6
                 top-1/2 -translate-y-1/2
                 flex-col gap-3
-                transition-all duration-300
-                ${
-                    isContactSocialVisible
-                        ? "opacity-0 invisible pointer-events-none"
-                        : "opacity-100 visible"
-                }
-            `}
+            "
         >
             {socialMedia.map((social) => (
                 <a
@@ -126,3 +101,4 @@ function SocialSidebar() {
 }
 
 export default SocialSidebar;
+```

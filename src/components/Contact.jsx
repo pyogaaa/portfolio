@@ -1,11 +1,6 @@
 import { useState } from "react";
 import Reveal from "./Reveal";
-import {
-    FaInstagram,
-    FaLinkedin,
-    FaGithub,
-    FaPaperPlane,
-} from "react-icons/fa";
+import { FaPaperPlane } from "react-icons/fa";
 import { useSettings } from "../context/SettingsContext";
 
 function Contact() {
@@ -21,24 +16,6 @@ function Contact() {
 
     const [status, setStatus] = useState("idle");
     const [feedback, setFeedback] = useState("");
-
-    const socialMedia = [
-        {
-            name: "Instagram",
-            url: "https://www.instagram.com/yogappratama/",
-            icon: <FaInstagram />,
-        },
-        {
-            name: "LinkedIn",
-            url: "https://www.linkedin.com/in/yoga-pratama-287a28392/",
-            icon: <FaLinkedin />,
-        },
-        {
-            name: "GitHub",
-            url: "https://github.com/pyogaaa",
-            icon: <FaGithub />,
-        },
-    ];
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -276,10 +253,11 @@ function Contact() {
                             <p
                                 role="status"
                                 aria-live="polite"
-                                className={`text-sm font-medium ${status === "success"
+                                className={`text-sm font-medium ${
+                                    status === "success"
                                         ? "text-green-600"
                                         : "text-red-500"
-                                    }`}
+                                }`}
                             >
                                 {feedback}
                             </p>
@@ -326,61 +304,6 @@ function Contact() {
                         </button>
                     </form>
                 </Reveal>
-
-                {/* Social Media */}
-                <div
-                    id="contact-social"
-                    className="
-                        flex justify-center
-                        gap-4 sm:gap-5
-                        mt-10 sm:mt-12
-                    "
-                >
-                    {socialMedia.map((social) => (
-                        <a
-                            key={social.name}
-                            href={social.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={social.name}
-                            className="
-                                contact-social-link
-                                group relative
-                                w-11 h-11 sm:w-12 sm:h-12
-                                panel
-                                flex items-center justify-center
-                                text-muted text-lg sm:text-xl
-                                rounded-lg cursor-pointer
-                                focus-visible:outline-none
-                                focus-visible:ring-2
-                                focus-visible:ring-accent
-                            "
-                        >
-                            {social.icon}
-
-                            <span className="
-                                absolute bottom-full mb-3
-                                left-1/2 -translate-x-1/2
-                                px-3 py-2 rounded-lg
-                                bg-[var(--tooltip-bg)]
-                                border border-[var(--tooltip-border)]
-                                text-[var(--tooltip-fg)]
-                                text-xs font-semibold whitespace-nowrap
-                                opacity-0 invisible translate-y-2
-                                group-hover:opacity-100
-                                group-hover:visible
-                                group-hover:translate-y-0
-                                group-focus-visible:opacity-100
-                                group-focus-visible:visible
-                                group-focus-visible:translate-y-0
-                                transition-all duration-150
-                                pointer-events-none shadow-lg
-                            ">
-                                {social.name}
-                            </span>
-                        </a>
-                    ))}
-                </div>
             </div>
         </section>
     );
