@@ -155,7 +155,7 @@ function Hero() {
             id="home"
             className="
                 hero-gradient relative min-h-screen
-                flex flex-col overflow-hidden
+                flex flex-col overflow-x-clip
                 text-dark
                 py-24 sm:py-28
                 sm:pl-8 md:pl-12

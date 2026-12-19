@@ -808,10 +808,6 @@ a {
     padding-right: 90px;
 }
 
-.tools-group[aria-hidden="true"] {
-    pointer-events: none;
-}
-
 @keyframes toolsScroll {
     from {
         transform: translate3d(-50%, 0, 0);
@@ -1027,9 +1023,6 @@ a {
     }
 }
 
-/* ================================
-   RESPONSIVE
-================================ */
 
 /* ================================
    RESPONSIVE
@@ -1051,10 +1044,6 @@ a {
         gap: 55px;
         padding-right: 55px;
     }
-
-    .tools-group[aria-hidden="true"] {
-    pointer-events: none;
-}
 
     .tools-track {
         animation-duration: 30s;
