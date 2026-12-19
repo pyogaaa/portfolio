@@ -41,16 +41,18 @@ export default async function handler(req, res) {
     }
 
     const origin = req.headers.origin;
+const host = req.headers["x-forwarded-host"] || req.headers.host;
 
-    const productionOrigin = (
-        process.env.SITE_URL || ""
-    ).replace(/\/$/, "");
+const productionOrigin = (
+    process.env.SITE_URL || ""
+).replace(/\/$/, "");
 
-    const allowedOrigins = [
-        productionOrigin,
-        "http://localhost:4173",
-        "http://localhost:5173",
-    ].filter(Boolean);
+const allowedOrigins = [
+    productionOrigin,
+    host ? `https://${host}` : "",
+    "http://localhost:4173",
+    "http://localhost:5173",
+].filter(Boolean);
 
     if (!origin || !allowedOrigins.includes(origin)) {
         return res.status(403).json({
