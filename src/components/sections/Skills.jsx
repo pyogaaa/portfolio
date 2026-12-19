@@ -3,11 +3,14 @@ import {
     SiDart,
     SiPython,
     SiLaravel,
-    SiFirebase,
-    SiMysql,
     SiReact,
     SiGit,
+    SiJavascript,
+    SiHtml5,
+    SiPhp,
 } from "react-icons/si";
+
+import { FaCss3Alt } from "react-icons/fa";
 
 import Reveal from "../ui/Reveal";
 import { useSettings } from "../../context/SettingsContext";
@@ -19,14 +22,16 @@ const LEVEL_ORDER = {
 };
 
 const SKILLS = [
-    { name: "Firebase", category: "Advanced", icon: <SiFirebase /> },
-    { name: "MySQL", category: "Advanced", icon: <SiMysql /> },
     { name: "Git", category: "Advanced", icon: <SiGit /> },
+    { name: "PHP", category: "Advanced", icon: <SiPhp /> },
+    { name: "HTML", category: "Advanced", icon: <SiHtml5 /> },
+    { name: "CSS", category: "Advanced", icon: <FaCss3Alt /> },
     { name: "Flutter", category: "Intermediate", icon: <SiFlutter /> },
     { name: "Dart", category: "Intermediate", icon: <SiDart /> },
     { name: "Python", category: "Intermediate", icon: <SiPython /> },
-    { name: "React", category: "Intermediate", icon: <SiReact /> },
-    { name: "Laravel", category: "Intermediate", icon: <SiLaravel /> },
+    { name: "React", category: "Advanced", icon: <SiReact /> },
+    { name: "Laravel", category: "Advanced", icon: <SiLaravel /> },
+    { name: "JavaScript", category: "Advanced", icon: <SiJavascript /> },
 ];
 
 const SORTED_SKILLS = [...SKILLS].sort(
@@ -42,7 +47,6 @@ function Skills() {
             className="
                 skills-grid-background text-dark
                 py-24 sm:py-28
-                sm:pl-8 md:pl-12
             "
         >
             <div className="max-w-6xl mx-auto px-5 sm:px-8 pl-8 md:pl-12">

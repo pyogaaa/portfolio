@@ -79,17 +79,27 @@ function Navbar() {
                     <div className="flex items-center justify-between gap-3">
 
                         {/* Logo */}
+                        {/* Logo */}
                         <a
                             href="#home"
                             className="
-                                shrink-0
-                                text-lg sm:text-xl
-                                font-bold tracking-tight
-                                transition-colors duration-200
-                                hover:text-accent
-                            "
+                            shrink-0
+                            flex items-center gap-2
+                            text-lg sm:text-xl
+                            font-bold tracking-tight
+                            transition-colors duration-200
+                            hover:text-accent
+                        "
                         >
-                            Portfolio<span className="text-accent">.</span>
+                            <img
+                                src="images/profile/profile.svg"
+                                alt="Logo"
+                                className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
+                            />
+
+                            <span>
+                                Portfolio<span className="text-accent">.</span>
+                            </span>
                         </a>
 
                         {/* Desktop Navigation */}
@@ -109,10 +119,9 @@ function Navbar() {
                                             nav-link
                                             text-sm
                                             font-semibold
-                                            ${
-                                                isActive
-                                                    ? "nav-link-active"
-                                                    : "text-muted"
+                                            ${isActive
+                                                ? "nav-link-active"
+                                                : "text-muted"
                                             }
                                         `}
                                     >
@@ -188,10 +197,9 @@ function Navbar() {
                                                 text-sm
                                                 leading-relaxed
                                                 font-semibold
-                                                ${
-                                                    isActive
-                                                        ? "text-accent"
-                                                        : "text-muted"
+                                                ${isActive
+                                                    ? "text-accent"
+                                                    : "text-muted"
                                                 }
                                             `}
                                         >
