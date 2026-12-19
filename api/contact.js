@@ -284,7 +284,7 @@ export default async function handler(req, res) {
         const htmlSubject = escapeHtml(safeSubject);
         const htmlMessage = escapeHtml(safeMessage).replace(/\n/g, "<br>");
 
-        const currentDate = new Intl.DateTimeFormat("en-US", {
+        const currentDate = new Intl.DateTimeFormat("id-ID", {
             dateStyle: "full",
             timeStyle: "short",
             timeZone: "Asia/Jakarta",
@@ -298,11 +298,11 @@ export default async function handler(req, res) {
 
         const emailHtml = `
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>New Portfolio Message</title>
+    <title>Pesan Baru dari Portfolio</title>
 </head>
 
 <body style="
@@ -345,7 +345,7 @@ export default async function handler(req, res) {
                     font-size: 25px;
                     line-height: 1.35;
                 ">
-                    You have a new message!
+                    Anda mendapat pesan baru!
                 </h1>
 
                 <p style="
@@ -354,7 +354,7 @@ export default async function handler(req, res) {
                     font-size: 14px;
                     line-height: 1.6;
                 ">
-                    Someone has contacted you through your portfolio website.
+                    Seseorang menghubungi Anda melalui website portfolio Anda.
                 </p>
             </td>
         </tr>
@@ -370,7 +370,7 @@ export default async function handler(req, res) {
                     color: #071E49;
                     font-size: 17px;
                 ">
-                    Contact Information
+                    Informasi Kontak
                 </h2>
 
                 <table
@@ -389,7 +389,7 @@ export default async function handler(req, res) {
                                 font-weight: bold;
                                 letter-spacing: 1.2px;
                             ">
-                                FULL NAME
+                                NAMA LENGKAP
                             </p>
 
                             <p style="
@@ -412,7 +412,7 @@ export default async function handler(req, res) {
                                 font-weight: bold;
                                 letter-spacing: 1.2px;
                             ">
-                                EMAIL ADDRESS
+                                ALAMAT EMAIL
                             </p>
 
                             <p style="
@@ -441,7 +441,7 @@ export default async function handler(req, res) {
                                 font-weight: bold;
                                 letter-spacing: 1.2px;
                             ">
-                                SUBJECT
+                                SUBJEK
                             </p>
 
                             <p style="
@@ -467,7 +467,7 @@ export default async function handler(req, res) {
                     color: #071E49;
                     font-size: 17px;
                 ">
-                    Message
+                    Pesan
                 </h2>
 
                 <div style="
@@ -489,7 +489,7 @@ export default async function handler(req, res) {
                     font-size: 11px;
                     line-height: 1.6;
                 ">
-                    Received on ${escapeHtml(currentDate)} (WIB)
+                    Diterima pada ${escapeHtml(currentDate)} (WIB)
                 </p>
 
             </td>
@@ -516,7 +516,7 @@ export default async function handler(req, res) {
                     color: #b8c5d9;
                     font-size: 11px;
                 ">
-                    This email was automatically generated from your portfolio contact form.
+                    Email ini dibuat otomatis dari formulir kontak portfolio Anda.
                 </p>
             </td>
         </tr>
@@ -536,18 +536,18 @@ export default async function handler(req, res) {
                 name: safeName,
                 address: safeEmail,
             },
-            subject: `Portfolio Contact: ${safeSubject}`,
+            subject: `Kontak Portfolio: ${safeSubject}`,
             text: [
-                "NEW MESSAGE FROM YP PORTFOLIO",
+                "PESAN BARU DARI YP PORTFOLIO",
                 "",
-                `Name: ${safeName}`,
+                `Nama: ${safeName}`,
                 `Email: ${safeEmail}`,
-                `Subject: ${safeSubject}`,
+                `Subjek: ${safeSubject}`,
                 "",
-                "Message:",
+                "Pesan:",
                 safeMessage,
                 "",
-                `Received on ${currentDate} (WIB)`,
+                `Diterima pada ${currentDate} (WIB)`,
             ].join("\n"),
             html: emailHtml,
         });
