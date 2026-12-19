@@ -2,9 +2,10 @@ import Reveal from "./Reveal";
 
 /* ================================
    TIMELINE
-   Daftar riwayat vertikal: rel dengan titik, kartu per entri.
-   - Entri aktif: titik terisi, pita periode terisi, garis tepi aksen.
-   - Entri lain: titik berlubang, pita periode samar.
+   Rel tipis dengan titik, tanpa kartu.
+   Urutan teks: instansi, jabatan, lalu periode.
+   - Entri aktif: titik terisi, periode berwarna aksen.
+   - Entri lain: titik berlubang, periode abu-abu.
    Semua warna memakai token tema, jadi ikut terang/gelap.
 ================================ */
 
@@ -23,104 +24,77 @@ function Timeline({ items = [], type, label }) {
                 return (
                     <li
                         key={`${item.institution ?? "item"}-${index}`}
-                        className={`
-                            relative
-                            grid grid-cols-[14px_minmax(0,1fr)]
-                            gap-3 sm:gap-4
-                            ${isLast ? "" : "pb-5 sm:pb-6"}
-                        `}
+                        className={`relative pl-7 ${isLast ? "" : "pb-9"}`}
                     >
-                        {/* Rel + titik */}
-                        <div className="relative">
-                            {!isLast && (
-                                <span
-                                    aria-hidden="true"
-                                    className="absolute left-1/2 top-[29px] bottom-[-42px] sm:bottom-[-46px] w-px -translate-x-1/2"
-                                    style={{
-                                        background:
-                                            "linear-gradient(to bottom, var(--accent), var(--panel-border))",
-                                    }}
-                                />
-                            )}
-
+                        {/* Garis ke entri berikutnya */}
+                        {!isLast && (
                             <span
                                 aria-hidden="true"
-                                className={`
-                                    relative z-10 block
-                                    mt-[22px] w-3.5 h-3.5
-                                    rounded-full
-                                    border-2 border-accent
-                                    ring-4 ring-[var(--panel-bg)]
-                                    ${item.active ? "bg-accent" : "bg-[var(--panel-bg)]"}
-                                `}
+                                className="
+                                    absolute left-[4px]
+                                    top-[17px] bottom-[-7px]
+                                    w-px
+                                    bg-[var(--panel-border)]
+                                "
                             />
-                        </div>
+                        )}
 
-                        {/* Kartu entri */}
+                        {/* Titik */}
+                        <span
+                            aria-hidden="true"
+                            className={`
+                                absolute left-0 top-[7px]
+                                block w-[9px] h-[9px]
+                                rounded-full
+                                border-2
+                                ${
+                                    item.active
+                                        ? "bg-accent border-accent"
+                                        : "bg-transparent border-[var(--panel-border-hover)]"
+                                }
+                            `}
+                        />
+
                         <Reveal delay={index * 120}>
-                            <article
-                                className={`
-                                    rounded-xl
-                                    bg-[var(--inset-bg)]
-                                    border
-                                    p-4 sm:p-5
-                                    transition-colors duration-200
-                                    hover:border-[var(--panel-border-hover)]
-                                    ${
-                                        item.active
-                                            ? "border-accent"
-                                            : "border-[var(--panel-border)]"
-                                    }
-                                `}
-                            >
-                                <span
-                                    className={`
-                                        inline-block
-                                        rounded-full
-                                        px-3 py-1
-                                        text-xs font-semibold
-                                        leading-none
-                                        ${
-                                            item.active
-                                                ? "bg-accent text-[var(--on-accent)]"
-                                                : "bg-accent/10 text-accent"
-                                        }
-                                    `}
+                            <div className="flex items-start gap-3.5">
+                                <div
+                                    className="
+                                        shrink-0
+                                        w-10 h-10 sm:w-11 sm:h-11
+                                        rounded-lg
+                                        bg-[var(--logo-bg)]
+                                        p-1.5
+                                        flex items-center justify-center
+                                    "
                                 >
-                                    {item.period}
-                                </span>
-
-                                <div className="mt-4 flex items-center gap-3.5 sm:gap-4">
-                                    <div
-                                        className="
-                                            shrink-0
-                                            w-12 h-12 sm:w-14 sm:h-14
-                                            rounded-xl
-                                            bg-[var(--logo-bg)]
-                                            border border-[var(--panel-border)]
-                                            p-1.5
-                                            flex items-center justify-center
-                                        "
-                                    >
-                                        <img
-                                            src={item.logo}
-                                            alt=""
-                                            loading="lazy"
-                                            className="w-full h-full object-contain"
-                                        />
-                                    </div>
-
-                                    <div className="min-w-0 flex-1">
-                                        <h4 className="text-[15px] sm:text-base font-bold leading-snug text-dark break-words">
-                                            {item.institution}
-                                        </h4>
-
-                                        <p className="mt-1 text-xs sm:text-sm leading-relaxed text-muted break-words">
-                                            {subtitle}
-                                        </p>
-                                    </div>
+                                    <img
+                                        src={item.logo}
+                                        alt=""
+                                        loading="lazy"
+                                        className="w-full h-full object-contain"
+                                    />
                                 </div>
-                            </article>
+
+                                <div className="min-w-0 flex-1">
+                                    <h4 className="text-[15px] sm:text-base font-semibold leading-snug text-dark break-words">
+                                        {item.institution}
+                                    </h4>
+
+                                    <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-muted break-words">
+                                        {subtitle}
+                                    </p>
+
+                                    <p
+                                        className={`
+                                            mt-1.5
+                                            text-xs font-medium tracking-wide
+                                            ${item.active ? "text-accent" : "text-muted"}
+                                        `}
+                                    >
+                                        {item.period}
+                                    </p>
+                                </div>
+                            </div>
                         </Reveal>
                     </li>
                 );

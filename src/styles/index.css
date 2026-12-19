@@ -31,6 +31,7 @@
 
 :root {
     color-scheme: dark;
+    
 
     /* Brand palette */
     --p1: #131B2B;
@@ -54,6 +55,8 @@
     --accent: #5B91A3;
     --accent-hover: #CFEAE0;
     --on-accent: #131B2B;
+
+    
 
     /* Panel */
     --panel-bg: color-mix(in srgb, var(--p1) 54%, var(--p2));
