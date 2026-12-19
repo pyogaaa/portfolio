@@ -756,13 +756,13 @@ a {
 /* ================================
    HERO TOOLS - INFINITE MARQUEE
 ================================ */
-
 .tools-marquee {
     position: relative;
     width: 100%;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
 
-    padding-top: 45px;
+    padding-top: 56px;
     padding-bottom: 15px;
 
     -webkit-mask-image: linear-gradient(
@@ -779,6 +779,12 @@ a {
         #000 91%,
         transparent 100%
     );
+}
+
+.tools-tooltip {
+    bottom: calc(100% + 14px);
+    z-index: 30;
+    transform: translate(-50%, 6px) scale(0.95);
 }
 
 .tools-track {
@@ -943,6 +949,10 @@ a {
 
 /* Hover desktop */
 @media (hover: hover) and (pointer: fine) {
+    .tools-logo-wrapper:hover {
+        z-index: 20;
+    }
+
     .tools-logo-wrapper:hover .tools-logo {
         opacity: 1;
         transform: scale(1.12);
