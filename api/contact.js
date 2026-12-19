@@ -18,22 +18,46 @@ function isValidString(value, min, max) {
 }
 
 export default async function handler(req, res) {
-    // Only accept POST requests
-    if (req.method !== "POST") {
-        res.setHeader("Allow", "POST");
+    const origin = req.headers.origin;
 
-        return res.status(405).json({
-            message: "Method not allowed.",
+    const productionOrigin = (
+        process.env.SITE_URL || ""
+    ).replace(/\/$/, "");
+
+    const allowedOrigins = [
+        productionOrigin,
+        "http://localhost:4173",
+        "http://localhost:5173",
+    ].filter(Boolean);
+
+    // Validate origin
+    if (!origin || !allowedOrigins.includes(origin)) {
+        return res.status(403).json({
+            message: "Forbidden request.",
         });
     }
 
-    // Check request origin
-    const origin = req.headers.origin;
-    const allowedOrigin = process.env.SITE_URL;
+    // CORS headers for approved origins only
+    res.setHeader("Access-Control-Allow-Origin", origin);
+    res.setHeader("Vary", "Origin");
+    res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
+    res.setHeader(
+        "Access-Control-Allow-Headers",
+        "Content-Type"
+    );
+    res.setHeader("Access-Control-Max-Age", "86400");
 
-    if (!origin || !allowedOrigin || origin !== allowedOrigin) {
-        return res.status(403).json({
-            message: "Forbidden request.",
+    // Handle browser preflight request
+    if (req.method === "OPTIONS") {
+        return res.status(204).end();
+    }
+
+    // Only accept POST requests
+    if (req.method !== "POST") {
+        res.setHeader("Allow", "POST, OPTIONS");
+
+        return res.status(405).json({
+            message: "Method not allowed.",
         });
     }
 
@@ -53,7 +77,7 @@ export default async function handler(req, res) {
             });
         }
 
-        // Validate input types
+        // Validate input
         if (
             !isValidString(name, 2, 80) ||
             !isValidString(email, 3, 254) ||
@@ -84,7 +108,7 @@ export default async function handler(req, res) {
             });
         }
 
-        // Read credentials from server environment
+        // Read credentials from environment
         const gmailUser = process.env.GMAIL_USER;
         const gmailPassword = process.env.GMAIL_APP_PASSWORD;
 
