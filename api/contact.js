@@ -32,6 +32,14 @@ function isValidString(value, min, max) {
 }
 
 export default async function handler(req, res) {
+    if (req.method === "GET") {
+        res.setHeader("Allow", "POST, OPTIONS");
+
+        return res.status(405).json({
+            message: "Method not allowed.",
+        });
+    }
+
     const origin = req.headers.origin;
 
     const productionOrigin = (
