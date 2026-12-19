@@ -143,8 +143,23 @@ contact: {
     eyebrow: "GET IN TOUCH",
     heading: "Let's Connect",
     description:
-        "Interested in working together or discussing a project? Feel free to reach out. I'd love to hear from you.",
-    button: "Contact Me",
+        "Have a question, project, or collaboration in mind? Send me a message directly through this form. I'd love to hear from you.",
+    fields: {
+        name: "Full Name",
+        email: "Email Address",
+        subject: "Subject",
+        message: "Your Message",
+    },
+    placeholders: {
+        name: "Enter your name",
+        email: "Enter your email address",
+        subject: "What is this about?",
+        message: "Write your message here...",
+    },
+    button: "Send Message",
+    sending: "Sending...",
+    success: "Your message has been sent successfully!",
+    error: "Failed to send your message. Please try again.",
 },
 
 
@@ -296,10 +311,24 @@ contact: {
     eyebrow: "HUBUNGI SAYA",
     heading: "Mari Terhubung",
     description:
-        "Tertarik untuk bekerja sama atau mendiskusikan sebuah proyek? Jangan ragu untuk menghubungi saya. Saya akan senang mendengar dari Anda.",
-    button: "Hubungi Saya",
+        "Punya pertanyaan, proyek, atau ingin menjalin kerja sama? Kirimkan pesan langsung melalui formulir ini. Saya akan senang mendengar dari Anda.",
+    fields: {
+        name: "Nama Lengkap",
+        email: "Alamat Email",
+        subject: "Subjek",
+        message: "Pesan Anda",
+    },
+    placeholders: {
+        name: "Masukkan nama Anda",
+        email: "Masukkan alamat email Anda",
+        subject: "Apa yang ingin dibahas?",
+        message: "Tuliskan pesan Anda di sini...",
+    },
+    button: "Kirim Pesan",
+    sending: "Mengirim...",
+    success: "Pesan berhasil dikirim!",
+    error: "Pesan gagal dikirim. Silakan coba lagi.",
 },
-
 
 footer: {
     copyright: "Hak cipta dilindungi.",

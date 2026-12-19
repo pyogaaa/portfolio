@@ -1,11 +1,10 @@
-
+jsx
 import { useState } from "react";
 import Reveal from "./Reveal";
 import {
     FaInstagram,
     FaLinkedin,
     FaGithub,
-    FaEnvelope,
     FaPaperPlane,
 } from "react-icons/fa";
 import { useSettings } from "../context/SettingsContext";
@@ -71,13 +70,11 @@ function Contact() {
             const result = await response.json();
 
             if (!response.ok) {
-                throw new Error(
-                    result.message || "Failed to send message."
-                );
+                throw new Error(result.message || "Request failed");
             }
 
             setStatus("success");
-            setFeedback("Your message has been sent successfully!");
+            setFeedback(t.contact.success);
 
             setForm({
                 name: "",
@@ -86,11 +83,9 @@ function Contact() {
                 message: "",
                 website: "",
             });
-        } catch (error) {
+        } catch {
             setStatus("error");
-            setFeedback(
-                error.message || "Something went wrong. Please try again."
-            );
+            setFeedback(t.contact.error);
         }
     };
 
@@ -107,6 +102,8 @@ function Contact() {
         transition-all duration-200
         focus:border-accent
         focus:ring-2 focus:ring-accent/20
+        disabled:opacity-60
+        disabled:cursor-not-allowed
     `;
 
     return (
@@ -169,7 +166,7 @@ function Contact() {
                                     htmlFor="contact-name"
                                     className="block text-sm font-semibold mb-2"
                                 >
-                                    Name
+                                    {t.contact.fields.name}
                                 </label>
 
                                 <input
@@ -178,7 +175,7 @@ function Contact() {
                                     name="name"
                                     value={form.name}
                                     onChange={handleChange}
-                                    placeholder="Your name"
+                                    placeholder={t.contact.placeholders.name}
                                     maxLength={80}
                                     autoComplete="name"
                                     required
@@ -192,7 +189,7 @@ function Contact() {
                                     htmlFor="contact-email"
                                     className="block text-sm font-semibold mb-2"
                                 >
-                                    Email
+                                    {t.contact.fields.email}
                                 </label>
 
                                 <input
@@ -201,7 +198,7 @@ function Contact() {
                                     name="email"
                                     value={form.email}
                                     onChange={handleChange}
-                                    placeholder="your@email.com"
+                                    placeholder={t.contact.placeholders.email}
                                     maxLength={254}
                                     autoComplete="email"
                                     required
@@ -216,7 +213,7 @@ function Contact() {
                                 htmlFor="contact-subject"
                                 className="block text-sm font-semibold mb-2"
                             >
-                                Subject
+                                {t.contact.fields.subject}
                             </label>
 
                             <input
@@ -225,7 +222,7 @@ function Contact() {
                                 name="subject"
                                 value={form.subject}
                                 onChange={handleChange}
-                                placeholder="What is this about?"
+                                placeholder={t.contact.placeholders.subject}
                                 maxLength={120}
                                 required
                                 disabled={status === "sending"}
@@ -238,7 +235,7 @@ function Contact() {
                                 htmlFor="contact-message"
                                 className="block text-sm font-semibold mb-2"
                             >
-                                Message
+                                {t.contact.fields.message}
                             </label>
 
                             <textarea
@@ -246,7 +243,7 @@ function Contact() {
                                 name="message"
                                 value={form.message}
                                 onChange={handleChange}
-                                placeholder="Write your message here..."
+                                placeholder={t.contact.placeholders.message}
                                 rows={6}
                                 maxLength={5000}
                                 required
@@ -261,8 +258,9 @@ function Contact() {
                             aria-hidden="true"
                         >
                             <label htmlFor="contact-website">
-                                Leave this field empty
+                                Website
                             </label>
+
                             <input
                                 id="contact-website"
                                 type="text"
@@ -319,12 +317,12 @@ function Contact() {
                                         border-current border-t-transparent
                                         rounded-full animate-spin
                                     " />
-                                    Sending...
+                                    {t.contact.sending}
                                 </>
                             ) : (
                                 <>
                                     <FaPaperPlane />
-                                    Send Message
+                                    {t.contact.button}
                                 </>
                             )}
                         </button>
