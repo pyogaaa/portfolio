@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Reveal from "../ui/Reveal";
 import { X } from "lucide-react";
-import { openDetail, closeDetail } from "../../lib/detailNavigation";
+import { openDetail, closeDetail } from "../../lib/DetailNavigation";
 import { useSettings } from "../../context/SettingsContext";
 import useModal from "../../hooks/useModal";
 import { achievementMeta } from "../../data/achievements";

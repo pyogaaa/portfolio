@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { FaGithub, FaBuilding, FaBriefcase } from "react-icons/fa";
-
 import Reveal from "../ui/Reveal";
-import { openDetail, closeDetail } from "../../lib/detailNavigation";
+import { openDetail, closeDetail } from "../../lib/DetailNavigation";
 import { useSettings } from "../../context/SettingsContext";
 import useModal from "../../hooks/useModal";
 import { projectMeta } from "../../data/projects";
