@@ -727,10 +727,15 @@ a {
 /* ================================
    REVEAL ANIMATION
 ================================ */
+/* ================================
+   REVEAL ANIMATION
+================================ */
+
 .reveal {
     --reveal-x: 0px;
-    --reveal-y: 32px;
+    --reveal-y: 40px;
     --reveal-scale: 1;
+    --reveal-ease: cubic-bezier(0.33, 1, 0.68, 1);
 
     opacity: 0;
     transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
@@ -738,31 +743,32 @@ a {
     will-change: opacity, transform;
 
     transition:
-        opacity 900ms var(--ease-out) var(--reveal-delay, 0ms),
-        transform 1000ms var(--ease-out) var(--reveal-delay, 0ms);
+        opacity 900ms var(--reveal-ease) var(--reveal-delay, 0ms),
+        transform 1000ms var(--reveal-ease) var(--reveal-delay, 0ms);
 }
 
-.reveal[data-reveal="left"]  { --reveal-x: -36px; --reveal-y: 0px; }
-.reveal[data-reveal="right"] { --reveal-x: 36px;  --reveal-y: 0px; }
-.reveal[data-reveal="scale"] { --reveal-y: 20px;  --reveal-scale: 0.96; }
+.reveal[data-reveal="left"]  { --reveal-x: -48px; --reveal-y: 0px; }
+.reveal[data-reveal="right"] { --reveal-x: 48px;  --reveal-y: 0px; }
+.reveal[data-reveal="scale"] { --reveal-y: 24px;  --reveal-scale: 0.94; }
 .reveal[data-reveal="fade"]  { --reveal-y: 0px; }
 
-/* Mobile: geser vertikal lebih jauh, durasi sedikit lebih singkat
-   agar terasa lebih tegas */
+/* Mobile: gerakan lebih jauh + scale, durasi lebih panjang */
 @media (max-width: 640px) {
     .reveal {
-        --reveal-y: 56px;
-        transition-duration: 700ms, 800ms;
+        --reveal-y: 80px;
+        --reveal-scale: 0.94;
+        transition-duration: 900ms, 1100ms;
     }
 
     .reveal[data-reveal="left"],
     .reveal[data-reveal="right"] {
         --reveal-x: 0px;
-        --reveal-y: 56px;
+        --reveal-y: 80px;
     }
 
     .reveal[data-reveal="fade"] {
         --reveal-y: 0px;
+        --reveal-scale: 1;
     }
 }
 
@@ -1104,17 +1110,17 @@ a {
 /* ================================
    REDUCED MOTION
 ================================ */
-
 @media (prefers-reduced-motion: reduce) {
     html {
         scroll-behavior: auto;
     }
 
     .reveal,
-    .reveal-motion {
-        opacity: 1 !important;
-        transform: none !important;
-        transition: none !important;
+    .reveal[data-reveal] {
+        --reveal-x: 0px;
+        --reveal-y: 0px;
+        --reveal-scale: 1;
+        transition-duration: 500ms, 0ms !important;
     }
 
     .hero-gradient::before,

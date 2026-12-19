@@ -53,16 +53,13 @@ function Contact() {
         setNotice(null);
 
         try {
-            const response = await fetch(
-                "https://portfolio-yogap.vercel.app/api/contact",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(form),
-                }
-            );
+            const response = await fetch("/api/contact", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify(form),
+            });
 
             const result = await response.json().catch(() => ({}));
 
