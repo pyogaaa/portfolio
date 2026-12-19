@@ -1,7 +1,42 @@
-
+import dns from "node:dns/promises";
 import nodemailer from "nodemailer";
 
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+/* Format dasar: ada @, domain bertitik, TLD minimal 2 huruf */
+const EMAIL_REGEX = /^[^\s@]+@([a-z0-9-]+\.)+[a-z]{2,}$/i;
+
+/* Email sementara (disposable). Daftar ini tidak lengkap, tambah sesuai kebutuhan. */
+const BLOCKED_DOMAINS = new Set([
+    "mailinator.com",
+    "guerrillamail.com",
+    "guerrillamail.net",
+    "10minutemail.com",
+    "tempmail.com",
+    "temp-mail.org",
+    "yopmail.com",
+    "trashmail.com",
+    "sharklasers.com",
+    "getnada.com",
+    "throwawaymail.com",
+    "dispostable.com",
+    "maildrop.cc",
+    "fakeinbox.com",
+]);
+
+/* Salah ketik yang umum pada domain populer */
+const TYPO_DOMAINS = new Set([
+    "gmial.com",
+    "gmai.com",
+    "gamil.com",
+    "gmail.co",
+    "gmail.con",
+    "gmil.com",
+    "gmaill.com",
+    "yahooo.com",
+    "yaho.com",
+    "hotmial.com",
+    "hotmal.com",
+    "outlok.com",
+]);
 
 function cleanInput(value) {
     return value
@@ -31,7 +66,45 @@ function isValidString(value, min, max) {
     );
 }
 
+/*
+   Mengecek apakah domain email benar-benar bisa menerima surat
+   (punya MX record, atau minimal A record).
+   Jika DNS error sementara (timeout, dll) dianggap lolos,
+   supaya pesan asli tidak ikut terblokir.
+*/
+async function domainCanReceiveMail(domain) {
+    try {
+        const records = await dns.resolveMx(domain);
+
+        return records.some(
+            (record) => record.exchange && record.exchange !== "."
+        );
+    } catch (error) {
+        if (error.code === "ENODATA") {
+            try {
+                const addresses = await dns.resolve4(domain);
+
+                return addresses.length > 0;
+            } catch (fallbackError) {
+                return !["ENODATA", "ENOTFOUND"].includes(
+                    fallbackError.code
+                );
+            }
+        }
+
+        return error.code !== "ENOTFOUND";
+    }
+}
+
+function invalidEmailResponse(res) {
+    return res.status(400).json({
+        message: "Invalid email address.",
+        code: "invalid_email",
+    });
+}
+
 export default async function handler(req, res) {
+    // Request GET (misalnya dibuka langsung di browser)
     if (req.method === "GET") {
         res.setHeader("Allow", "POST, OPTIONS");
 
@@ -41,18 +114,18 @@ export default async function handler(req, res) {
     }
 
     const origin = req.headers.origin;
-const host = req.headers["x-forwarded-host"] || req.headers.host;
+    const host = req.headers["x-forwarded-host"] || req.headers.host;
 
-const productionOrigin = (
-    process.env.SITE_URL || ""
-).replace(/\/$/, "");
+    const productionOrigin = (
+        process.env.SITE_URL || ""
+    ).replace(/\/$/, "");
 
-const allowedOrigins = [
-    productionOrigin,
-    host ? `https://${host}` : "",
-    "http://localhost:4173",
-    "http://localhost:5173",
-].filter(Boolean);
+    const allowedOrigins = [
+        productionOrigin,
+        host ? `https://${host}` : "",
+        "http://localhost:4173",
+        "http://localhost:5173",
+    ].filter(Boolean);
 
     if (!origin || !allowedOrigins.includes(origin)) {
         return res.status(403).json({
@@ -112,17 +185,26 @@ const allowedOrigins = [
         const safeSubject = cleanInput(subject);
         const safeMessage = cleanInput(message);
 
-        if (!EMAIL_REGEX.test(safeEmail)) {
-            return res.status(400).json({
-                message: "Invalid email address.",
-            });
-        }
-
         // Prevent email header injection
         if (/[\r\n]/.test(safeEmail + safeSubject + safeName)) {
             return res.status(400).json({
                 message: "Invalid input.",
             });
+        }
+
+        // Email: format, lalu domain
+        if (!EMAIL_REGEX.test(safeEmail)) {
+            return invalidEmailResponse(res);
+        }
+
+        const emailDomain = safeEmail.split("@")[1].toLowerCase();
+
+        if (
+            BLOCKED_DOMAINS.has(emailDomain) ||
+            TYPO_DOMAINS.has(emailDomain) ||
+            !(await domainCanReceiveMail(emailDomain))
+        ) {
+            return invalidEmailResponse(res);
         }
 
         const gmailUser = process.env.GMAIL_USER;
@@ -155,6 +237,10 @@ const allowedOrigins = [
             timeStyle: "short",
             timeZone: "Asia/Jakarta",
         }).format(new Date());
+
+        /* ================================
+           EMAIL UNTUK PEMILIK PORTFOLIO
+        ================================ */
 
         const emailHtml = `
 <!DOCTYPE html>
@@ -411,6 +497,189 @@ const allowedOrigins = [
             ].join("\n"),
             html: emailHtml,
         });
+
+        /* ================================
+           EMAIL KONFIRMASI UNTUK PENGIRIM
+           Berisi salinan pesan mereka.
+           Gagal mengirim ini tidak membatalkan
+           pesan utama yang sudah terkirim.
+        ================================ */
+
+        const confirmationHtml = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Message received</title>
+</head>
+
+<body style="
+    margin: 0;
+    padding: 30px 12px;
+    background-color: #f3f5f9;
+    font-family: Arial, Helvetica, sans-serif;
+    color: #172033;
+">
+
+    <table
+        role="presentation"
+        width="100%"
+        cellspacing="0"
+        cellpadding="0"
+        border="0"
+        style="max-width: 560px; margin: 0 auto;"
+    >
+        <tr>
+            <td style="
+                background-color: #071E49;
+                padding: 30px 32px;
+                border-radius: 14px 14px 0 0;
+            ">
+                <p style="
+                    margin: 0 0 10px;
+                    color: #B5E0EA;
+                    font-size: 11px;
+                    font-weight: bold;
+                    letter-spacing: 2px;
+                ">
+                    YP PORTFOLIO
+                </p>
+
+                <h1 style="
+                    margin: 0;
+                    color: #ffffff;
+                    font-size: 22px;
+                    line-height: 1.4;
+                ">
+                    Thank you, ${htmlName}!
+                </h1>
+            </td>
+        </tr>
+
+        <tr>
+            <td style="
+                background-color: #ffffff;
+                padding: 28px 32px;
+                border-radius: 0 0 14px 14px;
+            ">
+                <p style="margin: 0 0 14px; font-size: 14px; line-height: 1.7;">
+                    Your message has been received. I will get back to you
+                    as soon as I can.
+                </p>
+
+                <p style="margin: 0 0 22px; font-size: 14px; line-height: 1.7; color: #39445a;">
+                    Pesan Anda sudah saya terima. Saya akan membalas secepatnya.
+                </p>
+
+                <div style="
+                    background-color: #f5f7fb;
+                    border-left: 4px solid #B5E0EA;
+                    border-radius: 5px;
+                    padding: 14px 18px;
+                ">
+                    <p style="
+                        margin: 0 0 4px;
+                        color: #8791a3;
+                        font-size: 10px;
+                        font-weight: bold;
+                        letter-spacing: 1.2px;
+                    ">
+                        SUBJECT / SUBJEK
+                    </p>
+
+                    <p style="
+                        margin: 0;
+                        font-size: 14px;
+                        font-weight: bold;
+                        overflow-wrap: anywhere;
+                    ">
+                        ${htmlSubject}
+                    </p>
+                </div>
+
+                <div style="
+                    background-color: #f5f7fb;
+                    border-left: 4px solid #B5E0EA;
+                    border-radius: 5px;
+                    padding: 14px 18px;
+                    margin-top: 14px;
+                ">
+                    <p style="
+                        margin: 0 0 4px;
+                        color: #8791a3;
+                        font-size: 10px;
+                        font-weight: bold;
+                        letter-spacing: 1.2px;
+                    ">
+                        YOUR MESSAGE / PESAN ANDA
+                    </p>
+
+                    <p style="
+                        margin: 0;
+                        color: #39445a;
+                        font-size: 14px;
+                        line-height: 1.8;
+                        overflow-wrap: anywhere;
+                    ">
+                        ${htmlMessage}
+                    </p>
+                </div>
+
+                <p style="
+                    margin: 22px 0 0;
+                    color: #8791a3;
+                    font-size: 11px;
+                    line-height: 1.6;
+                ">
+                    Sent on ${escapeHtml(currentDate)} (WIB). This is an
+                    automatic confirmation, you can reply to this email
+                    to reach me directly.
+                </p>
+            </td>
+        </tr>
+    </table>
+
+</body>
+</html>
+`;
+
+        try {
+            await transporter.sendMail({
+                from: {
+                    name: "Yoga Pratama",
+                    address: gmailUser,
+                },
+                to: {
+                    name: safeName,
+                    address: safeEmail,
+                },
+                replyTo: gmailUser,
+                subject: `Message received: ${safeSubject}`,
+                headers: {
+                    "Auto-Submitted": "auto-generated",
+                },
+                text: [
+                    `Thank you, ${safeName}!`,
+                    "",
+                    "Your message has been received. I will get back to you as soon as I can.",
+                    "Pesan Anda sudah saya terima. Saya akan membalas secepatnya.",
+                    "",
+                    `Subject / Subjek: ${safeSubject}`,
+                    "",
+                    "Your message / Pesan Anda:",
+                    safeMessage,
+                    "",
+                    `Sent on ${currentDate} (WIB).`,
+                ].join("\n"),
+                html: confirmationHtml,
+            });
+        } catch (confirmationError) {
+            console.error(
+                "Confirmation email error:",
+                confirmationError.message
+            );
+        }
 
         return res.status(200).json({
             message: "Message sent successfully.",
