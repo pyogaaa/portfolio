@@ -6,6 +6,12 @@ import { onMotionReady } from "../../lib/motionReady";
    Satu IntersectionObserver untuk semua elemen Reveal.
    Class diubah langsung di DOM, jadi tidak ada render
    ulang React saat elemen muncul.
+
+   threshold 0  : tidak bergantung pada tinggi elemen,
+                  jadi blok tinggi di mobile tetap muncul.
+   rootMargin   : animasi baru mulai setelah elemen masuk
+                  cukup jauh dari tepi bawah layar, supaya
+                  gerakannya terlihat.
 ================================ */
 
 let sharedObserver = null;
@@ -24,8 +30,8 @@ function getObserver() {
             });
         },
         {
-            threshold: 0.12,
-            rootMargin: "0px 0px -6% 0px",
+            threshold: 0,
+            rootMargin: "0px 0px -12% 0px",
         }
     );
 

@@ -727,10 +727,14 @@ a {
 /* ================================
    REVEAL ANIMATION
 ================================ */
-
 .reveal {
+    --reveal-x: 0px;
+    --reveal-y: 32px;
+    --reveal-scale: 1;
+
     opacity: 0;
-    transform: translate3d(0, 32px, 0);
+    transform: translate3d(var(--reveal-x), var(--reveal-y), 0)
+               scale(var(--reveal-scale));
     will-change: opacity, transform;
 
     transition:
@@ -738,17 +742,35 @@ a {
         transform 1000ms var(--ease-out) var(--reveal-delay, 0ms);
 }
 
-.reveal[data-reveal="left"]  { transform: translate3d(-36px, 0, 0); }
-.reveal[data-reveal="right"] { transform: translate3d(36px, 0, 0); }
-.reveal[data-reveal="scale"] { transform: translate3d(0, 20px, 0) scale(0.96); }
-.reveal[data-reveal="fade"]  { transform: none; }
+.reveal[data-reveal="left"]  { --reveal-x: -36px; --reveal-y: 0px; }
+.reveal[data-reveal="right"] { --reveal-x: 36px;  --reveal-y: 0px; }
+.reveal[data-reveal="scale"] { --reveal-y: 20px;  --reveal-scale: 0.96; }
+.reveal[data-reveal="fade"]  { --reveal-y: 0px; }
+
+/* Mobile: geser vertikal lebih jauh, durasi sedikit lebih singkat
+   agar terasa lebih tegas */
+@media (max-width: 640px) {
+    .reveal {
+        --reveal-y: 56px;
+        transition-duration: 700ms, 800ms;
+    }
+
+    .reveal[data-reveal="left"],
+    .reveal[data-reveal="right"] {
+        --reveal-x: 0px;
+        --reveal-y: 56px;
+    }
+
+    .reveal[data-reveal="fade"] {
+        --reveal-y: 0px;
+    }
+}
 
 .reveal.is-visible {
     opacity: 1;
     transform: none;
 }
 
-/* Lepas layer GPU setelah animasi selesai */
 .reveal.is-done {
     will-change: auto;
 }
