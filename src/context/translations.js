@@ -168,11 +168,30 @@ const translations = {
             errorTitle: "Failed",
             closeNotice: "Close notification",
             validation: {
-                title: "Please check your input",
-                name: "Full name must be 2–80 characters.",
-                email: "Enter a valid email address.",
-                subject: "Subject must be 3–120 characters.",
-                message: "Message must be at least 10 characters.",
+                summaryOne: "1 field needs your attention",
+                summaryMany: "{count} fields need your attention",
+                hint: "Select an item to jump to it.",
+                completed: "Completed",
+                missing: "Needs attention",
+                progress: "{done} of {total} fields completed",
+                errors: {
+                    name: {
+                        empty: "Please enter your full name.",
+                        short: "Name must be at least 2 characters.",
+                    },
+                    email: {
+                        empty: "Please enter your email address.",
+                        invalid: "Enter a valid email, like name@example.com.",
+                    },
+                    subject: {
+                        empty: "Please tell me what this is about.",
+                        short: "Subject must be at least 3 characters.",
+                    },
+                    message: {
+                        empty: "Please write your message.",
+                        short: "{count} more needed (minimum 10 characters).",
+                    },
+                },
             },
         },
 
@@ -345,11 +364,30 @@ const translations = {
             errorTitle: "Gagal",
             closeNotice: "Tutup notifikasi",
             validation: {
-                title: "Periksa kembali isian Anda",
-                name: "Nama lengkap harus 2–80 karakter.",
-                email: "Masukkan alamat email yang valid.",
-                subject: "Subjek harus 3–120 karakter.",
-                message: "Pesan minimal 10 karakter.",
+                summaryOne: "1 isian perlu diperiksa",
+                summaryMany: "{count} isian perlu diperiksa",
+                hint: "Pilih salah satu untuk langsung menuju isiannya.",
+                completed: "Sudah terisi",
+                missing: "Perlu diperiksa",
+                progress: "{done} dari {total} isian terisi",
+                errors: {
+                    name: {
+                        empty: "Nama lengkap belum diisi.",
+                        short: "Nama minimal 2 karakter.",
+                    },
+                    email: {
+                        empty: "Alamat email belum diisi.",
+                        invalid: "Masukkan email yang valid, misalnya nama@contoh.com.",
+                    },
+                    subject: {
+                        empty: "Subjek belum diisi.",
+                        short: "Subjek minimal 3 karakter.",
+                    },
+                    message: {
+                        empty: "Pesan belum ditulis.",
+                        short: "Kurang {count} karakter lagi (minimal 10 karakter).",
+                    },
+                },
             },
         },
 

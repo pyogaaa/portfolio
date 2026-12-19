@@ -4,6 +4,7 @@ import {
     FaCheckCircle,
     FaTimesCircle,
     FaExclamationTriangle,
+    FaExclamationCircle,
     FaTimes,
 } from "react-icons/fa";
 import Reveal from "../ui/Reveal";
@@ -14,6 +15,7 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const RULES = {
     name: { min: 2, max: 80 },
+    email: { max: 254 },
     subject: { min: 3, max: 120 },
     message: { min: 10, max: 5000 },
 };
@@ -21,6 +23,7 @@ const RULES = {
 const FIELD_ORDER = ["name", "email", "subject", "message"];
 
 const NOTICE_DURATION = 3000; // 3 detik
+const SHAKE_DURATION = 500;
 
 const EMPTY_FORM = {
     name: "",
@@ -30,22 +33,27 @@ const EMPTY_FORM = {
     website: "",
 };
 
+/* Mengembalikan { field: "empty" | "short" | "invalid" } untuk field yang bermasalah */
 function validate(form) {
-    const errors = [];
+    const errors = {};
 
-    const lengthOk = (value, { min, max }) => {
-        const length = value.trim().length;
-        return length >= min && length <= max;
-    };
+    const name = form.name.trim();
+    if (!name) errors.name = "empty";
+    else if (name.length < RULES.name.min) errors.name = "short";
 
-    if (!lengthOk(form.name, RULES.name)) errors.push("name");
-
-    if (!EMAIL_REGEX.test(form.email.trim()) || form.email.trim().length > 254) {
-        errors.push("email");
+    const email = form.email.trim();
+    if (!email) errors.email = "empty";
+    else if (!EMAIL_REGEX.test(email) || email.length > RULES.email.max) {
+        errors.email = "invalid";
     }
 
-    if (!lengthOk(form.subject, RULES.subject)) errors.push("subject");
-    if (!lengthOk(form.message, RULES.message)) errors.push("message");
+    const subject = form.subject.trim();
+    if (!subject) errors.subject = "empty";
+    else if (subject.length < RULES.subject.min) errors.subject = "short";
+
+    const message = form.message.trim();
+    if (!message) errors.message = "empty";
+    else if (message.length < RULES.message.min) errors.message = "short";
 
     return errors;
 }
@@ -58,29 +66,103 @@ function RequiredMark() {
     );
 }
 
+function FieldError({ id, message }) {
+    if (!message) return null;
+
+    return (
+        <p
+            id={id}
+            className="
+                field-error-in
+                mt-1.5 flex items-start gap-1.5
+                text-xs sm:text-sm text-red-500
+            "
+        >
+            <FaExclamationCircle
+                className="mt-0.5 shrink-0"
+                aria-hidden="true"
+            />
+            <span>{message}</span>
+        </p>
+    );
+}
+
 function Contact() {
     const { t } = useSettings();
+    const v = t.contact.validation;
 
     const [form, setForm] = useState(EMPTY_FORM);
 
     // status: "idle" | "sending"
     const [status, setStatus] = useState("idle");
 
-    // notice: null | { type: "success" | "error" | "validation", fields?: string[] }
-    // Hanya menyimpan jenis dan kode field, teks diambil dari `t` saat render
+    // notice: null | { type: "success" | "error" | "validation" }
+    // Hanya menyimpan jenisnya, teks diambil dari `t` saat render
     // sehingga selalu mengikuti bahasa yang aktif.
     const [notice, setNotice] = useState(null);
+    const [paused, setPaused] = useState(false);
 
-    // Field yang gagal validasi (untuk border merah)
-    const [invalid, setInvalid] = useState([]);
+    // Error baru ditampilkan setelah field disentuh atau form dicoba dikirim
+    const [touched, setTouched] = useState({});
+    const [submitted, setSubmitted] = useState(false);
 
-    // Tutup otomatis setelah 3 detik
+    // Field yang sedang bergetar (animasi singkat)
+    const [shake, setShake] = useState([]);
+
+    /* ---------- Turunan state ---------- */
+
+    const errors = validate(form);
+    const errorFields = FIELD_ORDER.filter((field) => errors[field]);
+    const completed = FIELD_ORDER.length - errorFields.length;
+    const progress = Math.round((completed / FIELD_ORDER.length) * 100);
+
+    const messageFor = (field) => {
+        const type = errors[field];
+        if (!type) return null;
+
+        const text = v.errors[field][type];
+        const remaining =
+            RULES.message.min - form.message.trim().length;
+
+        return text.replace("{count}", String(Math.max(remaining, 0)));
+    };
+
+    // Pesan inline: hanya setelah disentuh atau setelah submit
+    const shownError = (field) =>
+        submitted || touched[field] ? messageFor(field) : null;
+
+    const closeNotice = () => {
+        setNotice(null);
+        setPaused(false);
+    };
+
+    /* ---------- Effects ---------- */
+
+    // Tutup otomatis setelah 3 detik. Berhenti sementara saat popup
+    // disorot (hover) atau difokuskan agar item sempat diklik.
     useEffect(() => {
-        if (!notice) return;
+        if (!notice || paused) return;
 
-        const timer = setTimeout(() => setNotice(null), NOTICE_DURATION);
+        const timer = setTimeout(closeNotice, NOTICE_DURATION);
         return () => clearTimeout(timer);
-    }, [notice]);
+    }, [notice, paused]);
+
+    // Hentikan animasi getar setelah selesai
+    useEffect(() => {
+        if (shake.length === 0) return;
+
+        const timer = setTimeout(() => setShake([]), SHAKE_DURATION);
+        return () => clearTimeout(timer);
+    }, [shake]);
+
+    // Popup validasi menutup sendiri kalau semua sudah beres
+    useEffect(() => {
+        if (notice?.type === "validation" && errorFields.length === 0) {
+            closeNotice();
+        }
+    }, [notice, errorFields.length]);
+
+    /* ---------- Handlers ---------- */
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -89,9 +171,19 @@ function Contact() {
             ...prev,
             [name]: value,
         }));
+    };
 
-        // Hapus tanda error saat pengguna mulai memperbaiki
-        setInvalid((prev) => prev.filter((field) => field !== name));
+    const handleBlur = (e) => {
+        const { name } = e.target;
+
+        setTouched((prev) => ({ ...prev, [name]: true }));
+    };
+
+    const focusField = (field) => {
+        const element = document.getElementById(`contact-${field}`);
+
+        element?.scrollIntoView({ behavior: "smooth", block: "center" });
+        element?.focus({ preventScroll: true });
     };
 
     const handleSubmit = async (e) => {
@@ -99,20 +191,17 @@ function Contact() {
 
         if (status === "sending") return;
 
+        setSubmitted(true);
+
         // Validasi di sisi klien
-        const errors = validate(form);
-
-        if (errors.length > 0) {
-            setInvalid(errors);
-            setNotice({ type: "validation", fields: errors });
-
-            const firstField = FIELD_ORDER.find((f) => errors.includes(f));
-            document.getElementById(`contact-${firstField}`)?.focus();
+        if (errorFields.length > 0) {
+            setNotice({ type: "validation" });
+            setShake(errorFields);
+            focusField(errorFields[0]);
 
             return;
         }
 
-        setInvalid([]);
         setStatus("sending");
         setNotice(null);
 
@@ -133,6 +222,8 @@ function Contact() {
 
             setNotice({ type: "success" });
             setForm(EMPTY_FORM);
+            setTouched({});
+            setSubmitted(false);
         } catch (error) {
             console.error("Contact form error:", error.message);
             setNotice({ type: "error" });
@@ -141,12 +232,15 @@ function Contact() {
         }
     };
 
+    /* ---------- Styling ---------- */
+
     const inputClass = (field) => `
         w-full
         bg-[var(--panel-bg)]
-        border ${invalid.includes(field)
+        border ${shownError(field)
             ? "border-red-500"
             : "border-[var(--tooltip-border)]"}
+        ${shake.includes(field) ? "field-shake" : ""}
         rounded-lg
         px-4 py-3
         text-dark
@@ -162,8 +256,28 @@ function Contact() {
 
     const labelClass = "block text-sm font-semibold mb-2";
 
+    const fieldProps = (field) => ({
+        id: `contact-${field}`,
+        name: field,
+        value: form[field],
+        onChange: handleChange,
+        onBlur: handleBlur,
+        placeholder: t.contact.placeholders[field],
+        "aria-required": "true",
+        "aria-invalid": Boolean(shownError(field)),
+        "aria-describedby": shownError(field)
+            ? `contact-${field}-error`
+            : undefined,
+        disabled: status === "sending",
+        className: inputClass(field),
+    });
+
     const isSuccess = notice?.type === "success";
     const isValidation = notice?.type === "validation";
+
+    const messageLength = form.message.trim().length;
+    const messageTooShort =
+        shownError("message") && errors.message === "short";
 
     return (
         <section
@@ -181,6 +295,10 @@ function Contact() {
                 <div
                     role="alert"
                     aria-live="assertive"
+                    onMouseEnter={() => setPaused(true)}
+                    onMouseLeave={() => setPaused(false)}
+                    onFocus={() => setPaused(true)}
+                    onBlur={() => setPaused(false)}
                     className="
                         toast-in
                         fixed top-5 left-1/2 -translate-x-1/2
@@ -203,23 +321,89 @@ function Contact() {
                         <FaTimesCircle className="text-red-500 text-xl mt-0.5 shrink-0" />
                     )}
 
-                    <div className="flex-1">
+                    <div className="flex-1 min-w-0">
                         <p className="text-sm font-semibold text-dark">
                             {isSuccess
                                 ? t.contact.successTitle
                                 : isValidation
-                                    ? t.contact.validation.title
+                                    ? (errorFields.length === 1
+                                        ? v.summaryOne
+                                        : v.summaryMany.replace(
+                                            "{count}",
+                                            String(errorFields.length)
+                                        ))
                                     : t.contact.errorTitle}
                         </p>
 
                         {isValidation ? (
-                            <ul className="mt-1 space-y-0.5 text-sm text-muted list-disc pl-4">
-                                {notice.fields.map((field) => (
-                                    <li key={field}>
-                                        {t.contact.validation[field]}
-                                    </li>
-                                ))}
-                            </ul>
+                            <>
+                                <p className="mt-0.5 text-xs text-muted">
+                                    {v.hint}
+                                </p>
+
+                                <ul className="mt-2 space-y-1">
+                                    {FIELD_ORDER.map((field) => {
+                                        const missing = Boolean(errors[field]);
+
+                                        return (
+                                            <li key={field}>
+                                                {missing ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => focusField(field)}
+                                                        className="
+                                                            w-full text-left
+                                                            flex items-start gap-2
+                                                            rounded-md px-2 py-1.5 -mx-2
+                                                            text-sm
+                                                            hover:bg-red-500/10
+                                                            focus-visible:outline-none
+                                                            focus-visible:ring-2
+                                                            focus-visible:ring-accent
+                                                            transition-colors duration-150
+                                                        "
+                                                    >
+                                                        <FaExclamationCircle
+                                                            className="text-red-500 mt-0.5 shrink-0"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>
+                                                            <span className="font-semibold text-dark">
+                                                                {t.contact.fields[field]}
+                                                            </span>
+                                                            <span className="sr-only">
+                                                                {" "}({v.missing})
+                                                            </span>
+                                                            <span className="block text-muted">
+                                                                {messageFor(field)}
+                                                            </span>
+                                                        </span>
+                                                    </button>
+                                                ) : (
+                                                    <div
+                                                        className="
+                                                            flex items-start gap-2
+                                                            px-2 py-1 -mx-2
+                                                            text-sm text-muted
+                                                        "
+                                                    >
+                                                        <FaCheckCircle
+                                                            className="text-green-500 mt-0.5 shrink-0"
+                                                            aria-hidden="true"
+                                                        />
+                                                        <span>
+                                                            {t.contact.fields[field]}
+                                                            <span className="sr-only">
+                                                                {" "}({v.completed})
+                                                            </span>
+                                                        </span>
+                                                    </div>
+                                                )}
+                                            </li>
+                                        );
+                                    })}
+                                </ul>
+                            </>
                         ) : (
                             <p className="text-sm text-muted">
                                 {isSuccess
@@ -231,7 +415,7 @@ function Contact() {
 
                     <button
                         type="button"
-                        onClick={() => setNotice(null)}
+                        onClick={closeNotice}
                         aria-label={t.contact.closeNotice}
                         className="text-muted hover:text-dark transition-colors"
                     >
@@ -304,18 +488,15 @@ function Contact() {
                                 </label>
 
                                 <input
-                                    id="contact-name"
+                                    {...fieldProps("name")}
                                     type="text"
-                                    name="name"
-                                    value={form.name}
-                                    onChange={handleChange}
-                                    placeholder={t.contact.placeholders.name}
                                     maxLength={RULES.name.max}
                                     autoComplete="name"
-                                    aria-required="true"
-                                    aria-invalid={invalid.includes("name")}
-                                    disabled={status === "sending"}
-                                    className={inputClass("name")}
+                                />
+
+                                <FieldError
+                                    id="contact-name-error"
+                                    message={shownError("name")}
                                 />
                             </div>
 
@@ -329,18 +510,15 @@ function Contact() {
                                 </label>
 
                                 <input
-                                    id="contact-email"
+                                    {...fieldProps("email")}
                                     type="email"
-                                    name="email"
-                                    value={form.email}
-                                    onChange={handleChange}
-                                    placeholder={t.contact.placeholders.email}
-                                    maxLength={254}
+                                    maxLength={RULES.email.max}
                                     autoComplete="email"
-                                    aria-required="true"
-                                    aria-invalid={invalid.includes("email")}
-                                    disabled={status === "sending"}
-                                    className={inputClass("email")}
+                                />
+
+                                <FieldError
+                                    id="contact-email-error"
+                                    message={shownError("email")}
                                 />
                             </div>
                         </div>
@@ -355,17 +533,14 @@ function Contact() {
                             </label>
 
                             <input
-                                id="contact-subject"
+                                {...fieldProps("subject")}
                                 type="text"
-                                name="subject"
-                                value={form.subject}
-                                onChange={handleChange}
-                                placeholder={t.contact.placeholders.subject}
                                 maxLength={RULES.subject.max}
-                                aria-required="true"
-                                aria-invalid={invalid.includes("subject")}
-                                disabled={status === "sending"}
-                                className={inputClass("subject")}
+                            />
+
+                            <FieldError
+                                id="contact-subject-error"
+                                message={shownError("subject")}
                             />
                         </div>
 
@@ -379,18 +554,33 @@ function Contact() {
                             </label>
 
                             <textarea
-                                id="contact-message"
-                                name="message"
-                                value={form.message}
-                                onChange={handleChange}
-                                placeholder={t.contact.placeholders.message}
+                                {...fieldProps("message")}
                                 rows={6}
                                 maxLength={RULES.message.max}
-                                aria-required="true"
-                                aria-invalid={invalid.includes("message")}
-                                disabled={status === "sending"}
                                 className={`${inputClass("message")} resize-y`}
                             />
+
+                            <div className="flex items-start justify-between gap-3">
+                                <div className="flex-1">
+                                    <FieldError
+                                        id="contact-message-error"
+                                        message={shownError("message")}
+                                    />
+                                </div>
+
+                                <span
+                                    className={`
+                                        mt-1.5 shrink-0 text-xs tabular-nums
+                                        transition-colors duration-200
+                                        ${messageTooShort
+                                            ? "text-red-500"
+                                            : "text-muted"}
+                                    `}
+                                    aria-hidden="true"
+                                >
+                                    {messageLength}/{RULES.message.max}
+                                </span>
+                            </div>
                         </div>
 
                         {/* Honeypot anti-spam field */}
@@ -411,10 +601,44 @@ function Contact() {
                             />
                         </div>
 
-                        <p className="text-xs text-muted">
-                            <span className="text-red-500">*</span>{" "}
-                            {t.contact.requiredNote}
-                        </p>
+                        {/* Progress pengisian */}
+                        <div>
+                            <div className="flex items-center justify-between gap-3 text-xs text-muted">
+                                <p>
+                                    <span className="text-red-500">*</span>{" "}
+                                    {t.contact.requiredNote}
+                                </p>
+
+                                <p aria-live="polite">
+                                    {v.progress
+                                        .replace("{done}", String(completed))
+                                        .replace(
+                                            "{total}",
+                                            String(FIELD_ORDER.length)
+                                        )}
+                                </p>
+                            </div>
+
+                            <div
+                                className="
+                                    mt-2 h-1 w-full overflow-hidden
+                                    rounded-full
+                                    bg-[var(--panel-border)]
+                                "
+                                role="progressbar"
+                                aria-valuemin={0}
+                                aria-valuemax={100}
+                                aria-valuenow={progress}
+                            >
+                                <div
+                                    className="
+                                        h-full rounded-full bg-accent
+                                        transition-[width] duration-300
+                                    "
+                                    style={{ width: `${progress}%` }}
+                                />
+                            </div>
+                        </div>
 
                         <button
                             type="submit"
