@@ -166,6 +166,17 @@ const translations = {
             error: "Failed to send your message. Please try again.",
             emailRejected:
                 "This email address can't receive mail. Please check it or use a different one.",
+                            emailIssues: {
+                title: "This email can't be used",
+                format:
+                    "The email format isn't valid. Use a format like name@example.com.",
+                disposable:
+                    "“{domain}” is a temporary (disposable) email service, so I can't reply to it. Please use your regular email address.",
+                typo:
+                    "The domain “{domain}” looks like a typo. Did you mean “{suggestion}”?",
+                no_mail:
+                    "The domain “{domain}” doesn't exist or can't receive email. Please check the part after the @ sign.",
+            },
             successTitle: "Success",
             errorTitle: "Failed",
             closeNotice: "Close notification",
@@ -364,6 +375,17 @@ const translations = {
             error: "Pesan gagal dikirim. Silakan coba lagi.",
             emailRejected:
                 "Alamat email ini tidak dapat menerima surat. Periksa kembali atau gunakan email lain.",
+                        emailIssues: {
+                title: "Email ini tidak dapat digunakan",
+                format:
+                    "Format email tidak valid. Gunakan format seperti nama@contoh.com.",
+                disposable:
+                    "“{domain}” adalah layanan email sementara (disposable), sehingga saya tidak bisa membalasnya. Gunakan alamat email aktif Anda.",
+                typo:
+                    "Domain “{domain}” sepertinya salah ketik. Maksud Anda “{suggestion}”?",
+                no_mail:
+                    "Domain “{domain}” tidak ditemukan atau tidak dapat menerima email. Periksa kembali bagian setelah tanda @.",
+            },
             successTitle: "Berhasil",
             errorTitle: "Gagal",
             closeNotice: "Tutup notifikasi",

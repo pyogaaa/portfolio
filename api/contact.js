@@ -22,20 +22,20 @@ const BLOCKED_DOMAINS = new Set([
     "fakeinbox.com",
 ]);
 
-/* Salah ketik yang umum pada domain populer */
-const TYPO_DOMAINS = new Set([
-    "gmial.com",
-    "gmai.com",
-    "gamil.com",
-    "gmail.co",
-    "gmail.con",
-    "gmil.com",
-    "gmaill.com",
-    "yahooo.com",
-    "yaho.com",
-    "hotmial.com",
-    "hotmal.com",
-    "outlok.com",
+/* Salah ketik yang umum pada domain populer -> domain yang benar */
+const TYPO_DOMAINS = new Map([
+    ["gmial.com", "gmail.com"],
+    ["gmai.com", "gmail.com"],
+    ["gamil.com", "gmail.com"],
+    ["gmail.co", "gmail.com"],
+    ["gmail.con", "gmail.com"],
+    ["gmil.com", "gmail.com"],
+    ["gmaill.com", "gmail.com"],
+    ["yahooo.com", "yahoo.com"],
+    ["yaho.com", "yahoo.com"],
+    ["hotmial.com", "hotmail.com"],
+    ["hotmal.com", "hotmail.com"],
+    ["outlok.com", "outlook.com"],
 ]);
 
 function cleanInput(value) {
@@ -96,10 +96,56 @@ async function domainCanReceiveMail(domain) {
     }
 }
 
-function invalidEmailResponse(res) {
+/*
+   Memeriksa email dan mengembalikan alasan yang jelas.
+   { ok: true }
+   { ok: false, reason: "format" | "disposable" | "typo" | "no_mail",
+     domain?, suggestion? }
+*/
+async function checkEmail(rawEmail) {
+    if (typeof rawEmail !== "string") {
+        return { ok: false, reason: "format" };
+    }
+
+    const email = cleanInput(rawEmail);
+
+    if (
+        email.length < 3 ||
+        email.length > 254 ||
+        !EMAIL_REGEX.test(email)
+    ) {
+        return { ok: false, reason: "format" };
+    }
+
+    const domain = email.split("@")[1].toLowerCase();
+
+    if (BLOCKED_DOMAINS.has(domain)) {
+        return { ok: false, reason: "disposable", domain };
+    }
+
+    if (TYPO_DOMAINS.has(domain)) {
+        return {
+            ok: false,
+            reason: "typo",
+            domain,
+            suggestion: TYPO_DOMAINS.get(domain),
+        };
+    }
+
+    if (!(await domainCanReceiveMail(domain))) {
+        return { ok: false, reason: "no_mail", domain };
+    }
+
+    return { ok: true };
+}
+
+function invalidEmailResponse(res, check) {
     return res.status(400).json({
         message: "Invalid email address.",
         code: "invalid_email",
+        reason: check.reason,
+        domain: check.domain,
+        suggestion: check.suggestion,
     });
 }
 
@@ -153,13 +199,27 @@ export default async function handler(req, res) {
     }
 
     try {
+        const body = req.body || {};
+
+        // Mode cek email saja (dipakai form saat kolom email ditinggalkan)
+        if (body.checkEmail === true) {
+            const check = await checkEmail(body.email);
+
+            return res.status(200).json({
+                valid: check.ok,
+                reason: check.reason,
+                domain: check.domain,
+                suggestion: check.suggestion,
+            });
+        }
+
         const {
             name,
             email,
             subject,
             message,
             website,
-        } = req.body || {};
+        } = body;
 
         // Honeypot anti-spam
         if (typeof website !== "string" || website.length > 0) {
@@ -192,19 +252,11 @@ export default async function handler(req, res) {
             });
         }
 
-        // Email: format, lalu domain
-        if (!EMAIL_REGEX.test(safeEmail)) {
-            return invalidEmailResponse(res);
-        }
+        // Email: format, domain sementara, salah ketik, lalu kemampuan menerima surat
+        const emailCheck = await checkEmail(safeEmail);
 
-        const emailDomain = safeEmail.split("@")[1].toLowerCase();
-
-        if (
-            BLOCKED_DOMAINS.has(emailDomain) ||
-            TYPO_DOMAINS.has(emailDomain) ||
-            !(await domainCanReceiveMail(emailDomain))
-        ) {
-            return invalidEmailResponse(res);
+        if (!emailCheck.ok) {
+            return invalidEmailResponse(res, emailCheck);
         }
 
         const gmailUser = process.env.GMAIL_USER;
