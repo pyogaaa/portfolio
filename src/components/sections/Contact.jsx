@@ -3,35 +3,82 @@ import {
     FaPaperPlane,
     FaCheckCircle,
     FaTimesCircle,
+    FaExclamationTriangle,
     FaTimes,
 } from "react-icons/fa";
 import Reveal from "../ui/Reveal";
 import { useSettings } from "../../context/SettingsContext";
 
+/* Harus sama dengan aturan di api/contact.js */
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const RULES = {
+    name: { min: 2, max: 80 },
+    subject: { min: 3, max: 120 },
+    message: { min: 10, max: 5000 },
+};
+
+const FIELD_ORDER = ["name", "email", "subject", "message"];
+
+const NOTICE_DURATION = 3000; // 3 detik
+
+const EMPTY_FORM = {
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+    website: "",
+};
+
+function validate(form) {
+    const errors = [];
+
+    const lengthOk = (value, { min, max }) => {
+        const length = value.trim().length;
+        return length >= min && length <= max;
+    };
+
+    if (!lengthOk(form.name, RULES.name)) errors.push("name");
+
+    if (!EMAIL_REGEX.test(form.email.trim()) || form.email.trim().length > 254) {
+        errors.push("email");
+    }
+
+    if (!lengthOk(form.subject, RULES.subject)) errors.push("subject");
+    if (!lengthOk(form.message, RULES.message)) errors.push("message");
+
+    return errors;
+}
+
+function RequiredMark() {
+    return (
+        <span className="text-red-500 ml-1" aria-hidden="true">
+            *
+        </span>
+    );
+}
+
 function Contact() {
     const { t } = useSettings();
 
-    const [form, setForm] = useState({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-        website: "",
-    });
+    const [form, setForm] = useState(EMPTY_FORM);
 
     // status: "idle" | "sending"
     const [status, setStatus] = useState("idle");
 
-    // notice: null | "success" | "error"
-    // Hanya menyimpan jenisnya, teks diambil dari `t` saat render
+    // notice: null | { type: "success" | "error" | "validation", fields?: string[] }
+    // Hanya menyimpan jenis dan kode field, teks diambil dari `t` saat render
     // sehingga selalu mengikuti bahasa yang aktif.
     const [notice, setNotice] = useState(null);
 
-    // Tutup otomatis setelah 5 detik
+    // Field yang gagal validasi (untuk border merah)
+    const [invalid, setInvalid] = useState([]);
+
+    // Tutup otomatis setelah 3 detik
     useEffect(() => {
         if (!notice) return;
 
-        const timer = setTimeout(() => setNotice(null), 5000);
+        const timer = setTimeout(() => setNotice(null), NOTICE_DURATION);
         return () => clearTimeout(timer);
     }, [notice]);
 
@@ -42,6 +89,9 @@ function Contact() {
             ...prev,
             [name]: value,
         }));
+
+        // Hapus tanda error saat pengguna mulai memperbaiki
+        setInvalid((prev) => prev.filter((field) => field !== name));
     };
 
     const handleSubmit = async (e) => {
@@ -49,6 +99,20 @@ function Contact() {
 
         if (status === "sending") return;
 
+        // Validasi di sisi klien
+        const errors = validate(form);
+
+        if (errors.length > 0) {
+            setInvalid(errors);
+            setNotice({ type: "validation", fields: errors });
+
+            const firstField = FIELD_ORDER.find((f) => errors.includes(f));
+            document.getElementById(`contact-${firstField}`)?.focus();
+
+            return;
+        }
+
+        setInvalid([]);
         setStatus("sending");
         setNotice(null);
 
@@ -67,26 +131,22 @@ function Contact() {
                 throw new Error(result.message || "Request failed");
             }
 
-            setNotice("success");
-
-            setForm({
-                name: "",
-                email: "",
-                subject: "",
-                message: "",
-                website: "",
-            });
-        } catch {
-            setNotice("error");
+            setNotice({ type: "success" });
+            setForm(EMPTY_FORM);
+        } catch (error) {
+            console.error("Contact form error:", error.message);
+            setNotice({ type: "error" });
         } finally {
             setStatus("idle");
         }
     };
 
-    const inputClass = `
+    const inputClass = (field) => `
         w-full
         bg-[var(--panel-bg)]
-        border border-[var(--tooltip-border)]
+        border ${invalid.includes(field)
+            ? "border-red-500"
+            : "border-[var(--tooltip-border)]"}
         rounded-lg
         px-4 py-3
         text-dark
@@ -99,6 +159,11 @@ function Contact() {
         disabled:opacity-60
         disabled:cursor-not-allowed
     `;
+
+    const labelClass = "block text-sm font-semibold mb-2";
+
+    const isSuccess = notice?.type === "success";
+    const isValidation = notice?.type === "validation";
 
     return (
         <section
@@ -130,23 +195,38 @@ function Contact() {
                         text-left
                     "
                 >
-                    {notice === "success" ? (
+                    {isSuccess ? (
                         <FaCheckCircle className="text-green-500 text-xl mt-0.5 shrink-0" />
+                    ) : isValidation ? (
+                        <FaExclamationTriangle className="text-amber-500 text-xl mt-0.5 shrink-0" />
                     ) : (
                         <FaTimesCircle className="text-red-500 text-xl mt-0.5 shrink-0" />
                     )}
 
                     <div className="flex-1">
                         <p className="text-sm font-semibold text-dark">
-                            {notice === "success"
+                            {isSuccess
                                 ? t.contact.successTitle
-                                : t.contact.errorTitle}
+                                : isValidation
+                                    ? t.contact.validation.title
+                                    : t.contact.errorTitle}
                         </p>
-                        <p className="text-sm text-muted">
-                            {notice === "success"
-                                ? t.contact.success
-                                : t.contact.error}
-                        </p>
+
+                        {isValidation ? (
+                            <ul className="mt-1 space-y-0.5 text-sm text-muted list-disc pl-4">
+                                {notice.fields.map((field) => (
+                                    <li key={field}>
+                                        {t.contact.validation[field]}
+                                    </li>
+                                ))}
+                            </ul>
+                        ) : (
+                            <p className="text-sm text-muted">
+                                {isSuccess
+                                    ? t.contact.success
+                                    : t.contact.error}
+                            </p>
+                        )}
                     </div>
 
                     <button
@@ -202,6 +282,7 @@ function Contact() {
                 <Reveal>
                     <form
                         onSubmit={handleSubmit}
+                        noValidate
                         className="
                             relative
                             max-w-2xl mx-auto
@@ -216,9 +297,10 @@ function Contact() {
                             <div>
                                 <label
                                     htmlFor="contact-name"
-                                    className="block text-sm font-semibold mb-2"
+                                    className={labelClass}
                                 >
                                     {t.contact.fields.name}
+                                    <RequiredMark />
                                 </label>
 
                                 <input
@@ -228,20 +310,22 @@ function Contact() {
                                     value={form.name}
                                     onChange={handleChange}
                                     placeholder={t.contact.placeholders.name}
-                                    maxLength={80}
+                                    maxLength={RULES.name.max}
                                     autoComplete="name"
-                                    required
+                                    aria-required="true"
+                                    aria-invalid={invalid.includes("name")}
                                     disabled={status === "sending"}
-                                    className={inputClass}
+                                    className={inputClass("name")}
                                 />
                             </div>
 
                             <div>
                                 <label
                                     htmlFor="contact-email"
-                                    className="block text-sm font-semibold mb-2"
+                                    className={labelClass}
                                 >
                                     {t.contact.fields.email}
+                                    <RequiredMark />
                                 </label>
 
                                 <input
@@ -253,9 +337,10 @@ function Contact() {
                                     placeholder={t.contact.placeholders.email}
                                     maxLength={254}
                                     autoComplete="email"
-                                    required
+                                    aria-required="true"
+                                    aria-invalid={invalid.includes("email")}
                                     disabled={status === "sending"}
-                                    className={inputClass}
+                                    className={inputClass("email")}
                                 />
                             </div>
                         </div>
@@ -263,9 +348,10 @@ function Contact() {
                         <div>
                             <label
                                 htmlFor="contact-subject"
-                                className="block text-sm font-semibold mb-2"
+                                className={labelClass}
                             >
                                 {t.contact.fields.subject}
+                                <RequiredMark />
                             </label>
 
                             <input
@@ -275,19 +361,21 @@ function Contact() {
                                 value={form.subject}
                                 onChange={handleChange}
                                 placeholder={t.contact.placeholders.subject}
-                                maxLength={120}
-                                required
+                                maxLength={RULES.subject.max}
+                                aria-required="true"
+                                aria-invalid={invalid.includes("subject")}
                                 disabled={status === "sending"}
-                                className={inputClass}
+                                className={inputClass("subject")}
                             />
                         </div>
 
                         <div>
                             <label
                                 htmlFor="contact-message"
-                                className="block text-sm font-semibold mb-2"
+                                className={labelClass}
                             >
                                 {t.contact.fields.message}
+                                <RequiredMark />
                             </label>
 
                             <textarea
@@ -297,10 +385,11 @@ function Contact() {
                                 onChange={handleChange}
                                 placeholder={t.contact.placeholders.message}
                                 rows={6}
-                                maxLength={5000}
-                                required
+                                maxLength={RULES.message.max}
+                                aria-required="true"
+                                aria-invalid={invalid.includes("message")}
                                 disabled={status === "sending"}
-                                className={`${inputClass} resize-y`}
+                                className={`${inputClass("message")} resize-y`}
                             />
                         </div>
 
@@ -321,6 +410,11 @@ function Contact() {
                                 autoComplete="off"
                             />
                         </div>
+
+                        <p className="text-xs text-muted">
+                            <span className="text-red-500">*</span>{" "}
+                            {t.contact.requiredNote}
+                        </p>
 
                         <button
                             type="submit"
