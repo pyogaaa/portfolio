@@ -11,7 +11,7 @@ import Reveal from "../ui/Reveal";
 import { useSettings } from "../../context/SettingsContext";
 
 /* Harus sama dengan aturan di api/contact.js */
-const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL_REGEX = /^[^\s@]+@([a-z0-9-]+\.)+[a-z]{2,}$/i;
 
 const RULES = {
     name: { min: 2, max: 80 },
@@ -96,7 +96,7 @@ function Contact() {
     // status: "idle" | "sending"
     const [status, setStatus] = useState("idle");
 
-    // notice: null | { type: "success" | "error" | "validation" }
+    // notice: null | { type: "success" | "error" | "validation" | "invalid_email" }
     // Hanya menyimpan jenisnya, teks diambil dari `t` saat render
     // sehingga selalu mengikuti bahasa yang aktif.
     const [notice, setNotice] = useState(null);
@@ -108,6 +108,9 @@ function Contact() {
 
     // Field yang sedang bergetar (animasi singkat)
     const [shake, setShake] = useState([]);
+
+    // Email ditolak server (disposable, salah ketik, atau domain tidak valid)
+    const [emailRejected, setEmailRejected] = useState(false);
 
     /* ---------- Turunan state ---------- */
 
@@ -127,9 +130,15 @@ function Contact() {
         return text.replace("{count}", String(Math.max(remaining, 0)));
     };
 
-    // Pesan inline: hanya setelah disentuh atau setelah submit
-    const shownError = (field) =>
-        submitted || touched[field] ? messageFor(field) : null;
+    // Pesan inline: hanya setelah disentuh atau setelah submit.
+    // Penolakan dari server selalu tampil sampai email diubah.
+    const shownError = (field) => {
+        if (field === "email" && emailRejected) {
+            return t.contact.emailRejected;
+        }
+
+        return submitted || touched[field] ? messageFor(field) : null;
+    };
 
     const closeNotice = () => {
         setNotice(null);
@@ -166,6 +175,9 @@ function Contact() {
 
     const handleChange = (e) => {
         const { name, value } = e.target;
+
+        // Email diubah: status penolakan server tidak berlaku lagi
+        if (name === "email") setEmailRejected(false);
 
         setForm((prev) => ({
             ...prev,
@@ -204,6 +216,7 @@ function Contact() {
 
         setStatus("sending");
         setNotice(null);
+        setEmailRejected(false);
 
         try {
             const response = await fetch("/api/contact", {
@@ -217,7 +230,12 @@ function Contact() {
             const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
-                throw new Error(result.message || "Request failed");
+                const requestError = new Error(
+                    result.message || "Request failed"
+                );
+                requestError.code = result.code;
+
+                throw requestError;
             }
 
             setNotice({ type: "success" });
@@ -226,7 +244,17 @@ function Contact() {
             setSubmitted(false);
         } catch (error) {
             console.error("Contact form error:", error.message);
-            setNotice({ type: "error" });
+
+            if (error.code === "invalid_email") {
+                setEmailRejected(true);
+                setNotice({ type: "invalid_email" });
+                setShake(["email"]);
+
+                // Tunggu input aktif lagi (status kembali "idle") sebelum fokus
+                setTimeout(() => focusField("email"), 50);
+            } else {
+                setNotice({ type: "error" });
+            }
         } finally {
             setStatus("idle");
         }
@@ -408,7 +436,9 @@ function Contact() {
                             <p className="text-sm text-muted">
                                 {isSuccess
                                     ? t.contact.success
-                                    : t.contact.error}
+                                    : notice.type === "invalid_email"
+                                        ? t.contact.emailRejected
+                                        : t.contact.error}
                             </p>
                         )}
                     </div>

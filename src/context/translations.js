@@ -164,6 +164,8 @@ const translations = {
             sending: "Sending...",
             success: "Your message has been sent successfully!",
             error: "Failed to send your message. Please try again.",
+            emailRejected:
+                "This email address can't receive mail. Please check it or use a different one.",
             successTitle: "Success",
             errorTitle: "Failed",
             closeNotice: "Close notification",
@@ -360,6 +362,8 @@ const translations = {
             sending: "Mengirim...",
             success: "Pesan berhasil dikirim!",
             error: "Pesan gagal dikirim. Silakan coba lagi.",
+            emailRejected:
+                "Alamat email ini tidak dapat menerima surat. Periksa kembali atau gunakan email lain.",
             successTitle: "Berhasil",
             errorTitle: "Gagal",
             closeNotice: "Tutup notifikasi",
