@@ -66,7 +66,7 @@ function Contact() {
                 body: JSON.stringify(form),
             });
 
-            const result = await response.json();
+            const result = await response.json().catch(() => ({}));
 
             if (!response.ok) {
                 throw new Error(result.message || "Request failed");
@@ -276,11 +276,10 @@ function Contact() {
                             <p
                                 role="status"
                                 aria-live="polite"
-                                className={`text-sm font-medium ${
-                                    status === "success"
+                                className={`text-sm font-medium ${status === "success"
                                         ? "text-green-600"
                                         : "text-red-500"
-                                }`}
+                                    }`}
                             >
                                 {feedback}
                             </p>
