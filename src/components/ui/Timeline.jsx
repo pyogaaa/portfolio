@@ -3,7 +3,7 @@ import Reveal from "./Reveal";
 /* ================================
    TIMELINE
    Rel tipis dengan titik, tanpa kartu.
-   Urutan teks: instansi, jabatan, lalu periode.
+   Urutan: periode (sejajar titik), lalu logo + instansi + jabatan.
    - Entri aktif: titik terisi, periode berwarna aksen.
    - Entri lain: titik berlubang, periode abu-abu.
    Semua warna memakai token tema, jadi ikut terang/gelap.
@@ -32,18 +32,18 @@ function Timeline({ items = [], type, label }) {
                                 aria-hidden="true"
                                 className="
                                     absolute left-[4px]
-                                    top-[17px] bottom-[-7px]
+                                    top-[18px] bottom-[-5px]
                                     w-px
                                     bg-[var(--panel-border)]
                                 "
                             />
                         )}
 
-                        {/* Titik */}
+                        {/* Titik: sejajar dengan baris tanggal */}
                         <span
                             aria-hidden="true"
                             className={`
-                                absolute left-0 top-[7px]
+                                absolute left-0 top-[6px]
                                 block w-[9px] h-[9px]
                                 rounded-full
                                 border-2
@@ -56,7 +56,17 @@ function Timeline({ items = [], type, label }) {
                         />
 
                         <Reveal delay={index * 120}>
-                            <div className="flex items-start gap-3.5">
+                            {/* Tanggal: tinggi baris 20px, pusatnya sejajar titik */}
+                            <p
+                                className={`
+                                    text-xs font-medium tracking-wide leading-5
+                                    ${item.active ? "text-accent" : "text-muted"}
+                                `}
+                            >
+                                {item.period}
+                            </p>
+
+                            <div className="mt-3 flex items-start gap-3.5">
                                 <div
                                     className="
                                         shrink-0
@@ -82,16 +92,6 @@ function Timeline({ items = [], type, label }) {
 
                                     <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-muted break-words">
                                         {subtitle}
-                                    </p>
-
-                                    <p
-                                        className={`
-                                            mt-1.5
-                                            text-xs font-medium tracking-wide
-                                            ${item.active ? "text-accent" : "text-muted"}
-                                        `}
-                                    >
-                                        {item.period}
                                     </p>
                                 </div>
                             </div>
