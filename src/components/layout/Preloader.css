@@ -181,17 +181,36 @@
 /* ================================
    CAPTION
 ================================ */
-
 .preloader-caption {
-    margin-top: 18px;
+    display: flex;
+    justify-content: center;
 
-    color: var(--color-muted);
+    margin-top: 26px;
+}
 
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 3px;
+.preloader-logo {
+    display: block;
 
-    text-align: center;
+    width: 56px;
+    height: 56px;
+
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+}
+
+/* Tema gelap (default) memakai logo dark,
+   tema terang memakai logo light. */
+.preloader-logo-light {
+    display: none;
+}
+
+:root[data-theme="light"] .preloader-logo-dark {
+    display: none;
+}
+
+:root[data-theme="light"] .preloader-logo-light {
+    display: block;
 }
 
 /* ================================
@@ -279,6 +298,11 @@
 
     .preloader-track {
         height: 4px;
+    }
+
+    .preloader-logo {
+        width: 48px;
+        height: 48px;
     }
 
     .preloader-glow {
