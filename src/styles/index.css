@@ -23,6 +23,9 @@
     --color-blue-light: var(--p3);
     --color-surface: var(--panel-bg);
     --color-muted: var(--muted);
+    --color-danger: var(--danger);
+    --color-success: var(--success);
+    --color-warning: var(--warning);
 }
 
 /* ================================
@@ -56,7 +59,10 @@
     --accent-hover: #CFEAE0;
     --on-accent: #131B2B;
 
-    
+    /* Status (error, berhasil, peringatan) */
+    --danger: #F87171;
+    --success: #4ADE80;
+    --warning: #FBBF24;
 
     /* Panel */
     --panel-bg: color-mix(in srgb, var(--p1) 54%, var(--p2));
@@ -120,6 +126,11 @@
     --accent: #2F4A63;
     --accent-hover: #5B91A3;
     --on-accent: #FFFFFF;
+
+    /* Status (lebih pekat agar terbaca di latar putih) */
+    --danger: #DC2626;
+    --success: #16A34A;
+    --warning: #B45309;
 
     /* Panel */
     --panel-bg: #FFFFFF;
