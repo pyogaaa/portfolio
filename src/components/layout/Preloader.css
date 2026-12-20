@@ -131,6 +131,8 @@
     font-weight: 700;
     line-height: 1;
     font-variant-numeric: tabular-nums;
+
+    animation: preloaderRise 700ms var(--ease-out) 120ms both;
 }
 
 .preloader-percentage span {
@@ -161,9 +163,14 @@
     border-radius: 20px;
 
     background: var(--progress-track);
+
+    animation: preloaderRise 700ms var(--ease-out) 220ms both;
 }
 
 .preloader-bar {
+    position: relative;
+    overflow: hidden;
+
     width: 100%;
     height: 100%;
 
@@ -178,52 +185,179 @@
     will-change: transform;
 }
 
+/* Kilau yang mengalir ke ujung bar */
+.preloader-bar::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 40%;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        color-mix(in srgb, #fff 55%, transparent) 50%,
+        transparent 100%
+    );
+
+    transform: translate3d(-120%, 0, 0);
+    animation: preloaderShimmer 1.6s ease-in-out infinite;
+}
+
 /* ================================
-   CAPTION
+   LOGO
+   Tersusun per bagian, dikelilingi cincin
+   yang berputar dan cahaya yang berdenyut.
 ================================ */
 
 .preloader-caption {
     display: flex;
     justify-content: center;
 
-    margin-top: 26px;
+    margin-top: 52px;
+}
+
+.preloader-stage {
+    position: relative;
+
+    width: 72px;
+    height: 72px;
+
+    animation: preloaderRise 700ms var(--ease-out) 320ms both;
+}
+
+.preloader-halo {
+    position: absolute;
+    inset: -52px;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    background: radial-gradient(
+        circle,
+        color-mix(in srgb, var(--accent) 38%, transparent) 0%,
+        transparent 68%
+    );
+
+    animation: preloaderPulse 3.2s ease-in-out infinite alternate;
+}
+
+.preloader-ring {
+    position: absolute;
+    inset: -20px;
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    border: 1.5px solid color-mix(in srgb, var(--accent) 22%, transparent);
+    border-top-color: var(--accent-hover);
+
+    animation: preloaderSpin 2.6s linear infinite;
+    will-change: transform;
 }
 
 .preloader-logo {
+    position: relative;
     display: block;
 
-    width: 56px;
-    height: 56px;
+    width: 100%;
+    height: 100%;
 
-    object-fit: contain;
-    pointer-events: none;
-    -webkit-user-drag: none;
+    overflow: visible;
 }
 
-/* Tema gelap (default) memakai logo dark,
-   tema terang memakai logo light. */
-.preloader-logo-light {
-    display: none;
+/* Warna logo sama persis dengan file yp-logo-dark.svg / yp-logo-light.svg.
+   Tema gelap (default) memakai warna terang, tema terang memakai warna gelap. */
+.preloader-stop-a {
+    stop-color: #818CF8;
 }
 
-:root[data-theme="light"] .preloader-logo-dark {
-    display: none;
+.preloader-stop-b {
+    stop-color: #22D3EE;
 }
 
-:root[data-theme="light"] .preloader-logo-light {
-    display: block;
+:root[data-theme="light"] .preloader-stop-a {
+    stop-color: #4F46E5;
+}
+
+:root[data-theme="light"] .preloader-stop-b {
+    stop-color: #06B6D4;
+}
+
+.pl-y {
+    fill: #F1F5F9;
+
+    --fx: -260px;
+    --fy: 0px;
+    --d: 380ms;
+}
+
+:root[data-theme="light"] .pl-y {
+    fill: #141C2C;
+}
+
+.pl-p {
+    --fx: 260px;
+    --fy: 0px;
+    --d: 480ms;
+}
+
+.pl-shard-1 {
+    --fx: 180px;
+    --fy: -180px;
+    --d: 640ms;
+}
+
+.pl-shard-2 {
+    --fx: 180px;
+    --fy: -180px;
+    --d: 740ms;
+}
+
+.pl-dot {
+    --d: 1050ms;
+
+    animation-name: preloaderDot;
+}
+
+.pl-piece {
+    transform-box: fill-box;
+    transform-origin: center;
+
+    animation: preloaderPiece 800ms var(--ease-out) var(--d, 0ms) both;
 }
 
 /* ================================
    EXIT
+   Layar naik seperti tirai, dengan garis cahaya di tepinya.
 ================================ */
 
 .preloader-exit {
-    animation: preloaderFadeOut 650ms var(--ease-out) forwards;
+    animation: preloaderCurtain 650ms var(--ease-in-out) forwards;
+}
+
+.preloader-exit::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    pointer-events: none;
+
+    background: linear-gradient(
+        90deg,
+        transparent 0%,
+        var(--accent-hover) 50%,
+        transparent 100%
+    );
+
+    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .preloader-exit .preloader-content {
-    animation: preloaderContentOut 500ms var(--ease-out) forwards;
+    animation: preloaderContentOut 450ms var(--ease-out) forwards;
 }
 
 /* ================================
@@ -240,15 +374,13 @@
     }
 }
 
-@keyframes preloaderFadeOut {
+@keyframes preloaderCurtain {
     from {
-        opacity: 1;
-        visibility: visible;
+        transform: translate3d(0, 0, 0);
     }
 
     to {
-        opacity: 0;
-        visibility: hidden;
+        transform: translate3d(0, -100%, 0);
     }
 }
 
@@ -271,6 +403,71 @@
 
     to {
         transform: translate(45px, -35px);
+    }
+}
+
+@keyframes preloaderRise {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 14px, 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes preloaderShimmer {
+    to {
+        transform: translate3d(120%, 0, 0);
+    }
+}
+
+@keyframes preloaderSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes preloaderPulse {
+    from {
+        opacity: 0.45;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 0.95;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes preloaderPiece {
+    from {
+        opacity: 0;
+        transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@keyframes preloaderDot {
+    0% {
+        opacity: 0;
+        transform: scale(0);
+    }
+
+    60% {
+        opacity: 1;
+        transform: scale(1.7);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
     }
 }
 
@@ -301,24 +498,44 @@
         height: 4px;
     }
 
-    .preloader-logo {
-        width: 48px;
-        height: 48px;
-    }
-
     .preloader-glow {
         width: 230px;
         height: 230px;
+    }
+
+    .preloader-caption {
+        margin-top: 46px;
+    }
+
+    .preloader-stage {
+        width: 60px;
+        height: 60px;
+    }
+
+    .preloader-halo {
+        inset: -44px;
+    }
+
+    .preloader-ring {
+        inset: -18px;
     }
 }
 
 /* ================================
    REDUCED MOTION
+   Semua elemen langsung tampil, tanpa gerakan.
 ================================ */
 
 @media (prefers-reduced-motion: reduce) {
     .preloader,
-    .preloader-glow {
+    .preloader-glow,
+    .preloader-percentage,
+    .preloader-track,
+    .preloader-stage,
+    .preloader-halo,
+    .preloader-ring,
+    .preloader-bar::after,
+    .pl-piece {
         animation: none;
     }
 

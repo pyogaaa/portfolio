@@ -11,6 +11,63 @@ const FALLBACK_DURATION = 10000;
 
 const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 
+/* Logo YP sebagai SVG inline supaya tiap bagiannya bisa dianimasikan.
+   Warna mengikuti tema lewat CSS (Preloader.css), jadi tema terang
+   dan gelap otomatis memakai warna yang sesuai. */
+function YpMark() {
+    return (
+        <svg
+            className="preloader-logo"
+            viewBox="0 0 1024 1024"
+            role="img"
+            aria-label="YP"
+            focusable="false"
+        >
+            <defs>
+                <linearGradient
+                    id="preloaderGrad"
+                    x1="0"
+                    y1="1"
+                    x2="1"
+                    y2="0"
+                >
+                    <stop offset="0" className="preloader-stop-a" />
+                    <stop offset="1" className="preloader-stop-b" />
+                </linearGradient>
+            </defs>
+
+            <g transform="translate(512 512) scale(0.86) translate(-512 -527)">
+                <path
+                    className="pl-piece pl-y"
+                    d="M93 204H228L448 552L440 568V850L325 760V568Z"
+                />
+                <path
+                    className="pl-piece pl-shard-1"
+                    fill="url(#preloaderGrad)"
+                    d="M540 204H673L601 317H468Z"
+                />
+                <path
+                    className="pl-piece pl-shard-2"
+                    fill="url(#preloaderGrad)"
+                    d="M403 418L446 352H580L469 522Z"
+                />
+                <path
+                    className="pl-piece pl-p"
+                    fill="url(#preloaderGrad)"
+                    d="M625 376V507H712C775 507 816 465 816 412C816 360 775 317 712 317H642L714 204H715C840 204 932 295 932 412C932 530 840 617 715 617H625V760L510 850V552Z"
+                />
+                <circle
+                    className="pl-piece pl-dot"
+                    fill="url(#preloaderGrad)"
+                    cx="905"
+                    cy="790"
+                    r="24"
+                />
+            </g>
+        </svg>
+    );
+}
+
 function Preloader() {
     const [progress, setProgress] = useState(0);
     const [isExiting, setIsExiting] = useState(false);
@@ -136,25 +193,13 @@ function Preloader() {
                         <div ref={barRef} className="preloader-bar" />
                     </div>
 
-                    {/* Logo mengikuti tema: gelap = logo dark, terang = logo light
-                        (pergantiannya diatur di Preloader.css) */}
+                    {/* Logo: tersusun per bagian, dikelilingi cincin dan cahaya */}
                     <div className="preloader-caption">
-                        <img
-                            className="preloader-logo preloader-logo-dark"
-                            src="/images/profile/yp-logo-dark.svg"
-                            alt="YP"
-                            width="70"
-                            height="70"
-                            draggable={false}
-                        />
-                        <img
-                            className="preloader-logo preloader-logo-light"
-                            src="/images/profile/yp-logo-light.svg"
-                            alt="YP"
-                            width="70"
-                            height="70"
-                            draggable={false}
-                        />
+                        <div className="preloader-stage">
+                            <span className="preloader-halo" aria-hidden="true" />
+                            <span className="preloader-ring" aria-hidden="true" />
+                            <YpMark />
+                        </div>
                     </div>
                 </div>
             </div>
