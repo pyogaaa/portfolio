@@ -99,7 +99,7 @@ function Navbar() {
                         />
 
                             <span>
-                                Portfolio<span className="text-accent">.</span>
+                                Portfolio
                             </span>
                         </a>
 
