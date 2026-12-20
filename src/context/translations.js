@@ -104,6 +104,9 @@ const translations = {
             company: "Company",
             client: "Client",
             close: "Close project preview",
+            prev: "Previous project",
+            next: "Next project",
+            hint: "Swipe or tap the card",
             items: [
                 {
                     name: "Chatbot Agent AI",
@@ -313,6 +316,9 @@ const translations = {
             company: "Perusahaan",
             client: "Klien",
             close: "Tutup pratinjau proyek",
+            prev: "Proyek sebelumnya",
+            next: "Proyek berikutnya",
+            hint: "Geser atau ketuk kartu",
             items: [
                 {
                     name: "Chatbot Agent AI",

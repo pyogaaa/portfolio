@@ -4,6 +4,8 @@ import Reveal from "./Reveal";
    TIMELINE
    Rel tipis dengan titik, tanpa kartu.
    Urutan: periode (sejajar titik), lalu logo + instansi + jabatan.
+   Rel, titik, dan teks dianimasikan sebagai satu kesatuan
+   (fade bertahap), supaya tidak terlihat terpisah.
    - Entri aktif: titik terisi, periode berwarna aksen.
    - Entri lain: titik berlubang, periode abu-abu.
    Semua warna memakai token tema, jadi ikut terang/gelap.
@@ -24,75 +26,79 @@ function Timeline({ items = [], type, label }) {
                 return (
                     <li
                         key={`${item.institution ?? "item"}-${index}`}
-                        className={`relative pl-7 ${isLast ? "" : "pb-9"}`}
+                        className="list-none"
                     >
-                        {/* Garis ke entri berikutnya */}
-                        {!isLast && (
-                            <span
-                                aria-hidden="true"
-                                className="
-                                    absolute left-[4px]
-                                    top-[18px] bottom-[-5px]
-                                    w-px
-                                    bg-[var(--panel-border)]
-                                "
-                            />
-                        )}
-
-                        {/* Titik: sejajar dengan baris tanggal */}
-                        <span
-                            aria-hidden="true"
-                            className={`
-                                absolute left-0 top-[6px]
-                                block w-[9px] h-[9px]
-                                rounded-full
-                                border-2
-                                ${
-                                    item.active
-                                        ? "bg-accent border-accent"
-                                        : "bg-transparent border-[var(--panel-border-hover)]"
-                                }
-                            `}
-                        />
-
-                        <Reveal delay={index * 120}>
-                            {/* Tanggal: tinggi baris 20px, pusatnya sejajar titik */}
-                            <p
-                                className={`
-                                    text-xs font-medium tracking-wide leading-5
-                                    ${item.active ? "text-accent" : "text-muted"}
-                                `}
+                        <Reveal variant="fade" delay={index * 120}>
+                            <div
+                                className={`relative pl-7 ${isLast ? "" : "pb-9"}`}
                             >
-                                {item.period}
-                            </p>
-
-                            <div className="mt-3 flex items-start gap-3.5">
-                                <div
-                                    className="
-                                        shrink-0
-                                        w-10 h-10 sm:w-11 sm:h-11
-                                        rounded-lg
-                                        bg-[var(--logo-bg)]
-                                        p-1.5
-                                        flex items-center justify-center
-                                    "
-                                >
-                                    <img
-                                        src={item.logo}
-                                        alt=""
-                                        loading="lazy"
-                                        className="w-full h-full object-contain"
+                                {/* Garis ke entri berikutnya */}
+                                {!isLast && (
+                                    <span
+                                        aria-hidden="true"
+                                        className="
+                                            absolute left-[4px]
+                                            top-[18px] bottom-[-5px]
+                                            w-px
+                                            bg-[var(--panel-border)]
+                                        "
                                     />
-                                </div>
+                                )}
 
-                                <div className="min-w-0 flex-1">
-                                    <h4 className="text-[15px] sm:text-base font-semibold leading-snug text-dark break-words">
-                                        {item.institution}
-                                    </h4>
+                                {/* Titik: sejajar dengan baris tanggal */}
+                                <span
+                                    aria-hidden="true"
+                                    className={`
+                                        absolute left-0 top-[6px]
+                                        block w-[9px] h-[9px]
+                                        rounded-full
+                                        border-2
+                                        ${
+                                            item.active
+                                                ? "bg-accent border-accent"
+                                                : "bg-transparent border-[var(--panel-border-hover)]"
+                                        }
+                                    `}
+                                />
 
-                                    <p className="mt-0.5 text-xs sm:text-sm leading-relaxed text-muted break-words">
-                                        {subtitle}
-                                    </p>
+                                {/* Tanggal: tinggi baris 20px, pusatnya sejajar titik */}
+                                <p
+                                    className={`
+                                        text-xs font-medium tracking-wide leading-5
+                                        ${item.active ? "text-accent" : "text-muted"}
+                                    `}
+                                >
+                                    {item.period}
+                                </p>
+
+                                <div className="mt-3 flex items-start gap-3.5">
+                                    <div
+                                        className="
+                                            shrink-0
+                                            w-11 h-11
+                                            rounded-lg
+                                            bg-[var(--logo-bg)]
+                                            p-1.5
+                                            flex items-center justify-center
+                                        "
+                                    >
+                                        <img
+                                            src={item.logo}
+                                            alt=""
+                                            loading="lazy"
+                                            className="w-full h-full object-contain"
+                                        />
+                                    </div>
+
+                                    <div className="min-w-0 flex-1">
+                                        <h4 className="text-base font-semibold leading-snug text-dark break-words">
+                                            {item.institution}
+                                        </h4>
+
+                                        <p className="mt-0.5 text-sm leading-relaxed text-muted break-words">
+                                            {subtitle}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </Reveal>

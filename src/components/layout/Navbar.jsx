@@ -15,7 +15,7 @@ const NAV_LINKS = [
 ];
 
 function Navbar() {
-    const { t } = useSettings();
+    const { t, theme } = useSettings();
 
     const [isOpen, setIsOpen] = useState(false);
     const [activeSection, setActiveSection] = useState("home");
@@ -79,7 +79,6 @@ function Navbar() {
                     <div className="flex items-center justify-between gap-3">
 
                         {/* Logo */}
-                        {/* Logo */}
                         <a
                             href="#home"
                             className="
@@ -92,10 +91,12 @@ function Navbar() {
                         "
                         >
                             <img
-                                src="images/profile/profile.svg"
-                                alt="Logo"
-                                className="w-7 h-7 sm:w-8 sm:h-8 object-contain"
-                            />
+                            src={`/images/profile/yp-logo-${theme}.svg`}
+                            alt=""
+                            width="32"
+                            height="32"
+                            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+                        />
 
                             <span>
                                 Portfolio<span className="text-accent">.</span>

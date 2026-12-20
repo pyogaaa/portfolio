@@ -1,0 +1,23 @@
+/* Palet & token warna diambil dari index.css website (satu sumber).
+   Baris @import "tailwindcss" di dalamnya tidak dipakai di sini dan diabaikan browser. */
+@import "../../src/styles/index.css";
+
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter','Arial',sans-serif;background:var(--p1);color:var(--text);overflow:hidden;position:relative;min-width:0}
+.bg{position:absolute;inset:0;
+ background:
+  radial-gradient(60% 80% at 88% 0%, color-mix(in srgb,var(--p3) 38%,transparent), transparent 60%),
+  radial-gradient(50% 70% at 0% 100%, color-mix(in srgb,var(--p2) 75%,transparent), transparent 65%),
+  var(--p1);}
+.grid{position:absolute;inset:0;opacity:.55;
+ background-image:linear-gradient(color-mix(in srgb,var(--p3) 10%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--p3) 10%,transparent) 1px,transparent 1px);
+ background-size:48px 48px;
+ -webkit-mask-image:radial-gradient(70% 80% at 70% 40%,#000,transparent 85%);mask-image:radial-gradient(70% 80% at 70% 40%,#000,transparent 85%)}
+.eyebrow{color:var(--p3);font-weight:700;letter-spacing:.32em;font-size:20px}
+h1{font-weight:800;letter-spacing:-.03em;line-height:1}
+.role{color:var(--p4);font-weight:600}
+.muted{color:var(--muted)}
+.accent-line{height:4px;width:72px;border-radius:4px;background:linear-gradient(90deg,var(--p3),var(--p4))}
+.card{position:absolute;border-radius:28px;border:1px solid color-mix(in srgb,var(--p3) 30%,transparent);
+ background:linear-gradient(160deg,color-mix(in srgb,var(--p2) 85%,transparent),color-mix(in srgb,var(--p1) 92%,transparent));box-shadow:0 30px 60px rgba(0,0,0,.35)}
+.chip{display:inline-block;padding:9px 18px;border-radius:999px;border:1px solid color-mix(in srgb,var(--p3) 35%,transparent);color:var(--p4);font-size:19px;font-weight:600;background:color-mix(in srgb,var(--p1) 55%,transparent)}

@@ -24,6 +24,7 @@ const FIELD_ORDER = ["name", "email", "subject", "message"];
 
 const NOTICE_DURATION = 3000; // 3 detik
 const SHAKE_DURATION = 500;
+const REQUEST_TIMEOUT_MS = 15000; // batalkan jika server tidak menjawab
 
 const EMPTY_FORM = {
     name: "",
@@ -60,7 +61,7 @@ function validate(form) {
 
 function RequiredMark() {
     return (
-        <span className="text-red-500 ml-1" aria-hidden="true">
+        <span className="text-danger ml-1" aria-hidden="true">
             *
         </span>
     );
@@ -75,7 +76,7 @@ function FieldError({ id, message }) {
             className="
                 field-error-in
                 mt-1.5 flex items-start gap-1.5
-                text-xs sm:text-sm text-red-500
+                text-xs sm:text-sm text-danger
             "
         >
             <FaExclamationCircle
@@ -218,13 +219,30 @@ function Contact() {
         setNotice(null);
         setEmailRejected(false);
 
+        // Batalkan permintaan jika server tidak menjawab dalam batas waktu
+        const controller = new AbortController();
+        const timeout = setTimeout(
+            () => controller.abort(),
+            REQUEST_TIMEOUT_MS
+        );
+
         try {
             const response = await fetch("/api/contact", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
                 },
-                body: JSON.stringify(form),
+                // Kirim nilai yang sudah dirapikan (spasi tepi dibuang),
+                // sama seperti yang divalidasi di atas.
+                body: JSON.stringify({
+                    ...form,
+                    name: form.name.trim(),
+                    email: form.email.trim(),
+                    subject: form.subject.trim(),
+                    message: form.message.trim(),
+                }),
+                signal: controller.signal,
+                credentials: "omit",
             });
 
             const result = await response.json().catch(() => ({}));
@@ -256,6 +274,7 @@ function Contact() {
                 setNotice({ type: "error" });
             }
         } finally {
+            clearTimeout(timeout);
             setStatus("idle");
         }
     };
@@ -266,7 +285,7 @@ function Contact() {
         w-full
         bg-[var(--panel-bg)]
         border ${shownError(field)
-            ? "border-red-500"
+            ? "border-danger"
             : "border-[var(--tooltip-border)]"}
         ${shake.includes(field) ? "field-shake" : ""}
         rounded-lg
@@ -333,20 +352,28 @@ function Contact() {
                         z-[100]
                         w-[calc(100%-2rem)] max-w-md
                         flex items-start gap-3
-                        panel
+                        panel panel-shadow
                         border border-[var(--tooltip-border)]
                         rounded-xl
                         px-4 py-3.5
-                        shadow-xl
                         text-left
                     "
                 >
                     {isSuccess ? (
-                        <FaCheckCircle className="text-green-500 text-xl mt-0.5 shrink-0" />
+                        <FaCheckCircle
+                            className="text-success text-xl mt-0.5 shrink-0"
+                            aria-hidden="true"
+                        />
                     ) : isValidation ? (
-                        <FaExclamationTriangle className="text-amber-500 text-xl mt-0.5 shrink-0" />
+                        <FaExclamationTriangle
+                            className="text-warning text-xl mt-0.5 shrink-0"
+                            aria-hidden="true"
+                        />
                     ) : (
-                        <FaTimesCircle className="text-red-500 text-xl mt-0.5 shrink-0" />
+                        <FaTimesCircle
+                            className="text-danger text-xl mt-0.5 shrink-0"
+                            aria-hidden="true"
+                        />
                     )}
 
                     <div className="flex-1 min-w-0">
@@ -384,7 +411,7 @@ function Contact() {
                                                             flex items-start gap-2
                                                             rounded-md px-2 py-1.5 -mx-2
                                                             text-sm
-                                                            hover:bg-red-500/10
+                                                            hover:bg-danger/10
                                                             focus-visible:outline-none
                                                             focus-visible:ring-2
                                                             focus-visible:ring-accent
@@ -392,7 +419,7 @@ function Contact() {
                                                         "
                                                     >
                                                         <FaExclamationCircle
-                                                            className="text-red-500 mt-0.5 shrink-0"
+                                                            className="text-danger mt-0.5 shrink-0"
                                                             aria-hidden="true"
                                                         />
                                                         <span>
@@ -416,7 +443,7 @@ function Contact() {
                                                         "
                                                     >
                                                         <FaCheckCircle
-                                                            className="text-green-500 mt-0.5 shrink-0"
+                                                            className="text-success mt-0.5 shrink-0"
                                                             aria-hidden="true"
                                                         />
                                                         <span>
@@ -449,7 +476,7 @@ function Contact() {
                         aria-label={t.contact.closeNotice}
                         className="text-muted hover:text-dark transition-colors"
                     >
-                        <FaTimes />
+                        <FaTimes aria-hidden="true" />
                     </button>
                 </div>
             )}
@@ -603,7 +630,7 @@ function Contact() {
                                         mt-1.5 shrink-0 text-xs tabular-nums
                                         transition-colors duration-200
                                         ${messageTooShort
-                                            ? "text-red-500"
+                                            ? "text-danger"
                                             : "text-muted"}
                                     `}
                                     aria-hidden="true"
@@ -615,7 +642,7 @@ function Contact() {
 
                         {/* Honeypot anti-spam field */}
                         <div
-                            className="absolute w-px h-px overflow-hidden opacity-0"
+                            className="absolute w-px h-px overflow-hidden opacity-0 pointer-events-none"
                             aria-hidden="true"
                         >
                             <label htmlFor="contact-website">Website</label>
@@ -635,7 +662,7 @@ function Contact() {
                         <div>
                             <div className="flex items-center justify-between gap-3 text-xs text-muted">
                                 <p>
-                                    <span className="text-red-500">*</span>{" "}
+                                    <span className="text-danger">*</span>{" "}
                                     {t.contact.requiredNote}
                                 </p>
 
@@ -702,12 +729,13 @@ function Contact() {
                                             border-current border-t-transparent
                                             rounded-full animate-spin
                                         "
+                                        aria-hidden="true"
                                     />
                                     {t.contact.sending}
                                 </>
                             ) : (
                                 <>
-                                    <FaPaperPlane />
+                                    <FaPaperPlane aria-hidden="true" />
                                     {t.contact.button}
                                 </>
                             )}

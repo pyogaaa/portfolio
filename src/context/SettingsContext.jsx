@@ -19,6 +19,12 @@ const LANGUAGES = ["en", "id"];
 const DEFAULT_THEME = "dark";
 const DEFAULT_LANG = "en";
 
+// Ikon tab browser untuk masing-masing tema
+const FAVICONS = {
+    dark: "/images/profile/yp-logo-dark.svg",
+    light: "/images/profile/yp-logo-light.svg",
+};
+
 // Baca pilihan tersimpan dengan aman (localStorage bisa diblokir browser).
 function readStored(key, allowed, fallback) {
     try {
@@ -37,6 +43,23 @@ function store(key, value) {
     }
 }
 
+// Ganti ikon tab sesuai tema. Elemen <link> dibuat ulang karena
+// beberapa browser tidak memperbarui ikon jika hanya href yang diubah.
+function applyFavicon(theme) {
+    const href = FAVICONS[theme] ?? FAVICONS.dark;
+
+    document
+        .querySelectorAll('link[rel~="icon"]')
+        .forEach((link) => link.remove());
+
+    const link = document.createElement("link");
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    link.href = href;
+
+    document.head.appendChild(link);
+}
+
 export function SettingsProvider({ children }) {
     const [theme, setTheme] = useState(() =>
         readStored("theme", THEMES, DEFAULT_THEME)
@@ -48,6 +71,7 @@ export function SettingsProvider({ children }) {
     // Terapkan tema ke <html data-theme="..."> sebelum browser menggambar.
     useLayoutEffect(() => {
         document.documentElement.dataset.theme = theme;
+        applyFavicon(theme);
         store("theme", theme);
     }, [theme]);
 

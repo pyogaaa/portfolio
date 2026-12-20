@@ -2,11 +2,54 @@ import { useEffect, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { FaGithub, FaBuilding, FaBriefcase } from "react-icons/fa";
 import Reveal from "../ui/Reveal";
+import CardStack from "../ui/CardStack";
 import { openDetail, closeDetail } from "../../lib/DetailNavigation";
 import { useSettings } from "../../context/SettingsContext";
 import useModal from "../../hooks/useModal";
 import { projectMeta } from "../../data/projects";
 import { safeExternalUrl } from "../../lib/security";
+
+/* Isi satu kartu proyek (cangkangnya disediakan CardStack).
+   Mobile/tablet: gambar di atas, teks di bawah, ringkas.
+   Desktop (lg): gambar besar di kiri, teks di kanan. */
+function ProjectCardContent({ project, viewLabel }) {
+    return (
+        <>
+            {/* Gambar */}
+            <div className="aspect-video lg:aspect-auto w-full lg:w-[58%] shrink-0 overflow-hidden bg-[var(--inset-bg)]">
+                <img
+                    src={project.thumb ?? project.image}
+                    alt={project.name}
+                    width="1280"
+                    height="720"
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="w-full h-full object-cover object-top"
+                />
+            </div>
+
+            {/* Informasi */}
+            <div className="flex flex-1 flex-col min-h-0 min-w-0 p-4 sm:p-5 lg:p-8">
+                <p className="text-accent text-xs lg:text-sm font-semibold mb-2 lg:mb-3">
+                    {project.category}
+                </p>
+
+                <h3 className="text-lg lg:text-2xl font-bold leading-snug mb-2 lg:mb-4 text-dark">
+                    {project.name}
+                </h3>
+
+                <p className="text-muted text-sm lg:text-base leading-relaxed line-clamp-2 sm:line-clamp-3 lg:line-clamp-6">
+                    {project.description}
+                </p>
+
+                <span className="mt-auto pt-3 text-accent text-sm font-semibold">
+                    {viewLabel} →
+                </span>
+            </div>
+        </>
+    );
+}
 
 function Projects() {
     const { t } = useSettings();
@@ -74,6 +117,7 @@ function Projects() {
             id="projects"
             className="
                 projects-grid-background text-dark
+                overflow-x-clip
                 py-24 sm:py-28
                 sm:pl-8 md:pl-12
             "
@@ -99,75 +143,30 @@ function Projects() {
                     </p>
                 </Reveal>
 
-                {/* Projects Grid */}
-                <div className="
-                    grid grid-cols-1
-                    md:grid-cols-2
-                    xl:grid-cols-3
-                    gap-5 sm:gap-6 lg:gap-8
-                    mt-12
-                ">
-                    {projects.map((project) => (
-                        <div key={project.slug}>
-                            <button
-                                type="button"
-                                onClick={() => handleOpenProject(project)}
-                                aria-label={`${t.projects.viewProject}: ${project.name}`}
-                                className="
-                                    project-card
-                                    panel panel-hover panel-shadow
-                                    group block w-full h-full
-                                    overflow-hidden rounded-xl
-                                    text-left cursor-pointer
-                                    focus-visible:outline-none
-                                    focus-visible:ring-2
-                                    focus-visible:ring-accent
-                                "
-                            >
-                                {/* Project Image */}
-                                <div className="
-                                    aspect-video w-full
-                                    overflow-hidden
-                                    bg-[var(--inset-bg)]
-                                ">
-                                    <img
-                                        src={project.thumb ?? project.image}
-                                        alt={project.name}
-                                        width="1280"
-                                        height="720"
-                                        loading="lazy"
-                                        decoding="async"
-                                        className="
-                                            w-full h-full
-                                            object-cover object-top
-                                            project-card-image
-                                        "
-                                    />
-                                </div>
-
-                                {/* Project Information */}
-                                <div className="p-5 sm:p-6">
-                                    <p className="text-accent text-xs font-semibold mb-3">
-                                        {project.category}
-                                    </p>
-
-                                    <h3 className="text-lg sm:text-xl font-bold mb-3 text-dark">
-                                        {project.name}
-                                    </h3>
-
-                                    <p className="text-muted text-sm leading-relaxed line-clamp-3">
-                                        {project.description}
-                                    </p>
-
-                                    <span className="inline-block mt-5 text-accent text-sm font-semibold">
-                                        {t.projects.viewProject} →
-                                    </span>
-                                </div>
-                            </button>
-                        </div>
-                    ))}
-                </div>
-
+                {/* Tumpukan kartu proyek */}
+                <Reveal delay={100}>
+                    <div className="mt-10 lg:mt-14">
+                        <CardStack
+                            items={projects}
+                            getKey={(project) => project.slug}
+                            onSelect={handleOpenProject}
+                            getLabel={(project) =>
+                                `${t.projects.viewProject}: ${project.name}`
+                            }
+                            dotLabel={(project) => project.name}
+                            ariaLabel={t.projects.heading}
+                            prevLabel={t.projects.prev ?? "Previous project"}
+                            nextLabel={t.projects.next ?? "Next project"}
+                            hint={t.projects.hint ?? "Swipe or tap the card"}
+                            renderCard={(project) => (
+                                <ProjectCardContent
+                                    project={project}
+                                    viewLabel={t.projects.viewProject}
+                                />
+                            )}
+                        />
+                    </div>
+                </Reveal>
 
                 {/* Project Preview Modal */}
                 {selectedProject && (
