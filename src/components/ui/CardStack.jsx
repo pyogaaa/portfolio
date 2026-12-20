@@ -9,12 +9,23 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
      urutan 2 langsung naik, urutan 3 naik bertahap (1 → 2 → 3).
    - Isi kartu dikirim lewat renderCard, jadi komponen ini
      bisa dipakai untuk konten apa pun.
+
+   Catatan performa (mobile):
+   - Posisi geser TIDAK disimpan di state React. Selama menggeser,
+     nilainya ditulis langsung ke CSS variable (--dx, --tilt) pada
+     elemen kartu, jadi tidak ada re-render per pergerakan jari.
+   - Semua transform memakai translate3d + will-change agar dikerjakan
+     GPU di layer sendiri.
+   - Kartu yang disingkirkan terbang keluar dulu (tetap di atas tumpukan)
+     baru kembali ke belakang, jadi tidak ada "loncatan" z-index.
 ================================ */
 const STEP_DELAY = 220; // ms jeda antar langkah saat melompat > 1 kartu
 const SWIPE_DISTANCE = 70; // px geser minimal agar kartu berpindah
 const FLICK_DISTANCE = 30; // px minimal untuk sentakan cepat
 const FLICK_VELOCITY = 0.5; // px per milidetik
 const TAP_TOLERANCE = 6; // px, di bawah ini dianggap ketukan
+const MAX_TILT = 14; // derajat, batas kemiringan saat menggeser
+const LEAVE_MS = 380; // durasi kartu terbang keluar
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 /* Posisi kartu: indeks 0 teratas, berikutnya mengintip di belakang.
@@ -48,32 +59,51 @@ function useMediaQuery(query) {
     return matches;
 }
 
-function cardStyle({ offset, dragX, isDragging, reduced, fan, isWide }) {
+function cardStyle({ offset, reduced, fan, isLeaving }) {
     const duration = reduced ? "0ms" : "400ms";
 
+    // Kartu teratas: posisi diatur lewat CSS variable agar bisa
+    // diubah langsung saat menggeser tanpa re-render.
+    // --dur bernilai 0ms selama jari menyentuh kartu.
     if (offset === 0) {
-        const tilt = reduced ? 0 : dragX / (isWide ? 45 : 22);
-
         return {
-            transform: `translateX(${dragX}px) rotate(${tilt}deg)`,
+            transform:
+                "translate3d(var(--dx, 0px), 0, 0) rotate(var(--tilt, 0deg))",
             transformOrigin: "50% 90%",
-            transition: isDragging
-                ? "none"
-                : `transform ${duration} ${EASE}`,
+            transition: `transform var(--dur, ${duration}) ${EASE}`,
+            willChange: "transform",
             zIndex: 30,
         };
     }
 
+    // Kartu yang baru dilepas: terbang keluar ke kiri, tetap di atas tumpukan
+    if (isLeaving) {
+        return {
+            transform: "translate3d(-120%, 0, 0) rotate(-14deg)",
+            transformOrigin: "50% 90%",
+            transition: `transform ${LEAVE_MS}ms ${EASE}, opacity ${
+                LEAVE_MS - 60
+            }ms ease-out`,
+            willChange: "transform, opacity",
+            zIndex: 31,
+            opacity: 0,
+            pointerEvents: "none",
+        };
+    }
+
     const { x, y, r, s } = fan[Math.min(offset, fan.length - 1)];
+    const visible = offset <= fan.length - 1;
 
     return {
-        transform: `translate(${x}px, ${y}px) rotate(${r}deg) scale(${s})`,
+        transform: `translate3d(${x}px, ${y}px, 0) rotate(${r}deg) scale(${s})`,
         transformOrigin: "50% 90%",
         transition: `transform ${duration} ${EASE}, opacity ${
             reduced ? "0ms" : "300ms"
         }`,
+        // Hanya kartu yang terlihat yang perlu layer GPU
+        willChange: visible ? "transform" : "auto",
         zIndex: 30 - offset,
-        opacity: offset > fan.length - 1 ? 0 : 1,
+        opacity: visible ? 1 : 0,
     };
 }
 
@@ -96,11 +126,19 @@ function CardStack({
     const total = items.length;
 
     const [current, setCurrent] = useState(0);
-    const [dragX, setDragX] = useState(0);
-    const [isDragging, setIsDragging] = useState(false);
+    // Indeks kartu yang sedang terbang keluar (null jika tidak ada)
+    const [leaving, setLeaving] = useState(null);
 
-    const drag = useRef({ startX: 0, startTime: 0, moved: false });
+    const drag = useRef({
+        startX: 0,
+        startTime: 0,
+        dx: 0,
+        moved: false,
+        active: false,
+        el: null,
+    });
     const timers = useRef([]);
+    const leaveTimer = useRef(null);
     const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
     const isWide = useMediaQuery("(min-width: 1024px)");
 
@@ -109,8 +147,14 @@ function CardStack({
         timers.current = [];
     };
 
-    // Bersihkan timer saat komponen dilepas
-    useEffect(() => clearTimers, []);
+    // Bersihkan semua timer saat komponen dilepas
+    useEffect(
+        () => () => {
+            clearTimers();
+            clearTimeout(leaveTimer.current);
+        },
+        []
+    );
 
     if (total === 0) return null;
 
@@ -123,7 +167,20 @@ function CardStack({
         clearTimers();
         setCurrent(((index % total) + total) % total);
     };
-    const goNext = () => goTo(active + 1);
+
+    const goNext = () => {
+        // Kartu teratas terbang keluar dulu sebelum kembali ke belakang
+        if (total > 1 && !reducedMotion) {
+            clearTimeout(leaveTimer.current);
+            setLeaving(active);
+            leaveTimer.current = setTimeout(
+                () => setLeaving(null),
+                LEAVE_MS
+            );
+        }
+
+        goTo(active + 1);
+    };
     const goPrev = () => goTo(active - 1);
 
     // Maju beberapa kartu sekaligus, selangkah demi selangkah
@@ -145,54 +202,86 @@ function CardStack({
 
     /* ---------- Geser ---------- */
 
+    // Kembalikan variable ke kondisi diam. Transisi aktif lagi karena
+    // --dur dihapus, jadi kartu meluncur mulus ke posisi barunya.
+    const releaseDrag = () => {
+        const d = drag.current;
+
+        if (!d.active) return 0;
+
+        d.active = false;
+
+        const el = d.el;
+        el.style.removeProperty("--dur");
+        el.style.setProperty("--dx", "0px");
+        el.style.setProperty("--tilt", "0deg");
+
+        return d.dx;
+    };
+
     const handlePointerDown = (event) => {
         // Batalkan lompatan yang sedang berjalan
         clearTimers();
 
+        const el = event.currentTarget;
+
         drag.current = {
             startX: event.clientX,
             startTime: performance.now(),
+            dx: 0,
             moved: false,
+            active: total > 1,
+            el,
         };
 
         if (total < 2) return;
 
-        setIsDragging(true);
-        event.currentTarget.setPointerCapture(event.pointerId);
+        // Ikuti jari secara langsung, tanpa transisi
+        el.style.setProperty("--dur", "0ms");
+        el.setPointerCapture(event.pointerId);
     };
 
     const handlePointerMove = (event) => {
-        if (!isDragging) return;
+        const d = drag.current;
 
-        const delta = event.clientX - drag.current.startX;
+        if (!d.active) return;
 
-        if (Math.abs(delta) > TAP_TOLERANCE) drag.current.moved = true;
+        const delta = event.clientX - d.startX;
 
-        setDragX(delta);
+        if (Math.abs(delta) > TAP_TOLERANCE) d.moved = true;
+
+        d.dx = delta;
+
+        const tilt = reducedMotion
+            ? 0
+            : Math.max(
+                  -MAX_TILT,
+                  Math.min(MAX_TILT, delta / (isWide ? 45 : 22))
+              );
+
+        // Langsung ke DOM: tidak memicu render ulang React
+        d.el.style.setProperty("--dx", `${delta}px`);
+        d.el.style.setProperty("--tilt", `${tilt}deg`);
     };
 
     const handlePointerUp = () => {
-        if (!isDragging) return;
+        const d = drag.current;
 
-        const elapsed = Math.max(
-            performance.now() - drag.current.startTime,
-            1
-        );
+        if (!d.active) return;
+
+        const elapsed = Math.max(performance.now() - d.startTime, 1);
+        const dx = releaseDrag();
         const flicked =
-            Math.abs(dragX) > FLICK_DISTANCE &&
-            Math.abs(dragX / elapsed) > FLICK_VELOCITY;
+            Math.abs(dx) > FLICK_DISTANCE &&
+            Math.abs(dx / elapsed) > FLICK_VELOCITY;
 
-        setIsDragging(false);
-        setDragX(0);
-
-        if (dragX <= -SWIPE_DISTANCE || (flicked && dragX < 0)) goNext();
-        else if (dragX >= SWIPE_DISTANCE || (flicked && dragX > 0)) goPrev();
+        if (dx <= -SWIPE_DISTANCE || (flicked && dx < 0)) goNext();
+        else if (dx >= SWIPE_DISTANCE || (flicked && dx > 0)) goPrev();
     };
 
     // Dibatalkan browser (misalnya mulai menggulir halaman): jangan berpindah
     const handlePointerCancel = () => {
-        setIsDragging(false);
-        setDragX(0);
+        releaseDrag();
     };
 
     const handleClick = () => {
@@ -239,8 +328,10 @@ function CardStack({
                     {items.map((item, index) => {
                         const offset = (index - active + total) % total;
                         const isTop = offset === 0;
+                        const isLeaving = !isTop && index === leaving;
                         // Kartu yang terlihat mengintip di belakang
-                        const isPeeking = !isTop && offset < fan.length;
+                        const isPeeking =
+                            !isTop && !isLeaving && offset < fan.length;
 
                         return (
                             <div
@@ -259,11 +350,9 @@ function CardStack({
                                 }
                                 style={cardStyle({
                                     offset,
-                                    dragX,
-                                    isDragging,
                                     reduced: reducedMotion,
                                     fan,
-                                    isWide,
+                                    isLeaving,
                                 })}
                                 className={`
                                     group
@@ -272,6 +361,7 @@ function CardStack({
                                     rounded-2xl overflow-hidden
                                     flex flex-col lg:flex-row
                                     select-none touch-pan-y
+                                    [backface-visibility:hidden]
                                     ${
                                         isTop
                                             ? "cursor-grab active:cursor-grabbing"
@@ -283,15 +373,18 @@ function CardStack({
                             >
                                 {renderCard(item, { isTop })}
 
-                                {/* Penggelap kartu di belakang (mengikuti warna tema) */}
-                                {!isTop && (
+                                {/* Penggelap kartu di belakang (mengikuti warna tema).
+                                    Efek hover hanya untuk perangkat dengan mouse,
+                                    agar tidak "menempel" di layar sentuh. */}
+                                {!isTop && !isLeaving && (
                                     <div
                                         aria-hidden="true"
                                         className="
                                             absolute inset-0 z-10
                                             bg-[color-mix(in_srgb,var(--panel-bg)_88%,transparent)]
-                                            transition-colors duration-300
-                                            group-hover:bg-[color-mix(in_srgb,var(--panel-bg)_76%,transparent)]
+                                            [@media(hover:hover)]:transition-colors
+                                            [@media(hover:hover)]:duration-300
+                                            [@media(hover:hover)]:group-hover:bg-[color-mix(in_srgb,var(--panel-bg)_76%,transparent)]
                                         "
                                     />
                                 )}

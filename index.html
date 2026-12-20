@@ -3,9 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#131B2B" />
 
-    <!-- Favicon: otomatis ikut tema browser -->
+    <!-- Warna bar browser di HP. id dipakai theme-init.js untuk menggantinya sesuai tema. -->
+    <meta name="theme-color" id="theme-color" content="#131B2B" />
+
+    <!-- Wajib di sini: tanpa defer/async/module, sebelum main.jsx, dan setelah
+         meta theme-color di atas. Mengatur tema, bahasa, favicon, dan theme-color
+         sebelum halaman digambar. -->
+    <script src="/theme-init.js"></script>
+
+    <!-- Favicon cadangan (dipakai jika JavaScript mati): ikut tema browser.
+         Saat JavaScript aktif, theme-init.js menggantinya sesuai tema situs. -->
     <link rel="icon" type="image/svg+xml" href="/images/profile/yp-logo-light.svg" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/images/profile/yp-logo-dark.svg" media="(prefers-color-scheme: dark)" />
 
