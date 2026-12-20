@@ -77,8 +77,9 @@ function Preloader() {
 
             // Bar digerakkan langsung lewat transform (tanpa render ulang).
             if (barRef.current) {
-                barRef.current.style.transform = `translate3d(${value - 100
-                    }%, 0, 0)`;
+                barRef.current.style.transform = `translate3d(${
+                    value - 100
+                }%, 0, 0)`;
             }
 
             // Angka hanya memicu render saat bilangan bulatnya berubah.
@@ -118,23 +119,44 @@ function Preloader() {
             <div className="preloader-glow preloader-glow-two" />
 
             {/* Main Content */}
-            <div className="preloader-caption">
-                <img
-                    className="preloader-logo preloader-logo-dark"
-                    src="/images/profile/yp-logo-dark.svg"
-                    alt="YP"
-                    width="56"
-                    height="56"
-                    draggable={false}
-                />
-                <img
-                    className="preloader-logo preloader-logo-light"
-                    src="/images/profile/yp-logo-light.svg"
-                    alt="YP"
-                    width="56"
-                    height="56"
-                    draggable={false}
-                />
+            <div className="preloader-content">
+                <div className="preloader-loading">
+                    <div className="preloader-percentage">
+                        <span>{progress}</span>
+                        <span className="preloader-percent-symbol">%</span>
+                    </div>
+
+                    <div
+                        className="preloader-track"
+                        role="progressbar"
+                        aria-valuenow={progress}
+                        aria-valuemin={0}
+                        aria-valuemax={100}
+                    >
+                        <div ref={barRef} className="preloader-bar" />
+                    </div>
+
+                    {/* Logo mengikuti tema: gelap = logo dark, terang = logo light
+                        (pergantiannya diatur di Preloader.css) */}
+                    <div className="preloader-caption">
+                        <img
+                            className="preloader-logo preloader-logo-dark"
+                            src="/images/profile/yp-logo-dark.svg"
+                            alt="YP"
+                            width="70"
+                            height="70"
+                            draggable={false}
+                        />
+                        <img
+                            className="preloader-logo preloader-logo-light"
+                            src="/images/profile/yp-logo-light.svg"
+                            alt="YP"
+                            width="70"
+                            height="70"
+                            draggable={false}
+                        />
+                    </div>
+                </div>
             </div>
         </div>
     );
