@@ -166,7 +166,7 @@ function Hero() {
                     max-w-6xl mx-auto
                     px-5 sm:px-8
                     pl-8 md:pl-12
-                    pt-24 sm:pt-32 md:pt-24
+                    pt-24 sm:pt-32 md:pt-32
                     pb-6
                     grid grid-cols-1
                     md:grid-cols-[1.05fr_0.95fr]
@@ -267,8 +267,8 @@ function Hero() {
                             w-48 h-60
                             sm:w-72 sm:h-96
                             md:w-auto md:aspect-[360/470]
-                            md:h-[clamp(300px,calc(100svh-320px),400px)]
-                            lg:h-[clamp(300px,calc(100svh-320px),470px)]
+                            md:h-[clamp(300px,calc(100svh-340px),400px)]
+                            lg:h-[clamp(300px,calc(100svh-340px),470px)]
                         ">
                             <div className="
                                 absolute inset-4
@@ -299,7 +299,7 @@ function Hero() {
             </div>
 
             {/* Supporting Tools */}
-            <div className="tools-marquee relative w-full mt-auto mb-6 sm:mb-10">
+            <div className="tools-marquee relative w-full -mt-4 mb-6 sm:mb-8">
                 <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
                     {[0, 1].map((copy) => (
                         <div
