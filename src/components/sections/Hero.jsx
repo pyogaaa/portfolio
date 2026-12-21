@@ -299,7 +299,7 @@ function Hero() {
             </div>
 
             {/* Supporting Tools */}
-            <div className="tools-marquee relative w-full mt-auto pb-6">
+            <div className="tools-marquee relative w-full mt-auto mb-6 sm:mb-10">
                 <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
                     {[0, 1].map((copy) => (
                         <div
