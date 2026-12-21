@@ -78,7 +78,6 @@ function Navbar() {
                 <div className="relative z-10">
                     <div className="flex items-center justify-between gap-3">
 
-                        {/* Logo */}
                         <a
                             href="#home"
                             className="
@@ -91,12 +90,15 @@ function Navbar() {
                         "
                         >
                             <img
-                            src={`/images/profile/yp-logo-${theme}.svg`}
-                            alt=""
-                            width="32"
-                            height="32"
-                            className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
-                        />
+                                src={`/images/profile/yp-logo-${theme}.svg`}
+                                alt=""
+                                width="32"
+                                height="32"
+                                className="w-8 h-8 sm:w-9 sm:h-9 object-contain"
+                            />
+
+                            {/* Tampil di mobile; di desktop hanya logo (tetap terbaca screen reader) */}
+                            <span className="md:sr-only">Portfolio</span>
                         </a>
 
                         {/* Desktop Navigation */}
