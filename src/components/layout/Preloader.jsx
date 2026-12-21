@@ -178,10 +178,6 @@ function Preloader() {
             {/* Main Content */}
             <div className="preloader-content">
                 <div className="preloader-loading">
-                    <div className="preloader-percentage">
-                        <span>{progress}</span>
-                        <span className="preloader-percent-symbol">%</span>
-                    </div>
 
                     <div
                         className="preloader-track"

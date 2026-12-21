@@ -486,14 +486,6 @@
         letter-spacing: 4px;
     }
 
-    .preloader-percentage {
-        font-size: 46px;
-    }
-
-    .preloader-percent-symbol {
-        font-size: 17px;
-    }
-
     .preloader-track {
         height: 4px;
     }
@@ -529,7 +521,6 @@
 @media (prefers-reduced-motion: reduce) {
     .preloader,
     .preloader-glow,
-    .preloader-percentage,
     .preloader-track,
     .preloader-stage,
     .preloader-halo,
