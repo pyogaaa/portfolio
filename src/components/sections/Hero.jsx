@@ -1,4 +1,3 @@
-
 import {
     FaArrowRight,
     FaExternalLinkAlt,
@@ -154,10 +153,9 @@ function Hero() {
         <section
             id="home"
             className="
-                hero-gradient relative min-h-screen
+                hero-gradient relative min-h-svh
                 flex flex-col overflow-x-clip
                 text-dark
-                py-24 sm:py-28
                 sm:pl-8 md:pl-12
             "
         >
@@ -168,12 +166,12 @@ function Hero() {
                     max-w-6xl mx-auto
                     px-5 sm:px-8
                     pl-8 md:pl-12
-                    pt-28 sm:pt-32 md:pt-28
-                    pb-12 md:pb-10
+                    pt-24 sm:pt-32 md:pt-24
+                    pb-6
                     grid grid-cols-1
                     md:grid-cols-[1.05fr_0.95fr]
                     items-center
-                    gap-12 md:gap-8 lg:gap-14
+                    gap-8 md:gap-8 lg:gap-14
                 "
             >
                 {/* Text Content */}
@@ -261,12 +259,16 @@ function Hero() {
                         w-full flex justify-center
                         md:justify-end items-center
                     ">
+                        {/* Tinggi mengikuti tinggi layar agar ikon tools di bawah
+                            tetap terlihat penuh saat pertama dibuka. */}
                         <div className="
                             hero-float
                             relative
-                            w-64 h-80
+                            w-48 h-60
                             sm:w-72 sm:h-96
-                            lg:w-[360px] lg:h-[470px]
+                            md:w-auto md:aspect-[360/470]
+                            md:h-[clamp(300px,calc(100svh-320px),400px)]
+                            lg:h-[clamp(300px,calc(100svh-320px),470px)]
                         ">
                             <div className="
                                 absolute inset-4
@@ -297,12 +299,7 @@ function Hero() {
             </div>
 
             {/* Supporting Tools */}
-            {/* Supporting Tools */}
-            <div className="
-    tools-marquee
-    relative w-full mt-auto
-    pb-10 sm:pb-10 -translate-y-4
-">
+            <div className="tools-marquee relative w-full mt-auto pb-6">
                 <div className={`tools-track ${activeTool ? "is-paused" : ""}`}>
                     {[0, 1].map((copy) => (
                         <div
