@@ -11,13 +11,13 @@ function Footer() {
             relative z-10
             text-dark
             border-t border-[var(--panel-border)]
+            px-3 sm:px-6
             py-7 sm:py-8
         ">
             <div className="
                 max-w-6xl
                 mx-auto
-                px-6
-                sm:pl-8 md:pl-20
+                px-4 sm:px-5
                 flex flex-col
                 md:flex-row
                 items-center
