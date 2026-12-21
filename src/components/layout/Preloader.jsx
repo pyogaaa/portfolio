@@ -4,12 +4,8 @@ import "./Preloader.css";
 
 // Lama minimum preloader tampil (ms). Ubah di sini jika ingin lebih singkat.
 const MIN_DURATION = 3500;
-// Durasi animasi dari posisi terakhir sampai 100% (ms).
-const FINISH_DURATION = 600;
 // Jika halaman tak kunjung selesai dimuat, paksa lanjut (ms).
 const FALLBACK_DURATION = 10000;
-
-const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
 
 /* Logo YP sebagai SVG inline supaya tiap bagiannya bisa dianimasikan.
    Warna mengikuti tema lewat CSS (Preloader.css), jadi tema terang
@@ -67,88 +63,44 @@ function YpMark() {
         </svg>
     );
 }
-
 function Preloader() {
-    const [progress, setProgress] = useState(0);
     const [isExiting, setIsExiting] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
 
-    const barRef = useRef(null);
-
     useEffect(() => {
-        const startTime = performance.now();
-
         let loaded = document.readyState === "complete";
-        let finishStart = null;
-        let finishFrom = 0;
-        let frame = 0;
+        let minElapsed = false;
+        let done = false;
         let hideTimeout;
+
+        const check = () => {
+            if (done || !loaded || !minElapsed) return;
+
+            done = true;
+            setIsExiting(true);
+            setMotionReady();
+
+            hideTimeout = setTimeout(() => setIsVisible(false), 700);
+        };
 
         const handleLoad = () => {
             loaded = true;
+            check();
         };
 
         if (!loaded) {
             window.addEventListener("load", handleLoad, { once: true });
         }
 
+        const minTimeout = setTimeout(() => {
+            minElapsed = true;
+            check();
+        }, MIN_DURATION);
+
         const fallbackTimeout = setTimeout(handleLoad, FALLBACK_DURATION);
 
-        const tick = (now) => {
-            const elapsed = now - startTime;
-            let value;
-
-            if (finishStart === null) {
-                // Naik halus mengikuti waktu, berhenti di 95%.
-                value =
-                    95 * easeOutCubic(Math.min(elapsed / MIN_DURATION, 1));
-
-                if (loaded && elapsed >= MIN_DURATION) {
-                    finishStart = now;
-                    finishFrom = value;
-                }
-            }
-
-            if (finishStart !== null) {
-                const k = Math.min((now - finishStart) / FINISH_DURATION, 1);
-
-                value = finishFrom + (100 - finishFrom) * easeOutCubic(k);
-
-                if (k >= 1) {
-                    if (barRef.current) {
-                        barRef.current.style.transform = "translate3d(0, 0, 0)";
-                    }
-
-                    setProgress(100);
-                    setIsExiting(true);
-                    setMotionReady();
-
-                    hideTimeout = setTimeout(
-                        () => setIsVisible(false),
-                        700
-                    );
-
-                    return;
-                }
-            }
-
-            // Bar digerakkan langsung lewat transform (tanpa render ulang).
-            if (barRef.current) {
-                barRef.current.style.transform = `translate3d(${
-                    value - 100
-                }%, 0, 0)`;
-            }
-
-            // Angka hanya memicu render saat bilangan bulatnya berubah.
-            setProgress(Math.round(value));
-
-            frame = requestAnimationFrame(tick);
-        };
-
-        frame = requestAnimationFrame(tick);
-
         return () => {
-            cancelAnimationFrame(frame);
+            clearTimeout(minTimeout);
             clearTimeout(fallbackTimeout);
             clearTimeout(hideTimeout);
             window.removeEventListener("load", handleLoad);
@@ -170,33 +122,21 @@ function Preloader() {
     if (!isVisible) return null;
 
     return (
-        <div className={`preloader ${isExiting ? "preloader-exit" : ""}`}>
+        <div
+            className={`preloader ${isExiting ? "preloader-exit" : ""}`}
+            role="status"
+            aria-label="Loading"
+        >
             {/* Ambient Background */}
             <div className="preloader-glow preloader-glow-one" />
             <div className="preloader-glow preloader-glow-two" />
 
-            {/* Main Content */}
+            {/* Logo: tersusun per bagian, dikelilingi cincin dan cahaya */}
             <div className="preloader-content">
-                <div className="preloader-loading">
-
-                    <div
-                        className="preloader-track"
-                        role="progressbar"
-                        aria-valuenow={progress}
-                        aria-valuemin={0}
-                        aria-valuemax={100}
-                    >
-                        <div ref={barRef} className="preloader-bar" />
-                    </div>
-
-                    {/* Logo: tersusun per bagian, dikelilingi cincin dan cahaya */}
-                    <div className="preloader-caption">
-                        <div className="preloader-stage">
-                            <span className="preloader-halo" aria-hidden="true" />
-                            <span className="preloader-ring" aria-hidden="true" />
-                            <YpMark />
-                        </div>
-                    </div>
+                <div className="preloader-stage">
+                    <span className="preloader-halo" aria-hidden="true" />
+                    <span className="preloader-ring" aria-hidden="true" />
+                    <YpMark />
                 </div>
             </div>
         </div>
