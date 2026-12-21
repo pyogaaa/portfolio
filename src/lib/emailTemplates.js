@@ -152,19 +152,31 @@ function shell({ lang, preheader, eyebrow, heading, body, footer }) {
     .t-link { color: #9CCBDB !important; }
   }
 </style>
+<style>
+  /* Outlook.com dan aplikasi Outlook memberi atribut data-ogsc (teks) dan
+     data-ogsb (latar) pada elemen saat mode gelap. */
+  [data-ogsb] .bg-page { background-color: #0E141F !important; }
+  [data-ogsb] .bg-card { background-color: #1A2434 !important; }
+  [data-ogsb] .bg-quote { background-color: #131B2B !important; }
+  [data-ogsc] .t-main { color: #F5F7FA !important; }
+  [data-ogsc] .t-muted { color: #A9B3C0 !important; }
+  [data-ogsc] .t-link { color: #9CCBDB !important; }
+  [data-ogsb] .btn-link { background-color: #5B91A3 !important; }
+  [data-ogsc] .btn-link { color: #131B2B !important; }
+</style>
 </head>
 <body class="bg-page" style="margin:0;padding:0;background-color:${COLOR.page};">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;">
   ${escapeHtml(preheader)}&#8199;&#847;&#8199;&#847;&#8199;&#847;
 </div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-page" style="background-color:${COLOR.page};">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" class="bg-page" bgcolor="${COLOR.page}" style="background-color:${COLOR.page};">
   <tr>
     <td align="center" style="padding:32px 12px;">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="container" style="width:600px;max-width:600px;">
 
         <!-- Header -->
         <tr>
-          <td class="px" style="background-color:${COLOR.navy};border-radius:16px 16px 0 0;padding:28px 36px;">
+          <td class="px" bgcolor="${COLOR.navy}" style="background-color:${COLOR.navy};background-image:linear-gradient(${COLOR.navy},${COLOR.navy});border-radius:16px 16px 0 0;padding:28px 36px;">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
               <tr>
                 <td style="font-family:${FONT};font-size:18px;font-weight:700;letter-spacing:-0.2px;color:#FFFFFF;">
@@ -177,11 +189,11 @@ function shell({ lang, preheader, eyebrow, heading, body, footer }) {
             </table>
           </td>
         </tr>
-        <tr><td style="height:4px;line-height:4px;font-size:4px;background-color:${COLOR.blueGray};">&nbsp;</td></tr>
+        <tr><td bgcolor="${COLOR.blueGray}" style="height:4px;line-height:4px;font-size:4px;background-color:${COLOR.blueGray};background-image:linear-gradient(${COLOR.blueGray},${COLOR.blueGray});">&nbsp;</td></tr>
 
         <!-- Body -->
         <tr>
-          <td class="px bg-card" style="background-color:${COLOR.card};padding:36px 36px 32px;font-family:${FONT};color:${COLOR.text};">
+          <td class="px bg-card" bgcolor="${COLOR.card}" style="background-color:${COLOR.card};padding:36px 36px 32px;font-family:${FONT};color:${COLOR.text};">
             <h1 class="t-main" style="margin:0 0 20px;font-family:${FONT};font-size:24px;line-height:1.3;font-weight:700;letter-spacing:-0.3px;color:${COLOR.text};">
               ${escapeHtml(heading)}
             </h1>
@@ -191,7 +203,7 @@ function shell({ lang, preheader, eyebrow, heading, body, footer }) {
 
         <!-- Footer -->
         <tr>
-          <td class="px bg-card line" style="background-color:${COLOR.card};border-top:1px solid ${COLOR.line};border-radius:0 0 16px 16px;padding:20px 36px 24px;font-family:${FONT};font-size:12px;line-height:1.6;color:${COLOR.muted};">
+          <td class="px bg-card line" bgcolor="${COLOR.card}" style="background-color:${COLOR.card};border-top:1px solid ${COLOR.line};border-radius:0 0 16px 16px;padding:20px 36px 24px;font-family:${FONT};font-size:12px;line-height:1.6;color:${COLOR.muted};">
             <span class="t-muted" style="color:${COLOR.muted};">${escapeHtml(footer)}</span>
           </td>
         </tr>
@@ -206,7 +218,7 @@ function shell({ lang, preheader, eyebrow, heading, body, footer }) {
 
 function detailRow(label, valueHtml, isLast = false) {
     return `<tr>
-  <td class="stack stack-label t-muted" valign="top" width="110" style="padding:13px 12px 10px 0;${isLast ? "" : `border-bottom:1px solid ${COLOR.line};`}font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:${COLOR.muted};">${escapeHtml(label)}</td>
+  <td class="stack stack-label t-muted line" valign="top" width="110" style="padding:13px 12px 10px 0;${isLast ? "" : `border-bottom:1px solid ${COLOR.line};`}font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:${COLOR.muted};">${escapeHtml(label)}</td>
   <td class="stack t-main line" valign="top" style="padding:10px 0;${isLast ? "" : `border-bottom:1px solid ${COLOR.line};`}font-family:${FONT};font-size:15px;line-height:1.5;color:${COLOR.text};">${valueHtml}</td>
 </tr>`;
 }
@@ -215,7 +227,7 @@ function quoteBlock(label, message) {
     return `<p class="t-muted" style="margin:28px 0 10px;font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;color:${COLOR.muted};">${escapeHtml(label)}</p>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
   <tr>
-    <td class="bg-quote t-main" style="background-color:${COLOR.quoteBg};border-left:4px solid ${COLOR.blueGray};border-radius:0 10px 10px 0;padding:18px 20px;font-family:${FONT};font-size:15px;line-height:1.7;color:${COLOR.text};word-break:break-word;">
+    <td class="bg-quote t-main" bgcolor="${COLOR.quoteBg}" style="background-color:${COLOR.quoteBg};border-left:4px solid ${COLOR.blueGray};border-radius:0 10px 10px 0;padding:18px 20px;font-family:${FONT};font-size:15px;line-height:1.7;color:${COLOR.text};word-break:break-word;">
       ${messageToHtml(message)}
     </td>
   </tr>
