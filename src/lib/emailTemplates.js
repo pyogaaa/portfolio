@@ -37,6 +37,8 @@ const COLOR = {
 const FONT =
     "'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif";
 
+const LOGO_URL = "https://yp-folio.vercel.app/images/profile/yp-logo-dark.svg";
+
 const COPY = {
     id: {
         ownerPreheader: (name) => `Pesan baru dari ${name} lewat portfolio`,
@@ -175,22 +177,70 @@ function shell({ lang, preheader, eyebrow, heading, body, footer }) {
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" class="container" style="width:600px;max-width:600px;">
 
         <!-- Header -->
-        <tr>
-          <td class="px" bgcolor="${COLOR.navy}" style="background-color:${COLOR.navy};background-image:linear-gradient(${COLOR.navy},${COLOR.navy});border-radius:16px 16px 0 0;padding:28px 36px;">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td style="font-family:${FONT};font-size:18px;font-weight:700;letter-spacing:-0.2px;color:#FFFFFF;">
-                  Yoga Pratama<span style="color:${COLOR.blueGray};">.</span>
-                </td>
-                <td align="right" style="font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:${COLOR.mint};">
-                  ${escapeHtml(eyebrow)}
-                </td>
-              </tr>
-            </table>
-          </td>
-        </tr>
-        <tr><td bgcolor="${COLOR.blueGray}" style="height:4px;line-height:4px;font-size:4px;background-color:${COLOR.blueGray};background-image:linear-gradient(${COLOR.blueGray},${COLOR.blueGray});">&nbsp;</td></tr>
+<tr>
+  <td
+    class="px"
+    bgcolor="${COLOR.navy}"
+    style="background-color:${COLOR.navy};background-image:linear-gradient(${COLOR.navy},${COLOR.navy});border-radius:16px 16px 0 0;padding:28px 36px;"
+  >
+    <table
+      role="presentation"
+      width="100%"
+      cellpadding="0"
+      cellspacing="0"
+      border="0"
+    >
+      <tr>
+        <!-- Logo dan nama portfolio -->
+        <td valign="middle">
+          <table
+            role="presentation"
+            cellpadding="0"
+            cellspacing="0"
+            border="0"
+          >
+            <tr>
+              <td valign="middle" style="padding-right:12px;">
+                <img
+                  src="${LOGO_URL}"
+                  width="38"
+                  height="38"
+                  alt="YP"
+                  style="display:block;width:38px;height:38px;object-fit:contain;border:0;outline:none;text-decoration:none;"
+                >
+              </td>
 
+              <td
+                valign="middle"
+                style="font-family:${FONT};font-size:18px;font-weight:700;letter-spacing:-0.2px;color:#FFFFFF;"
+              >
+                Yoga Pratama<span style="color:${COLOR.blueGray};">.</span>
+              </td>
+            </tr>
+          </table>
+        </td>
+
+        <!-- Label email -->
+        <td
+          align="right"
+          valign="middle"
+          style="font-family:${FONT};font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:${COLOR.mint};"
+        >
+          ${escapeHtml(eyebrow)}
+        </td>
+      </tr>
+    </table>
+  </td>
+</tr>
+
+<tr>
+  <td
+    bgcolor="${COLOR.blueGray}"
+    style="height:4px;line-height:4px;font-size:4px;background-color:${COLOR.blueGray};background-image:linear-gradient(${COLOR.blueGray},${COLOR.blueGray});"
+  >
+    &nbsp;
+  </td>
+</tr>
         <!-- Body -->
         <tr>
           <td class="px bg-card" bgcolor="${COLOR.card}" style="background-color:${COLOR.card};padding:36px 36px 32px;font-family:${FONT};color:${COLOR.text};">
