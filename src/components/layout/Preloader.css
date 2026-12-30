@@ -1,8 +1,6 @@
+
 /* ================================
    PRELOADER
-   Warna mengikuti tema (gelap / terang) lewat
-   variabel di index.css, jadi tidak ada warna
-   yang ditulis langsung di sini.
 ================================ */
 
 .preloader {
@@ -17,6 +15,7 @@
     overflow: hidden;
 
     background-color: var(--bg-base);
+
     background-image: radial-gradient(
         ellipse at 50% 45%,
         var(--g-glow) 0%,
@@ -24,13 +23,12 @@
         var(--bg-base) 100%
     );
 
-    /* Teks murni: tanpa seleksi dan highlight tap */
-    -webkit-user-select: none;
     user-select: none;
-    -webkit-touch-callout: none;
+    -webkit-user-select: none;
     -webkit-tap-highlight-color: transparent;
 
     opacity: 1;
+
     animation: preloaderFadeIn 400ms ease forwards;
 }
 
@@ -40,7 +38,7 @@
 }
 
 /* ================================
-   AMBIENT GLOW
+   AMBIENT BACKGROUND
 ================================ */
 
 .preloader-glow {
@@ -50,6 +48,7 @@
     height: 320px;
 
     border-radius: 50%;
+
     pointer-events: none;
     opacity: 0.3;
 }
@@ -58,7 +57,11 @@
     top: 15%;
     left: 15%;
 
-    background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+    background: radial-gradient(
+        circle,
+        var(--accent) 0%,
+        transparent 70%
+    );
 
     animation: preloaderFloat 6s ease-in-out infinite alternate;
 }
@@ -67,13 +70,17 @@
     right: 10%;
     bottom: 10%;
 
-    background: radial-gradient(circle, var(--accent-hover) 0%, transparent 70%);
+    background: radial-gradient(
+        circle,
+        var(--accent-hover) 0%,
+        transparent 70%
+    );
 
     animation: preloaderFloat 7s ease-in-out infinite alternate-reverse;
 }
 
 /* ================================
-   CONTENT
+   MAIN CONTENT
 ================================ */
 
 .preloader-content {
@@ -84,181 +91,27 @@
     flex-direction: column;
     align-items: center;
 
-    width: min(380px, 80%);
-}
-
-/* ================================
-   BRAND
-================================ */
-
-.preloader-brand {
-    margin-bottom: 55px;
-
-    color: var(--color-dark);
-
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 5px;
-
-    opacity: 0.85;
-}
-
-.preloader-brand span {
-    color: var(--accent);
-}
-
-/* ================================
-   LOADING
-================================ */
-
-.preloader-loading {
-    width: 100%;
-}
-
-.preloader-percentage {
-    display: flex;
-    align-items: baseline;
-    justify-content: center;
-
-    margin-bottom: 18px;
-
-    color: var(--color-dark);
-    background: none;
-    border: none;
-    box-shadow: none;
-
-    font-size: 52px;
-    font-weight: 700;
-    line-height: 1;
-    font-variant-numeric: tabular-nums;
-
-    animation: preloaderRise 700ms var(--ease-out) 120ms both;
-}
-
-.preloader-percentage span {
-    background: none;
-    border: none;
-    box-shadow: none;
-}
-
-.preloader-percent-symbol {
-    margin-left: 3px;
-
-    color: var(--accent);
-
-    font-size: 19px;
-    font-weight: 600;
-}
-
-/* ================================
-   PROGRESS BAR
-================================ */
-
-.preloader-track {
-    width: 100%;
-    height: 5px;
-
-    overflow: hidden;
-
-    border-radius: 20px;
-
-    background: var(--progress-track);
-
-    animation: preloaderRise 700ms var(--ease-out) 220ms both;
-}
-
-.preloader-bar {
-    position: relative;
-    overflow: hidden;
-
-    width: 100%;
-    height: 100%;
-
-    border-radius: inherit;
-
-    background: linear-gradient(90deg, var(--p2), var(--accent), var(--accent-hover));
-
-    box-shadow: 0 0 15px color-mix(in srgb, var(--accent) 50%, transparent);
-
-    /* Digerakkan lewat transform dari JS */
-    transform: translate3d(-100%, 0, 0);
-    will-change: transform;
-}
-
-/* Kilau yang mengalir ke ujung bar */
-.preloader-bar::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: 40%;
-
-    background: linear-gradient(
-        90deg,
-        transparent 0%,
-        color-mix(in srgb, #fff 55%, transparent) 50%,
-        transparent 100%
-    );
-
-    transform: translate3d(-120%, 0, 0);
-    animation: preloaderShimmer 1.6s ease-in-out infinite;
+    width: min(340px, 78%);
 }
 
 /* ================================
    LOGO
-   Tersusun per bagian, dikelilingi cincin
-   yang berputar dan cahaya yang berdenyut.
 ================================ */
 
-.preloader-caption {
-    display: flex;
-    justify-content: center;
-
-    margin-top: 52px;
-}
-
 .preloader-stage {
-    position: relative;
-
-    width: 72px;
-    height: 72px;
-
-    animation: preloaderRise 700ms var(--ease-out) 100ms both;
-}
-
-.preloader-halo {
-    position: absolute;
-    inset: -52px;
-
-    border-radius: 50%;
-    pointer-events: none;
-
-    background: radial-gradient(
-        circle,
-        color-mix(in srgb, var(--accent) 38%, transparent) 0%,
-        transparent 68%
-    );
-
-    animation: preloaderPulse 3.2s ease-in-out infinite alternate;
-}
-
-.preloader-ring {
-    position: absolute;
-    inset: -20px;
-
-    border-radius: 50%;
-    pointer-events: none;
-
-    border: 1.5px solid color-mix(in srgb, var(--accent) 22%, transparent);
-    border-top-color: var(--accent-hover);
-
-    animation: preloaderSpin 2.6s linear infinite;
-    will-change: transform;
+  position: relative;
+  width: 100px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  animation: preloaderRise 1s ease-out both;
 }
 
 .preloader-logo {
     position: relative;
+
     display: block;
 
     width: 100%;
@@ -267,8 +120,8 @@
     overflow: visible;
 }
 
-/* Warna logo sama persis dengan file yp-logo-dark.svg / yp-logo-light.svg.
-   Tema gelap (default) memakai warna terang, tema terang memakai warna gelap. */
+/* LOGO COLORS */
+
 .preloader-stop-a {
     stop-color: #818CF8;
 }
@@ -325,39 +178,149 @@
     transform-box: fill-box;
     transform-origin: center;
 
-    animation: preloaderPiece 800ms var(--ease-out) var(--d, 0ms) both;
+    animation:
+        preloaderPiece
+        800ms
+        var(--ease-out)
+        var(--d, 0ms)
+        both;
+}
+
+/* ================================
+   LOADING
+================================ */
+
+.preloader-loading {
+    width: 100%;
+    text-align: center;
+
+    animation: preloaderRise 700ms var(--ease-out) 350ms both;
+}
+
+/* ================================
+   PROGRESS BAR
+================================ */
+
+.preloader-track {
+    position: relative;
+
+    width: 100%;
+    height: 4px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: var(--progress-track);
+}
+
+.preloader-bar {
+    position: relative;
+
+    width: 100%;
+    height: 100%;
+
+    border-radius: inherit;
+
+    background: linear-gradient(
+        90deg,
+        var(--p2),
+        var(--accent),
+        var(--accent-hover)
+    );
+
+    box-shadow:
+        0 0 15px
+        color-mix(in srgb, var(--accent) 50%, transparent);
+
+    transform: translate3d(-100%, 0, 0);
+
+    will-change: transform;
+}
+
+.preloader-bar::after {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 35%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        color-mix(in srgb, #fff 60%, transparent),
+        transparent
+    );
+
+    animation: preloaderShimmer 1.3s ease-in-out infinite;
+}
+
+/* ================================
+   PLEASE WAIT
+================================ */
+
+.preloader-loading-footer {
+    margin-top: 16px;
+
+    color: var(--color-dark);
+
+    font-size: 9px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    text-align: center;
+
+    opacity: 0.45;
 }
 
 /* ================================
    EXIT
-   Layar naik seperti tirai, dengan garis cahaya di tepinya.
 ================================ */
 
 .preloader-exit {
-    animation: preloaderCurtain 650ms var(--ease-in-out) forwards;
+    animation:
+        preloaderCurtain
+        650ms
+        var(--ease-in-out)
+        forwards;
 }
 
 .preloader-exit::after {
     content: "";
+
     position: absolute;
+
     left: 0;
     right: 0;
     bottom: 0;
+
     height: 2px;
+
     pointer-events: none;
 
     background: linear-gradient(
         90deg,
-        transparent 0%,
-        var(--accent-hover) 50%,
-        transparent 100%
+        transparent,
+        var(--accent-hover),
+        transparent
     );
 
-    box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 70%, transparent);
+    box-shadow:
+        0 0 18px
+        color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
 .preloader-exit .preloader-content {
-    animation: preloaderContentOut 450ms var(--ease-out) forwards;
+    animation:
+        preloaderContentOut
+        450ms
+        var(--ease-out)
+        forwards;
 }
 
 /* ================================
@@ -419,33 +382,23 @@
 }
 
 @keyframes preloaderShimmer {
+    from {
+        transform: translate3d(-120%, 0, 0);
+    }
+
     to {
         transform: translate3d(120%, 0, 0);
-    }
-}
-
-@keyframes preloaderSpin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes preloaderPulse {
-    from {
-        opacity: 0.45;
-        transform: scale(0.9);
-    }
-
-    to {
-        opacity: 0.95;
-        transform: scale(1.08);
     }
 }
 
 @keyframes preloaderPiece {
     from {
         opacity: 0;
-        transform: translate3d(var(--fx, 0px), var(--fy, 0px), 0);
+        transform: translate3d(
+            var(--fx, 0px),
+            var(--fy, 0px),
+            0
+        );
     }
 
     to {
@@ -472,7 +425,7 @@
 }
 
 /* ================================
-   RESPONSIVE (MOBILE)
+   RESPONSIVE
 ================================ */
 
 @media (max-width: 640px) {
@@ -480,10 +433,11 @@
         width: 75%;
     }
 
-    .preloader-brand {
-        margin-bottom: 45px;
-        font-size: 12px;
-        letter-spacing: 4px;
+    .preloader-stage {
+        width: 80px;
+        height: 80px;
+
+        margin-bottom: 20px;
     }
 
     .preloader-track {
@@ -494,43 +448,27 @@
         width: 230px;
         height: 230px;
     }
-
-    .preloader-caption {
-        margin-top: 46px;
-    }
-
-    .preloader-stage {
-        width: 60px;
-        height: 60px;
-    }
-
-    .preloader-halo {
-        inset: -44px;
-    }
-
-    .preloader-ring {
-        inset: -18px;
-    }
 }
 
 /* ================================
    REDUCED MOTION
-   Semua elemen langsung tampil, tanpa gerakan.
 ================================ */
 
 @media (prefers-reduced-motion: reduce) {
     .preloader,
     .preloader-glow,
-    .preloader-track,
     .preloader-stage,
-    .preloader-halo,
-    .preloader-ring,
+    .preloader-loading,
     .preloader-bar::after,
     .pl-piece {
-        animation: none;
+        animation: none !important;
+    }
+
+    .preloader-exit {
+        animation: preloaderCurtain 200ms linear forwards !important;
     }
 
     .preloader-exit .preloader-content {
-        animation: none;
+        animation: none !important;
     }
 }

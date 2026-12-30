@@ -1,15 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+
+import { useEffect, useState } from "react";
 import { setMotionReady } from "../../lib/motionReady";
 import "./Preloader.css";
 
-// Lama minimum preloader tampil (ms). Ubah di sini jika ingin lebih singkat.
 const MIN_DURATION = 3500;
-// Jika halaman tak kunjung selesai dimuat, paksa lanjut (ms).
 const FALLBACK_DURATION = 10000;
 
-/* Logo YP sebagai SVG inline supaya tiap bagiannya bisa dianimasikan.
-   Warna mengikuti tema lewat CSS (Preloader.css), jadi tema terang
-   dan gelap otomatis memakai warna yang sesuai. */
 function YpMark() {
     return (
         <svg
@@ -37,21 +33,25 @@ function YpMark() {
                     className="pl-piece pl-y"
                     d="M93 204H228L448 552L440 568V850L325 760V568Z"
                 />
+
                 <path
                     className="pl-piece pl-shard-1"
                     fill="url(#preloaderGrad)"
                     d="M540 204H673L601 317H468Z"
                 />
+
                 <path
                     className="pl-piece pl-shard-2"
                     fill="url(#preloaderGrad)"
                     d="M403 418L446 352H580L469 522Z"
                 />
+
                 <path
                     className="pl-piece pl-p"
                     fill="url(#preloaderGrad)"
                     d="M625 376V507H712C775 507 816 465 816 412C816 360 775 317 712 317H642L714 204H715C840 204 932 295 932 412C932 530 840 617 715 617H625V760L510 850V552Z"
                 />
+
                 <circle
                     className="pl-piece pl-dot"
                     fill="url(#preloaderGrad)"
@@ -63,24 +63,49 @@ function YpMark() {
         </svg>
     );
 }
+
 function Preloader() {
     const [isExiting, setIsExiting] = useState(false);
     const [isVisible, setIsVisible] = useState(true);
+    const [progress, setProgress] = useState(0);
 
     useEffect(() => {
         let loaded = document.readyState === "complete";
         let minElapsed = false;
         let done = false;
+
         let hideTimeout;
+        let progressInterval;
+
+        const updateProgress = () => {
+            if (done) return;
+
+            setProgress((current) => {
+                if (loaded) {
+                    return Math.min(current + 2.5, 96);
+                }
+
+                return Math.min(current + 0.7, 88);
+            });
+        };
+
+        progressInterval = setInterval(updateProgress, 45);
 
         const check = () => {
             if (done || !loaded || !minElapsed) return;
 
             done = true;
+
+            clearInterval(progressInterval);
+
+            setProgress(100);
             setIsExiting(true);
+
             setMotionReady();
 
-            hideTimeout = setTimeout(() => setIsVisible(false), 700);
+            hideTimeout = setTimeout(() => {
+                setIsVisible(false);
+            }, 700);
         };
 
         const handleLoad = () => {
@@ -89,7 +114,9 @@ function Preloader() {
         };
 
         if (!loaded) {
-            window.addEventListener("load", handleLoad, { once: true });
+            window.addEventListener("load", handleLoad, {
+                once: true,
+            });
         }
 
         const minTimeout = setTimeout(() => {
@@ -97,12 +124,17 @@ function Preloader() {
             check();
         }, MIN_DURATION);
 
-        const fallbackTimeout = setTimeout(handleLoad, FALLBACK_DURATION);
+        const fallbackTimeout = setTimeout(() => {
+            loaded = true;
+            check();
+        }, FALLBACK_DURATION);
 
         return () => {
+            clearInterval(progressInterval);
             clearTimeout(minTimeout);
             clearTimeout(fallbackTimeout);
             clearTimeout(hideTimeout);
+
             window.removeEventListener("load", handleLoad);
         };
     }, []);
@@ -125,18 +157,35 @@ function Preloader() {
         <div
             className={`preloader ${isExiting ? "preloader-exit" : ""}`}
             role="status"
-            aria-label="Loading"
+            aria-label="Please wait"
         >
-            {/* Ambient Background */}
             <div className="preloader-glow preloader-glow-one" />
             <div className="preloader-glow preloader-glow-two" />
 
-            {/* Logo: tersusun per bagian, dikelilingi cincin dan cahaya */}
             <div className="preloader-content">
+
+                {/* LOGO */}
                 <div className="preloader-stage">
-                    <span className="preloader-halo" aria-hidden="true" />
-                    <span className="preloader-ring" aria-hidden="true" />
                     <YpMark />
+                </div>
+
+                {/* PROGRESS BAR */}
+                <div className="preloader-loading">
+
+                    <div className="preloader-track">
+                        <div
+                            className="preloader-bar"
+                            style={{
+                                transform: `translate3d(-${100 - progress}%, 0, 0)`,
+                            }}
+                        />
+                    </div>
+
+                    {/* PLEASE WAIT */}
+                    <div className="preloader-loading-footer">
+                        PLEASE WAIT
+                    </div>
+
                 </div>
             </div>
         </div>
